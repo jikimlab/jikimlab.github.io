@@ -7,8 +7,13 @@
 <meta name="description" content="당신의 소중함을 지키는 곳, 지킴컨설팅. 지문적성검사, 발달·양육 길잡이 상담, 보험상담을 경북 구미 산동에서 함께합니다.">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://jikimlab.github.io/">
 <meta property="og:title" content="지킴컨설팅 JIKIM CONSULTING">
 <meta property="og:description" content="당신의 소중함을 지키는 곳, 지킴컨설팅. 지문적성검사 · 발달·양육 길잡이 상담 · 보험상담.">
+<meta property="og:image" content="https://jikimlab.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="지킴컨설팅 JIKIM CONSULTING — 당신의 소중함을 지키는 곳">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E4D40'/%3E%3Cpath d='M6 15 16 7l10 8' stroke='%23D4AA4F' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10 15.5V24h12v-8.5' stroke='%23D4AA4F' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -1154,13 +1159,11 @@ body.sm-lock{overflow:hidden}
 
 /* ---------- footer ---------- */
 .footer{background:#fff;padding-block:52px 30px;border-top:1px solid var(--bd-gold)}
-.footer__top{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;padding-bottom:32px;border-bottom:1px solid rgba(212,170,79,.28)}
-.footer__desc{margin-top:16px;max-width:40ch;font-size:12.8px;line-height:1.85;color:var(--body)}
 .footer__bot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:20px;font-size:11px;letter-spacing:.02em;color:var(--muted)}
 .footer__bot span{line-height:1.7}
 
 /* ---------- footer legal (광고심의 유의문구 · 금소법 필수안내) ---------- */
-.footer__legal{display:grid;gap:17px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(212,170,79,.28)}
+.footer__legal{display:grid;gap:17px}
 .legal__h{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.01em;color:var(--gold-ink)}
 .legal__h::before{content:"";width:3px;height:11px;border-radius:2px;background:rgba(212,170,79,.85)}
 .legal__id{margin-top:6px;font-size:12px;font-weight:600;line-height:1.78;color:var(--body);letter-spacing:-0.01em;text-wrap:pretty}
@@ -1218,7 +1221,7 @@ body.pp-lock{overflow:hidden}
   .pp__kv div{grid-template-columns:68px 1fr}
   .ppmodal__foot{flex-direction:column;align-items:stretch;gap:9px;padding:11px 17px calc(11px + env(safe-area-inset-bottom))}
   .ppmodal__foot .btn{width:100%}
-  .footer__legal{margin-top:22px;padding-top:18px;gap:15px}
+  .footer__legal{gap:15px}
 }
 
 /* ---------- mobile bottom bar ---------- */
@@ -1368,7 +1371,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .ch svg{width:18px;height:18px}
   .ch b{font-size:11.5px}
   .footer{padding-block:42px 26px}
-  .footer__top{gap:26px}
   .footer__bot{flex-direction:column;gap:6px}
   .tabs{gap:3px;border-bottom-color:var(--bd-gold)}
   .tab{padding:11px 12px;font-size:12.5px;flex:1 1 auto}
@@ -2370,23 +2372,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <!-- ============ footer ============ -->
 <footer class="footer">
   <div class="wrap">
-    <div class="footer__top">
-      <div>
-        <a class="brand" href="#top" aria-label="지킴컨설팅 홈으로">
-          <span class="brand__mark" aria-hidden="true"></span>
-          <span class="brand__txt">
-            <span class="brand__ko">지킴컨설팅</span>
-            <span class="brand__en">JIKIM CONSULTING</span>
-          </span>
-        </a>
-        <p class="footer__desc">
-          당신의 소중함을 지키는 곳.<br>
-          지문적성검사 · 발달·양육 길잡이 상담 · 보험상담<br>
-          경북 구미시 산동읍 아이프라자2차 109호
-        </p>
-      </div>
-    </div>
     <div class="footer__legal">
+      <div class="legal__block">
+        <p class="legal__h">사업자정보</p>
+        <p class="legal__id bizline"><span>상호: 지킴북스 앤 컨설팅</span> | <span>대표: 김지아</span> | <span>사업자등록번호: 166-10-03378</span> | <span>주소: 경북 구미시 산동읍 신당인덕1로 105 아이프라자2차 109호</span> | <span>전화: 0507-1314-9541</span></p>
+      </div>
+      <div class="footer__pp">
+        <button class="footer__ppbtn" type="button" data-ppopen>개인정보처리방침</button>
+      </div>
       <div class="legal__block">
         <p class="legal__h">보험설계사 등록정보</p>
         <p class="legal__id">설계사 김지아 · 생명보험·손해보험협회 등록번호 20230620001185</p>
@@ -2401,13 +2394,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
         <p class="legal__id">프라임에셋 심의필 제00000호 (2026.00.00~2027.00.00)</p>
         <p class="legal__p">본 광고는 광고심의기준을 준수하였으며, 유효기간은 심의일로부터 1년입니다.</p>
         <p class="legal__p">보험계약자가 기존 보험계약을 해지하고 새로운 보험계약을 체결하는 과정에서 ① 질병이력, 연령증가 등으로 가입이 거절되거나 보험료가 인상될 수 있습니다. ② 가입 상품에 따라 새로운 면책기간 적용 및 보장 제한 등 기타 불이익이 발생할 수 있습니다.</p>
-      </div>
-      <div class="legal__block">
-        <p class="legal__h">사업자정보</p>
-        <p class="legal__id bizline"><span>상호: 지킴북스 앤 컨설팅</span> | <span>대표: 김지아</span> | <span>사업자등록번호: 166-10-03378</span> | <span>주소: 경북 구미시 산동읍 신당인덕1로 105 아이프라자2차 109호</span> | <span>전화: 0507-1314-9541</span></p>
-      </div>
-      <div class="footer__pp">
-        <button class="footer__ppbtn" type="button" data-ppopen>개인정보처리방침</button>
       </div>
     </div>
     <div class="footer__bot">
