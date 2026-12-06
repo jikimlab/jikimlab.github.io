@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>증권과 함께 드리는 JIKIM 케어 가이드</title>
+<meta name="description" content="보험사 고객센터 번호, 상황별 청구서류, 실손의료보험 세대별 비교, 계약자 직접 처리 안내를 담은 지킴컨설팅 고객 안내 가이드입니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --green:#1E4D40;
+  --green-2:#275F50;
+  --gold:#D4AA4F;
+  --gold-ink:#9C7526;
+  --gold-soft:#E7D3A4;
+  --gold-tint:#FBF6EA;
+  --bd-gold:rgba(212,170,79,.52);
+  --bd-gold-soft:rgba(212,170,79,.28);
+  --paper:#ffffff;
+  --paper-2:#F8F9F7;
+  --tint:#F1F6F3;
+  --ink:#152420;
+  --body:#4E5C55;
+  --muted:#7E8B84;
+  --line:rgba(30,77,64,.12);
+  --font:'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --serif:'Cormorant Garamond','Times New Roman',serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper-2); color:var(--body);
+  font-family:var(--font); font-size:14px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all; overflow-wrap:break-word;
+}
+img{max-width:100%; display:block}
+.sheet{
+  max-width:920px; margin:0 auto; background:var(--paper);
+  padding:44px 52px 40px; box-shadow:0 24px 60px -46px rgba(30,77,64,.5);
+}
+/* ---------- header ---------- */
+.doc-head{display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:11px}
+.brand__mark{width:36px; height:38px; flex:none; background:url("assets/logo-mark.png") no-repeat center/contain}
+.brand__txt{display:flex; flex-direction:column; line-height:1.12}
+.brand__ko{font-size:17px; font-weight:800; color:var(--green); letter-spacing:-.045em}
+.brand__en{font-size:8.5px; font-weight:600; letter-spacing:.2em; color:var(--muted); margin-top:3px}
+.doc-kind{text-align:right; font-size:11.5px; color:var(--muted); letter-spacing:.02em; line-height:1.5}
+.doc-kind b{display:block; color:var(--green); font-weight:700; letter-spacing:-.01em; font-size:12px}
+.title-block{margin:26px 0 0; padding-top:24px; border-top:1px solid var(--bd-gold-soft)}
+.kicker{font-family:var(--serif); font-size:11.5px; letter-spacing:.26em; color:var(--gold-ink); text-transform:uppercase; margin:0 0 8px}
+h1{margin:0; font-size:29px; line-height:1.3; letter-spacing:-.045em; color:var(--ink); font-weight:800}
+.lead{margin:12px 0 0; font-size:13.5px; color:var(--body); max-width:64ch}
+.lead span{color:var(--green); font-weight:600}
+/* ---------- section chrome ---------- */
+section{margin-top:38px}
+.sec-head{display:flex; align-items:center; gap:12px; margin-bottom:6px}
+.sec-no{
+  font-family:var(--serif); font-size:13px; font-weight:600; letter-spacing:.06em;
+  color:var(--gold-ink); border:1px solid var(--bd-gold); border-radius:999px;
+  padding:2px 10px; line-height:1.5; flex:none; background:var(--gold-tint);
+}
+h2{margin:0; font-size:19px; letter-spacing:-.04em; color:var(--green); font-weight:800}
+.sec-sub{margin:2px 0 16px; font-size:12.5px; color:var(--muted)}
+.hairline{height:1px; background:linear-gradient(to right,var(--bd-gold),rgba(212,170,79,0)); margin:0 0 16px}
+h3{margin:22px 0 10px; font-size:13.5px; color:var(--green); font-weight:800; letter-spacing:-.03em}
+.card{border:1px solid var(--bd-gold-soft); border-radius:14px; padding:18px 20px; background:var(--paper)}
+.card--tint{background:var(--gold-tint); border-color:var(--bd-gold)}
+.card + .card{margin-top:12px}
+.note{font-size:11.5px; color:var(--muted); line-height:1.6}
+.note b{color:var(--body)}
+/* ---------- tel table ---------- */
+.legend{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 14px}
+.pill{
+  display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600; color:var(--green);
+  background:var(--tint); border:1px solid var(--bd-gold-soft); border-radius:999px; padding:3px 11px; line-height:1.6;
+}
+.pill--gold{background:var(--gold-tint); color:var(--gold-ink); border-color:var(--bd-gold)}
+.tel-wrap{display:grid; grid-template-columns:1fr 1fr; gap:26px 34px}
+.tel-group__head{display:flex; align-items:baseline; gap:8px; margin:0 0 10px; padding-bottom:7px; border-bottom:1px solid var(--bd-gold-soft)}
+.tel-group__head b{font-size:13px; color:var(--green); font-weight:800; letter-spacing:-.02em}
+.tel-group__head span{font-family:var(--serif); font-size:10.5px; letter-spacing:.18em; color:var(--gold-ink); text-transform:uppercase}
+.tel-list{list-style:none; margin:0; padding:0}
+.tel-list li{display:grid; grid-template-columns:84px minmax(0,1fr) auto; align-items:center; gap:10px; padding:6px 0; border-bottom:1px dashed rgba(30,77,64,.10)}
+.tel-list li:last-child{border-bottom:0}
+.tel-logo{width:84px; height:26px; display:flex; align-items:center; justify-content:flex-start; min-width:0}
+.tel-logo img{display:block; width:auto; height:auto; max-width:84px; max-height:26px; object-fit:contain; object-position:left center; filter:saturate(1.02)}
+.tel-name{font-size:12.5px; font-weight:600; color:#54635b; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tel-num{font-size:13px; font-weight:700; color:var(--green); letter-spacing:.01em; font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right}
+/* ---------- tables ---------- */
+.tbl{width:100%; border-collapse:collapse; font-size:12.5px; line-height:1.6}
+.tbl caption{caption-side:top; text-align:left; font-size:11.5px; color:var(--muted); padding-bottom:8px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top}
+.tbl thead th{background:var(--tint); color:var(--green); font-weight:700; font-size:12px; border-bottom:1px solid var(--bd-gold-soft); white-space:nowrap}
+.tbl tbody th{font-weight:700; color:var(--ink); white-space:nowrap; background:rgba(241,246,243,.55)}
+.tbl tbody tr:last-child td,.tbl tbody tr:last-child th{border-bottom:0}
+.tbl em{font-style:normal; color:var(--gold-ink); font-weight:600}
+.tbl .sub{display:block; font-size:11px; color:var(--muted); margin-top:2px; font-weight:400}
+/* ---------- bullets ---------- */
+ul.clean{list-style:none; margin:0; padding:0}
+ul.clean > li{position:relative; padding-left:14px; margin:0 0 7px; font-size:12.5px}
+ul.clean > li:last-child{margin-bottom:0}
+ul.clean > li::before{content:""; position:absolute; left:0; top:.62em; width:5px; height:5px; border-radius:50%; background:var(--gold)}
+ul.clean b{color:var(--ink); font-weight:700}
+/* ---------- two col blocks ---------- */
+.two{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.two .card{margin-top:0}
+.two h3{margin-top:0}
+.kv{display:grid; grid-template-columns:auto 1fr; gap:4px 10px; font-size:12.5px; margin:0}
+.kv dt{color:var(--green); font-weight:700; white-space:nowrap}
+.kv dd{margin:0; color:var(--body)}
+/* ---------- callout ---------- */
+.callout{border-left:3px solid var(--gold); background:var(--gold-tint); border-radius:0 12px 12px 0; padding:12px 16px; font-size:12.5px}
+.callout b{color:var(--green)}
+/* ---------- footer ---------- */
+.doc-foot{margin-top:40px; padding-top:22px; border-top:1px solid var(--bd-gold-soft)}
+.caution{border:1px solid var(--bd-gold-soft); border-radius:12px; padding:14px 18px; background:var(--paper-2)}
+.caution b{display:block; font-size:11.5px; color:var(--green); letter-spacing:.02em; margin-bottom:6px}
+.caution p{margin:0; font-size:11.5px; color:var(--body); line-height:1.68}
+.biz{margin:16px 0 0; font-size:10.5px; color:var(--muted); line-height:1.7; letter-spacing:.01em}
+.biz span{white-space:nowrap}
+.copyright{margin:14px 0 0; font-size:10.5px; color:var(--muted); letter-spacing:.04em}
+/* ---------- responsive ---------- */
+@media (max-width:820px){
+  .sheet{padding:30px 22px 32px}
+  .tel-wrap{grid-template-columns:1fr; gap:22px}
+  .two{grid-template-columns:1fr}
+  h1{font-size:24px}
+  .doc-kind{text-align:left}
+}
+@media (max-width:560px){
+  body{font-size:13.5px}
+  .sheet{padding:24px 16px 28px}
+  h2{font-size:17px}
+  .tbl.resp{display:block; border:0}
+  .tbl.resp caption{display:block}
+  .tbl.resp thead{display:none}
+  .tbl.resp tbody,.tbl.resp tr,.tbl.resp th,.tbl.resp td{display:block; width:100%}
+  .tbl.resp tr{border:1px solid var(--bd-gold-soft); border-radius:12px; padding:10px 12px; margin-bottom:10px; background:var(--paper)}
+  .tbl.resp tbody th{background:transparent; border:0; padding:0 0 4px; font-size:13px; color:var(--green)}
+  .tbl.resp td{border:0; padding:3px 0 3px 72px; position:relative; min-height:20px}
+  .tbl.resp td::before{content:attr(data-l); position:absolute; left:0; top:3px; color:var(--muted); font-size:11px; font-weight:600; letter-spacing:.01em}
+  .tel-list li{padding:5px 0; grid-template-columns:70px minmax(0,1fr) auto; gap:8px}
+  .tel-logo{width:70px; height:22px}
+  .tel-logo img{max-width:70px; max-height:22px}
+  .tel-name{font-size:12px}
+}
+/* ---------- print (A4) ---------- */
+@page{size:A4; margin:11mm 10mm 9mm}
+@media print{
+  html,body{background:#fff}
+  body{font-size:9.7pt; line-height:1.5}
+  .sheet{max-width:none; margin:0; padding:0; box-shadow:none}
+  section{margin-top:14px}
+  section + section{break-before:page; margin-top:0}
+  .doc-head{gap:10px}
+  .doc-kind{text-align:right}
+  .tel-wrap{grid-template-columns:1fr 1fr; gap:16px 30px}
+  .two{grid-template-columns:1fr 1fr; gap:8px}
+  h1{font-size:19pt}
+  h2{font-size:12.5pt}
+  h3{font-size:9.8pt; margin:9px 0 4px}
+  .lead{font-size:9.6pt}
+  .sec-sub{font-size:8.8pt; margin-bottom:8px}
+  .tbl{font-size:8.1pt; line-height:1.4}
+  .tbl th,.tbl td{padding:3.5px 6px}
+  .tbl thead th{font-size:8pt}
+  ul.clean > li,.kv,.callout,.note,.caution p,.tel-num,.tel-name{font-size:8.3pt; line-height:1.42}
+  .callout{padding:7px 10px}
+  .tel-list li{padding:5px 0; grid-template-columns:74px minmax(0,1fr) auto; gap:8px}
+  .tel-logo{width:74px; height:22px}
+  .tel-logo img{max-width:74px; max-height:22px}
+  .card{padding:9px 12px; border-radius:10px}
+  .hairline{display:none}
+  .doc-foot{margin-top:14px; padding-top:12px}
+  .biz,.copyright{font-size:7.2pt}
+  table,tr,li{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="doc-head">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__txt">
+        <span class="brand__ko">지킴컨설팅</span>
+        <span class="brand__en">JIKIM CONSULTING</span>
+      </span>
+    </div>
+    <div class="doc-kind">
+      <b>고객 안내 자료</b>
+      2026년 12월 기준 · 보험상담
+    </div>
+  </header>
+
+  <div class="title-block">
+    <p class="kicker">Insurance Policy &amp; Coverage Guide</p>
+    <h1>증권과 함께 드리는 JIKIM 케어 가이드</h1>
+    <p class="lead">가입하신 증권 옆에 두고 보시면 보험금 청구와 보장 확인이 한결 수월해집니다. 필요한 부분만 펼쳐 보셔도 좋습니다. <span>궁금한 점은 언제든 지킴컨설팅으로 연락 주세요.</span></p>
+  </div>
+
+  <!-- ================= 01 ================= -->
+  <section id="sec-tel">
+    <div class="sec-head"><span class="sec-no">01</span><h2>보험사 고객센터 번호표</h2></div>
+    <p class="sec-sub">보험금 청구·계약 변경·보장 문의는 각 사 대표 고객센터로 연락하시면 됩니다.</p>
+    <div class="hairline"></div>
+
+    <div class="legend">
+      <span class="pill">번호는 각 사 공식 홈페이지에서 확인</span>
+      <span class="pill pill--gold">2026년 12월 확인 기준</span>
+    </div>
+
+    <div class="tel-wrap">
+      <div class="tel-group">
+        <p class="tel-group__head"><b>손해보험사</b><span>Non-life</span></p>
+        <ul class="tel-list">
+          <li><span class="tel-logo"><img src="assets/logos/samsung-fire.png" alt="삼성화재"></span><span class="tel-name">삼성화재</span><span class="tel-num">1588-5114</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/hyundai-marine-wm.png" alt="현대해상"></span><span class="tel-name">현대해상</span><span class="tel-num">1588-5656</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/db-insurance.png" alt="DB손해보험"></span><span class="tel-name">DB손해보험</span><span class="tel-num">1588-0100</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/kb-insurance.png" alt="KB손해보험"></span><span class="tel-name">KB손해보험</span><span class="tel-num">1544-0114</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/meritz-fire-wm.png" alt="메리츠화재"></span><span class="tel-name">메리츠화재</span><span class="tel-num">1566-7711</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/hanwha-general.png" alt="한화손해보험"></span><span class="tel-name">한화손해보험</span><span class="tel-num">1566-8000</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/lotte-general.png" alt="롯데손해보험"></span><span class="tel-name">롯데손해보험</span><span class="tel-num">1588-3344</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/heungkuk-fire.png" alt="흥국화재"></span><span class="tel-name">흥국화재</span><span class="tel-num">1688-1688</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/nh-general.png" alt="NH농협손해보험"></span><span class="tel-name">NH농협손해보험</span><span class="tel-num">1644-9000</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/hana-insurance.png" alt="하나손해보험"></span><span class="tel-name">하나손해보험</span><span class="tel-num">1566-3000</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/yebyeol-general.png" alt="예별손해보험"></span><span class="tel-name">예별손해보험</span><span class="tel-num">1588-5959</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/lina-general.png" alt="라이나손해보험"></span><span class="tel-name">라이나손해보험</span><span class="tel-num">1566-5800</span></li>
+        </ul>
+      </div>
+
+      <div class="tel-group">
+        <p class="tel-group__head"><b>생명보험사</b><span>Life</span></p>
+        <ul class="tel-list">
+          <li><span class="tel-logo"><img src="assets/logos/samsung-life.png" alt="삼성생명"></span><span class="tel-name">삼성생명</span><span class="tel-num">1588-3114</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/hanwha-life-wm.png" alt="한화생명"></span><span class="tel-name">한화생명</span><span class="tel-num">1588-6363</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/kyobo-life-wm.png" alt="교보생명"></span><span class="tel-name">교보생명</span><span class="tel-num">1588-1001</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/shinhan-life.png" alt="신한라이프"></span><span class="tel-name">신한라이프</span><span class="tel-num">1588-5580</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/tongyang-life.png" alt="동양생명"></span><span class="tel-name">동양생명</span><span class="tel-num">1577-1004</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/nh-life-wm.png" alt="NH농협생명"></span><span class="tel-name">NH농협생명</span><span class="tel-num">1544-4000</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/kblife.png" alt="KB라이프"></span><span class="tel-name">KB라이프</span><span class="tel-num">1588-3374</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/miraeasset-life-wm.png" alt="미래에셋생명"></span><span class="tel-name">미래에셋생명</span><span class="tel-num">1588-0220</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/heungkuk-life-wm.png" alt="흥국생명"></span><span class="tel-name">흥국생명</span><span class="tel-num">1588-2288</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/db-life.png" alt="DB생명"></span><span class="tel-name">DB생명</span><span class="tel-num">1588-3131</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/lina-life-wm.png" alt="라이나생명"></span><span class="tel-name">라이나생명</span><span class="tel-num">1588-0058</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/metlife-life.png" alt="메트라이프생명"></span><span class="tel-name">메트라이프생명</span><span class="tel-num">1588-9600</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/aia-life.svg" alt="AIA생명"></span><span class="tel-name">AIA생명</span><span class="tel-num">1588-9898</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/abl-life.png" alt="ABL생명"></span><span class="tel-name">ABL생명</span><span class="tel-num">1588-6500</span></li>
+          <li><span class="tel-logo"><img src="assets/logos/kdb-life.png" alt="KDB생명"></span><span class="tel-name">KDB생명</span><span class="tel-num">1588-4040</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="note" style="margin-top:16px">
+      ※ 번호는 2026년 12월 각 사 공식 홈페이지에서 확인한 대표 고객센터 번호이며, 이후 바뀔 수 있습니다.<br>
+      ※ 로고는 각 사 공식 홈페이지·손해보험협회·생명보험협회 회원사 안내의 공식 CI를 사용했습니다.<br>      ※ <b>예별손해보험</b>은 2025년 9월 4일 MG손해보험의 보험계약을 이전받은 회사입니다. 기존 MG손해보험 계약의 보험금 청구·계약 관리는 예별손해보험(1588-5959)으로 진행해 주세요.
+    </p>
+  </section>
+
+  <!-- ================= 02 ================= -->
+  <section id="sec-docs">
+    <div class="sec-head"><span class="sec-no">02</span><h2>상황별 보험금 청구서류</h2></div>
+    <p class="sec-sub">병원에 갈 때 이 서류들을 함께 챙겨 두시면 청구가 빨라집니다.</p>
+    <div class="hairline"></div>
+
+    <div class="card card--tint">
+      <h3 style="margin-top:0">병원에서 공통으로 챙겨둘 서류</h3>
+      <ul class="clean">
+        <li><b>진료비 계산서(영수증)</b> — 병원에서 결제할 때 받는 진료비 영수증</li>
+        <li><b>진료비 세부내역서</b> — 어떤 항목에 얼마가 나갔는지 항목별로 적힌 내역서 (영수증과 별개로 발급)</li>
+      </ul>
+      <p class="note" style="margin:10px 0 0">실제 제출 서류는 보험사와 청구 건에 따라 다를 수 있습니다.</p>
+    </div>
+
+    <h3>상황별로 더 필요한 서류</h3>
+    <table class="tbl resp">
+      <thead>
+        <tr><th style="width:20%">상황</th><th style="width:44%">추가로 챙길 서류</th><th>메모</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>입원</th><td data-l="서류">입퇴원확인서(진단명·입퇴원일 기재)</td><td data-l="메모">수술을 받았다면 수술확인서(수술명·수술일)를 함께</td></tr>
+        <tr><th>통원(외래)</th><td data-l="서류">질병분류코드가 적힌 처방전 또는 진료확인서</td><td data-l="메모">소액은 질병분류코드(진단코드)가 적힌 처방전으로 대체되는 경우가 많습니다</td></tr>
+        <tr><th>약국(처방조제)</th><td data-l="서류">약제비 계산서(약국 영수증)와 처방전</td><td data-l="메모">아래 약국 공제 기준을 먼저 확인해 주세요</td></tr>
+        <tr><th>치과</th><td data-l="서류">보험사 지정 치과치료확인서(치아번호·치료내용·발치/보철 사유 기재, 치과 작성·날인), X-ray·진료기록지(보철·임플란트 시)</td><td data-l="메모">병원 일반 서류가 아니라 가입 보험사 양식을 미리 출력해 치과에 작성을 요청해야 합니다</td></tr>
+        <tr><th>한방</th><td data-l="서류">공통 서류(영수증·세부내역서)로 우선 청구<span class="sub">진료확인서나 초진기록지를 추가 요청할 수 있음</span></td><td data-l="메모">2세대 이후 실손은 침·부항·급여 추나 등 건강보험 급여 항목만 보장되며, 약침·비급여 한약 등은 보장 제외입니다(시범사업 급여 첩약·1세대 특약은 약관 확인)</td></tr>
+        <tr><th>도수치료</th><td data-l="서류">공통 서류(영수증·세부내역서)로 우선 청구<span class="sub">의사 소견서·치료기록지·검사결과지 등 추가 서류가 필요할 수도 있음</span></td><td data-l="메모">3·4세대는 비급여 특약 가입 시(연 50회·350만원 등 한도), 10회 초과마다 호전 입증 서류가 필요합니다. 5세대는 비중증 비급여 보장이 축소·제외됩니다</td></tr>
+        <tr><th>MRI·초음파 등 검사</th><td data-l="서류">검사결과지(판독지), 의사 소견서</td><td data-l="메모">치료 목적임이 확인되어야 보장됩니다</td></tr>
+        <tr><th>응급실</th><td data-l="서류">공통 서류(영수증·세부내역서)로 우선 청구<span class="sub">진료확인서나 응급실 진료기록지를 추가 요청할 수 있음</span></td><td data-l="메모">2016년 이후 실손은 비응급 환자의 상급종합병원 응급의료관리료(전액 본인부담분)가 제외될 수 있습니다</td></tr>
+      </tbody>
+    </table>
+
+    <h3>약국(처방조제) 서류와 세대별 공제금액</h3>
+    <div class="card">
+      <ul class="clean">
+        <li><b>약 봉투(약제비 영수증 포함)</b> 또는 약국에서 따로 발급받은 <b>약제비 계산서</b>와 <b>처방전</b>을 챙겨 주세요.</li>
+        <li><b>공제금액을 넘는 금액을 청구할 때는 약 봉투 외에 약국에서 발급받은 약제비 계산서(별도 영수증)가 필요합니다.</b></li>
+      </ul>
+      <table class="tbl" style="margin-top:12px">
+        <thead><tr><th style="width:26%">가입 세대</th><th>약값(약제비) 공제 방식</th></tr></thead>
+        <tbody>
+          <tr><th>1세대<span class="sub">~2009.9</span></th><td>상품·약관마다 달라 <em>가입 약관 확인이 필요</em>합니다. 외래비와 약값을 합산해 공제하는 방식이 일반적입니다.</td></tr>
+          <tr><th>2·3세대<span class="sub">2009.10~2021.6</span></th><td>병원비와 따로, 처방전 1건당 <b>8천원과 약값의 20% 중 큰 금액</b>을 공제합니다.</td></tr>
+          <tr><th>4세대<span class="sub">2021.7~2026.5</span></th><td>병원 외래비와 약제비를 <b>합쳐 통원 1회로</b> 공제합니다. 급여는 1만원(병·의원)·2만원(상급·종합)과 20% 중 큰 금액, 비급여는 3만원과 30% 중 큰 금액입니다.</td></tr>
+          <tr><th>5세대<span class="sub">2026.5~</span></th><td>병원비와 약제비를 <b>합쳐 통원 1회로</b> 공제합니다. 급여는 건보 본인부담률·20%·1~2만원 중 큰 금액, 중증 비급여는 30%와 3만원, 비중증 비급여는 50%와 5만원 중 큰 금액입니다.</td></tr>
+        </tbody>
+      </table>
+      <div class="two" style="margin-top:12px">
+        <div class="callout"><b>공제금액을 넘을 때만 지급됩니다.</b><br>약값이 공제금액보다 적으면 청구해도 지급액이 없을 수 있습니다.</div>
+        <div class="callout"><b>청구권은 3년입니다.</b><br>보험금 청구권은 3년간 행사하지 않으면 소멸합니다(상법 제662조). 오래된 영수증은 서둘러 청구해 주세요.</div>
+      </div>
+      <p class="note" style="margin-top:12px">※ 세대 구분은 가입 시기를 기준으로 한 일반적인 안내이며, 실제 공제금액과 지급 여부는 가입하신 상품의 약관에 따릅니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 03 ================= -->
+  <section id="sec-silson">
+    <div class="sec-head"><span class="sec-no">03</span><h2>실손의료보험 1~4세대와 5세대 비교</h2></div>
+    <p class="sec-sub">내 증권이 몇 세대인지에 따라 자기부담과 청구 방식이 달라집니다.</p>
+    <div class="hairline"></div>
+
+    <table class="tbl resp" id="silson-tbl">
+      <colgroup><col style="width:13%"><col style="width:20%"><col style="width:15%"><col style="width:32%"><col style="width:20%"></colgroup>
+      <thead>
+        <tr><th>세대(가입 시기)</th><th>급여 자기부담</th><th>비급여 자기부담</th><th>통원 공제</th><th>갱신·재가입</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>1세대<span class="sub">~2009.9</span></th>
+          <td data-l="급여">약관에 따라 다름<span class="sub">0% 또는 20% 등 상품별 상이</span></td>
+          <td data-l="비급여">약관에 따라 다름<span class="sub">0% 또는 20% 등 상품별 상이</span></td>
+          <td data-l="통원">약관에 따라 다름<span class="sub">공제금(없음·5,000원·10,000원) 및 본인부담률 상품별 상이</span></td>
+          <td data-l="갱신">재가입 조건 없음</td>
+        </tr>
+        <tr>
+          <th>2세대<span class="sub">2009.10~2017.3</span></th>
+          <td data-l="급여">10%<span class="sub">선택형은 20%</span></td>
+          <td data-l="비급여">20%<span class="sub">표준형 기준</span></td>
+          <td data-l="통원">병·의원 1만원, 병원 1만5천원, 종합·상급 2만원 + 처방조제 8천원</td>
+          <td data-l="갱신">재가입 주기 있음</td>
+        </tr>
+        <tr>
+          <th>3세대<span class="sub">2017.4~2021.6</span></th>
+          <td data-l="급여">10%<span class="sub">선택형은 20%</span></td>
+          <td data-l="비급여">20%<span class="sub">선택형은 30%</span></td>
+          <td data-l="통원">외래 1~2만원 + 처방조제 8천원<span class="sub">도수·주사·MRI는 별도 특약</span></td>
+          <td data-l="갱신">15년</td>
+        </tr>
+        <tr>
+          <th>4세대<span class="sub">2021.7~2026.5</span></th>
+          <td data-l="급여">20%</td>
+          <td data-l="비급여">30%</td>
+          <td data-l="통원">병·의원 1만원, 상급·종합 2만원<span class="sub">비급여 3만원</span></td>
+          <td data-l="갱신">5년<span class="sub">비급여 이용량 따라 할인·할증</span></td>
+        </tr>
+        <tr>
+          <th>5세대<span class="sub">2026.5~</span></th>
+          <td data-l="급여">입원 20%<span class="sub">통원은 건보 본인부담률·20%·1~2만원 중 큰 금액</span></td>
+          <td data-l="비급여">중증 30%<span class="sub">비중증 50%</span></td>
+          <td data-l="통원">중증 30%와 3만원, 비중증 50%와 5만원 중 큰 금액</td>
+          <td data-l="갱신">상품별 확인<span class="sub">비중증 이용량 따라 할인·할증</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>5세대 실손(2026년 5월 출시)에서 달라진 점</h3>
+    <div class="card">
+      <ul class="clean">
+        <li><b>급여</b> — 입원은 지금처럼 20% 자기부담이고, 통원은 건강보험 본인부담률과 연동합니다. 임신·출산과 발달장애 급여 의료비가 새로 보장됩니다.</li>
+        <li><b>중증 비급여(특약1)</b> — 암·뇌혈관·심장질환 등 산정특례 질환은 기존처럼 30% 자기부담·연 5천만원 한도를 유지하면서, 상급·종합병원 입원은 연간 자기부담 상한 500만원이 새로 생겼습니다.</li>
+        <li><b>비중증 비급여(특약2)</b> — 한도가 연 1천만원으로 줄고 자기부담이 50%(통원 최소 5만원)로 높아집니다. 도수·체외충격파·비급여 주사제 등은 보장에서 빠집니다.</li>
+        <li><b>보험료</b> — 4세대보다 약 30% 낮고, 1·2세대보다는 절반 이상 낮은 수준으로 판매됩니다.</li>
+        <li><b>가입</b> — 기본계약(급여)에 특약1·특약2를 골라 붙이는 방식이라, 필요한 보장만 선택할 수 있습니다.</li>
+      </ul>
+    </div>
+
+    <div class="card card--tint">
+      <h3 style="margin-top:0">1·2세대(2013년 3월 이전 가입)라면 — 전환 제도</h3>
+      <ul class="clean">
+        <li><b>계약전환 할인</b> — 5세대 실손으로 전환하면 3년간 5세대 보험료의 50%를 할인받습니다. 신청 기간은 2026년 11월 23일부터 2027년 5월 22일까지입니다.</li>
+        <li><b>선택형 할인특약</b> — 기존 계약을 유지하면서 도수·체외충격파·비급여 주사제, 비급여 MRI·MRA 보장 제외와 자기부담률 상향(20%) 가운데 필요한 옵션만 골라 보험료를 할인받습니다. 옵션을 모두 고르면 1세대 약 37%, 2세대 약 27% 수준의 할인이 예상됩니다.</li>
+        <li>두 제도 모두 보장 범위가 줄어드는 대신 보험료가 내려가는 제도입니다. 가입 후 6개월 이내 청약철회가 가능하지만, 철회·해지 후에는 재가입이 제한될 수 있습니다.</li>
+      </ul>
+      <p class="note" style="margin-top:10px">※ 할인율과 가입 가능 여부는 가입 상품·보험사별로 다릅니다. 전환 전후 보장과 보험료를 함께 비교해 보시고 결정하세요.</p>
+    </div>
+  </section>
+
+  <!-- ================= 04 ================= -->
+  <section id="sec-direct">
+    <div class="sec-head"><span class="sec-no">04</span><h2>계약자 본인이 직접 하셔야 하는 일</h2></div>
+    <p class="sec-sub">설계사가 대신 처리할 수 없어, 계약자 본인이 보험사에 알리거나 신청하셔야 하는 두 가지입니다.</p>
+    <div class="hairline"></div>
+
+    <div class="card">
+      <h3 style="margin-top:0">1. 계약 후 알릴 의무(통지의무)</h3>
+      <p style="margin:0 0 10px; font-size:12.5px">다음과 같은 변화가 생기면 보험사에 알려 주셔야 합니다.</p>
+      <ul class="clean">
+        <li><b>직업·직무가 바뀐 경우</b> — 이직, 직책 변경, 하는 일 변경 등 (상해 관련 특약의 보험료가 다시 산정되어 추징금 또는 환급금이 발생할 수 있습니다)</li>
+        <li><b>주소·연락처가 바뀐 경우</b> — 우편·안내문이 도달하지 않으면 불이익이 생길 수 있습니다</li>
+        <li><b>이륜차(오토바이·전동킥보드 등) 운전이나 탑승을 시작한 경우</b> — 배달·출퇴근 등 용도와 관계없이 알려 주세요</li>
+      </ul>
+      <div class="callout" style="margin-top:12px">알리지 않고 사고가 나면 상해보험금이 줄거나 지급되지 않을 수 있습니다. 변경이 생기면 해당 보험사 고객센터나 앱으로 바로 알려 주세요.</div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">2. 보험금 지정대리청구인 지정</h3>
+      <p style="margin:0 0 10px; font-size:12.5px">의식 불명이나 중증 치매 등으로 본인이 직접 보험금을 청구하기 어려울 때, 미리 지정해 둔 가족이 대신 청구할 수 있는 제도입니다.</p>
+      <ul class="clean">
+        <li>미리 지정하지 않으면 가족이 대신 청구하기 어렵습니다. 금융감독원도 “대리청구인이 지정되지 않으면 보험금 청구가 어려워진다”고 안내하고 있으며, 이 경우 가정법원의 성년후견 절차를 거쳐야 할 수 있습니다.</li>
+        <li><b>대상 계약</b> — 보험계약자·피보험자·보험수익자가 모두 본인인 계약</li>
+        <li><b>지정할 수 있는 사람</b> — 배우자 또는 3촌 이내 친족(특정인을 지정하는 기명, 최대 2명) / 배우자·직계존비속(무기명)</li>
+      </ul>
+      <div class="kv" style="margin-top:12px">
+        <dt>신청 방법</dt><dd>계약자 본인이 가입 보험사 고객센터나 지점에 직접 신청 (신분증, 가족관계증명서 또는 주민등록등본)</dd>
+        <dt>비용</dt><dd>지정대리청구 서비스 특약은 가입 비용이 없습니다</dd>
+        <dt>참고</dt><dd>2026년 7월부터 특정인을 정하지 않는 무기명 지정이 도입되어, 보험사별 시행 시기가 다릅니다</dd>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= footer ================= -->
+  <footer class="doc-foot">
+    <div class="caution">
+      <b>유의문구</b>
+      <p>이 자료는 보험금 청구와 보장 확인을 돕기 위한 일반 안내입니다. 실제 지급 여부와 금액은 가입하신 상품의 약관과 보험사 심사 기준에 따릅니다. 특정 상품을 권유하거나 광고하기 위한 자료가 아닙니다. 보험사 고객센터 번호와 제도 내용은 2026년 12월 기준으로 확인한 값이며, 이후 변경될 수 있습니다.</p>
+    </div>
+    <p class="biz">
+      <span>지킴컨설팅</span> | <span>경북 구미시 산동읍 신당인덕1로 105 아이프라자2차 109호</span> | <span>0507-1314-9541</span>
+    </p>
+    <p class="copyright">© 2026 JIKIM CONSULTING. All rights reserved.</p>
+  </footer>
+
+</div>
+</body>
+</html>
