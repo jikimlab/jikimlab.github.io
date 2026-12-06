@@ -439,5 +439,25 @@ ul.clean b{color:var(--ink); font-weight:700}
   </footer>
 
 </div>
+<script>
+/* 로고 이미지 파일이 없을 때만 로고 자리를 감춥니다. (파일이 추가되면 자동으로 표시) */
+(function(){
+  function hideIfMissing(img){
+    if(!img.complete) return;
+    if(img.naturalWidth === 0 && img.naturalHeight === 0){
+      var box = img.closest('.tel-logo');
+      if(box) box.style.display = 'none';
+      else img.style.display = 'none';
+    }
+  }
+  var imgs = document.querySelectorAll('.tel-logo img');
+  for(var i=0;i<imgs.length;i++){
+    var img = imgs[i];
+    if(img.complete) hideIfMissing(img);
+    else img.addEventListener('load', function(){ hideIfMissing(this); });
+    img.addEventListener('error', function(){ hideIfMissing(this); });
+  }
+})();
+</script>
 </body>
 </html>
