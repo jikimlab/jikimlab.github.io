@@ -262,7 +262,7 @@ ul.clean b{color:var(--ink); font-weight:700}
 
     <p class="note" style="margin-top:16px">
       ※ 번호는 2026년 12월 각 사 공식 홈페이지에서 확인한 대표 고객센터 번호이며, 이후 바뀔 수 있습니다.<br>
-      ※ 로고는 각 사 공식 홈페이지·손해보험협회·생명보험협회 회원사 안내의 공식 CI를 사용했습니다.<br>      ※ <b>예별손해보험</b>은 2025년 9월 4일 MG손해보험의 보험계약을 이전받은 회사입니다. 기존 MG손해보험 계약의 보험금 청구·계약 관리는 예별손해보험(1588-5959)으로 진행해 주세요.
+      <span data-logo-credit>※ 로고는 각 사 공식 홈페이지·손해보험협회·생명보험협회 회원사 안내의 공식 CI를 사용했습니다.</span><br>      ※ <b>예별손해보험</b>은 2025년 9월 4일 MG손해보험의 보험계약을 이전받은 회사입니다. 기존 MG손해보험 계약의 보험금 청구·계약 관리는 예별손해보험(1588-5959)으로 진행해 주세요.
     </p>
   </section>
 
@@ -457,6 +457,14 @@ ul.clean b{color:var(--ink); font-weight:700}
     else img.addEventListener('load', function(){ hideIfMissing(this); });
     img.addEventListener('error', function(){ hideIfMissing(this); });
   }
+  /* 로고가 하나도 표시되지 않으면 로고 출처 안내 문구도 함께 감춥니다. */
+  window.addEventListener('load', function(){
+    var shown = 0;
+    var boxes = document.querySelectorAll('.tel-logo');
+    for(var j=0;j<boxes.length;j++){ if(boxes[j].style.display !== 'none') shown++; }
+    var credit = document.querySelector('[data-logo-credit]');
+    if(credit && shown === 0) credit.style.display = 'none';
+  });
 })();
 </script>
 </body>
