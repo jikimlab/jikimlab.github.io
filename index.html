@@ -2529,7 +2529,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5h4.5V8"/><path d="M18.5 3.5 11 11"/><path d="M9.5 4.5H6.2A2.2 2.2 0 0 0 4 6.7v11.1a2.2 2.2 0 0 0 2.2 2.2h11.1a2.2 2.2 0 0 0 2.2-2.2v-3.3"/></svg>
           보험상담 사전질문지 작성하기
         </a>
-        <p class="bkdox__note" id="bkDoxNote" hidden>아직 온라인 링크 연결 전입니다. 버튼이 열리지 않으면 카톡으로 받으신 양식 파일을 열거나 0507-1314-9541로 문의해 주세요.</p>
       </div>
       <button class="btn btn--green" type="button" id="bkDoneClose">확인</button>
     </div>
@@ -2729,6 +2728,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
           <div><dt>보호책임자</dt><dd>김지아</dd></div>
           <div><dt>소속</dt><dd>지킴컨설팅(프라임에셋 IEUM지사 소속 설계사)</dd></div>
           <div><dt>연락처</dt><dd>0507-1314-9541</dd></div>
+          <div><dt>이메일</dt><dd>jikimcare@gmail.com</dd></div>
         </dl>
         <p>정보주체는 서비스 이용 중 발생한 개인정보 보호 관련 문의, 불만 처리, 피해구제 등에 관한 사항을 개인정보 보호책임자에게 문의하실 수 있으며, 지체 없이 답변·처리해 드립니다.</p>
       </section>
@@ -2776,7 +2776,7 @@ var BOOKING_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxAXBkY_GXUs0c
    양식을 웹에 올린 뒤 그 주소(https://...)를 따옴표 안에 넣습니다.
    비워 두면 같은 폴더의 forms/questionnaire-insurance.html 로 연결됩니다.
    ============================================================ */
-var INSURANCE_FORM_URL = "";
+var INSURANCE_FORM_URL = "https://jikimlab.com/forms/questionnaire-insurance.html";
 </script>
 <script>
 (function(){
@@ -3259,7 +3259,6 @@ var INSURANCE_FORM_URL = "";
   var formMsg = document.getElementById("bkFormMsg");
   var doxBox = document.getElementById("bkDox");
   var insuranceLink = document.getElementById("bkInsuranceLink");
-  var doxNote = document.getElementById("bkDoxNote");
 
   var today = new Date();
   today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
@@ -3662,12 +3661,9 @@ var INSURANCE_FORM_URL = "";
   /* 예약 완료 화면의 보험상담 사전질문지 링크
      설정 상수가 비어 있으면 같은 폴더의 양식 파일로 열고 안내를 보여 줍니다. */
   function wireDoxLinks(){
-    var local = false;
     if (insuranceLink) {
       insuranceLink.setAttribute("href", INSURANCE_URL || INSURANCE_LOCAL);
-      if (!INSURANCE_URL) local = true;
     }
-    if (doxNote) doxNote.hidden = !local;
   }
 
   function submitPost(payload){
