@@ -769,7 +769,7 @@ window.FORM_META = {type:"parenting", name:"발달·양육 길잡이 상담 사�
     <div class="card__no">15</div>
     <div>
       <h2 class="card__title">마케팅 정보 수신 동의 [선택]</h2>
-      <p class="card__sub">주요 소식·신규 보험상품 및 혜택 안내를 받으실지 선택해 주세요.</p>
+      <p class="card__sub">동의하신 분께만 아래 안내를 보내드립니다. 불필요한 잦은 연락은 없으니 편하게 선택해 주세요.</p>
     </div>
   </div>
   <div class="card__body">
@@ -782,10 +782,10 @@ window.FORM_META = {type:"parenting", name:"발달·양육 길잡이 상담 사�
         <dt>이용 목적</dt>
         <dd>
           <span class="kv__multi">
-            <b class="kv__k">지킴컨설팅</b>
-            <span class="kv__v">서비스·프로그램·이벤트·혜택 안내</span>
             <b class="kv__k">보험</b>
-            <span class="kv__v">신규 보장·한시 판매(특판) 상품 안내</span>
+            <span class="kv__v">보장 기준·약관 개정 등 기존 보장 관리, 신규·변경 상품 안내 및 안부 인사</span>
+            <b class="kv__k">지킴컨설팅</b>
+            <span class="kv__v">프로그램 및 소식 안내</span>
           </span>
         </dd>
       </div>
@@ -796,21 +796,9 @@ window.FORM_META = {type:"parenting", name:"발달·양육 길잡이 상담 사�
     </dl>
     <p class="note">마케팅 정보 수신 동의는 <b>선택사항</b>이며, 동의하지 않아도 서비스 이용에는 제한이 없습니다.</p>
 
-    <div class="field" data-group data-type="radio" data-label="지킴컨설팅 마케팅 정보 수신" data-role="marketing-jikim">
-      <span class="field__label">지킴컨설팅 마케팅 정보 수신</span>
-      <p class="field__hint">서비스·프로그램·이벤트·혜택 안내</p>
+    <div class="field" data-group data-type="radio" data-label="내 보험 변동·주요 개정 및 상품 안내" data-role="marketing-insurance">
       <div class="seg">
-        <label class="seg__btn"><input type="radio" name="gmkt1" value="동의합니다"><span>동의합니다</span></label>
-        <label class="seg__btn"><input type="radio" name="gmkt1" value="동의하지 않습니다"><span>동의하지 않습니다</span></label>
-      </div>
-      <p class="choices__msg" data-msg></p>
-    </div>
-
-    <div class="field" data-group data-type="radio" data-label="보험 마케팅 정보 수신" data-role="marketing-insurance">
-      <span class="field__label">보험 마케팅 정보 수신</span>
-      <p class="field__hint">신규 보장·한시 판매(특판) 상품 안내</p>
-      <div class="seg">
-        <label class="seg__btn"><input type="radio" name="gmkt2" value="동의합니다"><span>동의합니다</span></label>
+        <label class="seg__btn"><input type="radio" name="gmkt2" value="동의합니다 (안내 받기)"><span>동의합니다<br><i class="seg__note">(안내 받기)</i></span></label>
         <label class="seg__btn"><input type="radio" name="gmkt2" value="동의하지 않습니다"><span>동의하지 않습니다</span></label>
       </div>
       <p class="choices__msg" data-msg></p>
@@ -1597,11 +1585,13 @@ window.FORM_META = {type:"parenting", name:"발달·양육 길잡이 상담 사�
       agreeSensitive: !!getField('agree-sensitive'),
       agreeSensitiveText: getField('agree-sensitive'),
       agreeSensitiveVersion: '2026-12-03',
-      /* 마케팅 정보 수신 동의 — 지킴컨설팅 / 보험 각각 따로 (2026-12-03 분리) */
-      agreeMarketingJikim: getField('marketing-jikim'),
+      /* 마케팅 정보 수신 동의 — 보험 변동·주요 개정 및 상품 안내와 지킴컨설팅 소식을 한 번에 받는 선택 동의 (2026-12-07)
+         버튼 문구가 '동의합니다 (안내 받기)'이므로 동의 여부는 앞부분으로 판정 */
+      agreeMarketing: getField('marketing-insurance'),
       agreeMarketingInsurance: getField('marketing-insurance'),
-      agreeMarketingJikimYes: getField('marketing-jikim') === '동의합니다',
-      agreeMarketingInsuranceYes: getField('marketing-insurance') === '동의합니다',
+      agreeMarketingJikim: getField('marketing-insurance'),
+      agreeMarketingInsuranceYes: /^동의합니다/.test(getField('marketing-insurance')),
+      agreeMarketingJikimYes: /^동의합니다/.test(getField('marketing-insurance')),
       fields: fields
     };
     return payload;
