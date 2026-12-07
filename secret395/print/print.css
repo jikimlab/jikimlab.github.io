@@ -1,0 +1,344 @@
+@charset "utf-8";
+/* ==========================================================================
+   지킴컨설팅 사전질문지 — 공란 인쇄용(손작성) 공통 스타일
+   A4 세로 · 본문 11.5pt · 답란 9mm(≈34px) · 체크박스 4.6mm(≈17px)
+   ========================================================================== */
+:root{
+  --ink:#111513;
+  --sub:#3c4643;
+  --muted:#5a6461;
+  --green:#1E4D40;
+  --green-2:#2A6B58;
+  --green-soft:#7E948C;
+  --line:#8d9793;
+  --line-soft:#c9d2ce;
+  --paper-line:#d9e0dc;
+  --req:#A8321F;
+  --font:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','NanumGothic',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  padding:0;
+  background:#e8ebe8;
+  color:var(--ink);
+  font-family:var(--font);
+  font-size:11pt;
+  line-height:1.42;
+  letter-spacing:-.01em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+
+/* ---------- 화면 전용: 인쇄 버튼 ---------- */
+.toolbar{position:fixed;top:14px;right:16px;z-index:99}
+.btn-print{
+  font-family:var(--font);font-size:14px;font-weight:800;letter-spacing:-.01em;
+  color:#fff;background:var(--green);border:0;border-radius:999px;
+  padding:11px 24px;cursor:pointer;box-shadow:0 6px 18px -8px rgba(30,77,64,.75)
+}
+.btn-print:hover{background:var(--green-2)}
+.btn-print:active{transform:translateY(1px)}
+
+/* ---------- A4 종이 ---------- */
+.sheet{
+  width:210mm;
+  min-height:297mm;
+  margin:10mm auto 14mm;
+  padding:14mm 12mm;
+  background:#fff;
+  box-shadow:0 3mm 12mm rgba(20,40,33,.16);
+}
+
+/* ---------- 머리글 ---------- */
+.doc-head{
+  border-bottom:2.2px solid var(--green);
+  padding-bottom:3.5mm;
+  margin-bottom:6mm;
+  break-inside:avoid;
+}
+.brandline{
+  margin:0 0 2mm;
+  font-size:9.5pt;font-weight:800;color:var(--green);letter-spacing:.02em;
+}
+.brandline em{
+  font-style:normal;font-weight:700;font-size:8pt;letter-spacing:.16em;
+  color:var(--green-soft);margin-left:2.5mm;
+}
+.doc-head h1{
+  margin:0 0 2.5mm;
+  font-size:19.5pt;line-height:1.3;font-weight:800;letter-spacing:-.035em;color:#0E1A16;
+}
+.doc-head__lead{margin:0 0 2mm;font-size:10.5pt;line-height:1.65;color:var(--sub)}
+.doc-head__note{margin:0;font-size:9.3pt;color:var(--muted)}
+
+/* 머리글 작성일·성명·연락처 */
+.meta{
+  display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 8mm;
+  margin-top:4.5mm;
+}
+.meta__item{display:flex;align-items:flex-end;gap:2.5mm}
+.meta__item:nth-child(1){grid-column:1 / -1}
+.meta__k{
+  flex:0 0 24mm;font-size:10.5pt;font-weight:800;color:var(--green);
+  padding-bottom:1mm;
+}
+.meta__item .blank{flex:1 1 auto;width:auto}
+
+/* ---------- 문제 카드 ---------- */
+.card{margin:0 0 3.6mm;padding:0}
+.card__head{
+  display:flex;gap:3mm;align-items:flex-start;
+  border-bottom:1.4px solid var(--green-soft);
+  padding-bottom:1.1mm;margin-bottom:2.2mm;
+  break-after:avoid;break-inside:avoid;
+}
+.card__no{
+  flex:0 0 7.2mm;height:7.2mm;border-radius:50%;
+  background:var(--green);color:#fff;
+  font-size:10.5pt;font-weight:800;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:.4mm;
+}
+.card__title{margin:0;font-size:13pt;line-height:1.35;font-weight:800;letter-spacing:-.03em;color:#0E1A16}
+.card__sub{margin:.8mm 0 0;font-size:10pt;color:var(--muted);font-weight:500}
+.card__body{padding-left:8.6mm}
+
+/* ---------- 기본 칸 ---------- */
+.field{margin:0 0 2.6mm;break-inside:avoid}
+.field:last-child{margin-bottom:1mm}
+.field__label{
+  display:block;font-size:11pt;font-weight:800;color:#141C19;
+  margin:0 0 1mm;line-height:1.4;
+}
+.field__req{color:var(--req);font-style:normal;font-weight:800;margin-left:.6mm}
+.field__hint,.field-note{
+  margin:0 0 1.4mm;font-size:9.5pt;line-height:1.5;color:var(--muted);font-weight:600;
+}
+.field-note{margin:1.2mm 0 0}
+
+/* 빈칸: 밑줄 */
+.blank{
+  display:block;width:100%;height:8.2mm;
+  border-bottom:1.1px solid var(--line);
+}
+.blank--inline{
+  display:inline-block;width:42mm;height:8.5mm;vertical-align:bottom;margin:0 1mm;
+}
+.blank--date{width:auto;min-width:56mm;color:#37413E;letter-spacing:.06em;font-size:11pt}
+
+/* 빈칸: 서술형 상자(줄눈) */
+.blank--ta{
+  display:block;height:calc(var(--lines,3) * 8.2mm);
+  border:1.1px solid var(--line-soft);border-radius:1mm;
+  background-image:repeating-linear-gradient(to bottom,
+    transparent 0, transparent calc(8.2mm - 1.1px),
+    var(--paper-line) calc(8.2mm - 1.1px), var(--paper-line) 8.2mm);
+  background-position:0 0;
+}
+
+/* 단위(명/원/세/주/개월/kg) */
+.field__unit{display:flex;align-items:flex-end;justify-content:flex-start;gap:1.5mm}
+.field__unit .blank{flex:0 1 46mm}
+.field__unit > span:last-child{font-size:11pt;font-weight:700;padding-bottom:1.5mm;white-space:nowrap}
+
+/* 2열 배치 */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 7mm}
+.row--fields{grid-template-columns:1fr 1fr}
+.row--wide-right{grid-template-columns:1fr 1.35fr}
+.row > .field{margin-bottom:3mm}
+
+/* ---------- 선택지 ---------- */
+.choices{display:block;margin:.8mm 0 0}
+.choices--2,.choices--pair{display:block}
+.choices--2 .choice,.choices--pair .choice{
+  display:inline-flex;width:calc(50% - 4mm);vertical-align:top;
+}
+.choices--inline{display:block}
+.choices--inline .choice{display:inline-flex;margin-right:7mm}
+
+.choice{
+  display:flex;align-items:center;gap:2.3mm;
+  padding:.55mm 0;break-inside:avoid;
+}
+.choice__box{
+  flex:0 0 auto;display:block;width:4.6mm;height:4.6mm;
+  border:1.2px solid #2b3230;border-radius:.8mm;background:#fff;
+}
+.choice__text{font-size:11pt;line-height:1.45}
+.choice--other{align-items:center;flex-wrap:nowrap}
+.choice__hit{display:inline-flex;align-items:center;gap:2.3mm}
+.choice__input{
+  flex:0 0 auto;width:46mm;height:7.6mm;margin-left:1.5mm;
+  border-bottom:1.1px solid var(--line);
+}
+
+/* 동의 세그먼트 */
+.seg{display:flex;flex-wrap:wrap;gap:3mm;margin:1.6mm 0 0}
+.seg__btn{
+  display:flex;align-items:center;gap:2.2mm;
+  border:1.2px solid var(--line);border-radius:1.6mm;
+  padding:1.8mm 5.5mm;font-size:11pt;font-weight:700;color:#1b2320;
+  break-inside:avoid;
+}
+.seg__box{
+  flex:0 0 auto;width:4.6mm;height:4.6mm;border:1.2px solid #2b3230;
+  border-radius:.8mm;background:#fff;
+}
+.seg__note{font-style:normal;font-size:9pt;font-weight:600;color:var(--muted)}
+
+/* 큰 체크 한 줄(토글) */
+.toggle{
+  display:flex;align-items:center;gap:2.5mm;
+  font-size:11pt;font-weight:800;margin:2mm 0 2.5mm;
+  break-inside:avoid;
+}
+
+/* ---------- 안내문·문단 ---------- */
+.note{
+  margin:1.5mm 0;padding:1.5mm 2.4mm;
+  font-size:9.8pt;line-height:1.58;color:#2f3835;
+  background:#F4F7F5;border-left:2.6px solid var(--green-soft);
+  break-inside:avoid;
+}
+.note b{font-weight:800}
+.para{margin:2.2mm 0;font-size:11pt;line-height:1.62}
+.para--soft{font-size:10pt;color:var(--muted)}
+
+/* ---------- 하위 블록 ---------- */
+.subblock{
+  margin:3mm 0 3.5mm;padding:1mm 0 1mm 4mm;
+  border-left:2.6px solid var(--line-soft);
+}
+.subblock__t{
+  margin:0 0 1.6mm;font-size:11pt;font-weight:800;color:#16201c;line-height:1.45;
+}
+.subblock .field:last-child{margin-bottom:0}
+
+/* reveal(전자에서 조건부로 열리던 묶음) — 종이에서는 항상 보이므로 안내선만 */
+.reveal{display:contents}
+
+/* ---------- 약관 표 ---------- */
+dl.kv{
+  display:block;
+  margin:1.8mm 0;padding:2mm 2.8mm;
+  border:1px solid var(--line-soft);border-radius:1.6mm;
+  break-inside:avoid;
+}
+.kv__row{display:flex;align-items:flex-start;gap:3mm;margin:0 0 1mm}
+.kv__row:last-child{margin-bottom:0}
+dl.kv dt{flex:0 0 34mm;font-size:10pt;font-weight:800;color:var(--green);line-height:1.5;padding-top:.3mm}
+dl.kv dd{flex:1 1 auto;margin:0;font-size:10.5pt;line-height:1.55}
+dl.kv > .note,dl.kv > p{margin:1.6mm 0 0;font-size:9.6pt}
+.kv__multi{display:grid;grid-template-columns:24mm 1fr;gap:.8mm 2mm}
+.kv__row--stack .kv__multi{display:block}
+.kv__row--stack .kv__k{display:block;margin-top:.7mm}
+.kv__row--stack .kv__k:first-child{margin-top:0}
+.kv__row--stack .kv__v{display:block;font-size:9.8pt;color:var(--muted);margin-top:.3mm}
+.kv__row--stack .kv__multi--pairs{display:grid;grid-template-columns:27mm 1fr;gap:.4mm 2mm}
+.kv__row--stack .kv__multi--pairs .kv__k{display:block;margin:0}
+.kv__row--stack .kv__multi--pairs .kv__v{display:block;font-size:10pt;color:var(--ink);margin:0}
+.kv__k{font-weight:800;font-size:10pt;color:#202926}
+.kv__v{font-size:10.5pt}
+
+.def{margin:0 0 3mm;break-inside:avoid}
+.def__t{font-size:11pt;font-weight:800;color:var(--green);margin-bottom:.8mm}
+.def__d{margin:0;font-size:10.5pt;line-height:1.6}
+
+ul.defs{list-style:none;margin:1.2mm 0;padding:0}
+ul.defs li{
+  display:flex;gap:3mm;padding:1.2mm 0;
+  border-bottom:1px dotted var(--line-soft);font-size:10.5pt;
+}
+ul.defs li:last-child{border-bottom:0}
+.defs__k{flex:0 0 62mm;font-weight:800}
+.defs__v{flex:1 1 auto}
+.defs__foot{margin:1.5mm 0 0;font-size:10pt;line-height:1.55}
+
+/* ---------- 동의 박스 ---------- */
+.cons__box{
+  border:1.2px solid var(--line);border-radius:2mm;
+  padding:2.2mm 3mm;margin:1mm 0 1.6mm;break-inside:avoid;
+}
+.cons__hit{display:flex;align-items:flex-start;gap:2.6mm}
+.cons__mark{
+  flex:0 0 auto;width:4.8mm;height:4.8mm;border:1.2px solid #2b3230;
+  border-radius:.8mm;background:#fff;margin-top:1.1mm;
+}
+.cons__txt{display:block;font-size:10.5pt;line-height:1.55}
+.cons__t{display:block;font-size:11pt;font-weight:800;color:#141C19}
+.cons__t i{font-style:normal;color:var(--req);font-size:9.5pt;margin-left:1mm}
+.cons__d{display:block;margin-top:.8mm;font-size:10pt;color:#333b38}
+.cons__kv{margin:1.4mm 0 .8mm}
+.cons__note,.cons__warn{margin:1.2mm 0 0;font-size:9.2pt;line-height:1.45;color:#3a4340}
+.cons__warn{color:#7d3222;font-weight:700}
+
+.mktopt{
+  border:1.2px dashed var(--line);border-radius:2mm;
+  padding:1.9mm 2.8mm;margin:2.1mm 0 1mm;break-inside:avoid;
+}
+.mktopt__t{display:block;font-size:11pt;font-weight:800;color:#141C19}
+.mktopt__t i{font-style:normal;color:var(--muted);font-size:9.5pt;margin-left:1mm;font-weight:700}
+.mktopt__d{display:block;margin-top:.6mm;font-size:9.6pt;line-height:1.45;color:#3a4340}
+
+/* ---------- 확인 문구 + 서명 ---------- */
+.signcard{break-inside:avoid}
+.oath{
+  border:1.2px solid var(--line);border-radius:2mm;
+  background:#FAFCFA;padding:2.2mm 3.4mm;margin:0 0 3mm;
+  break-inside:avoid;
+}
+.oath p{margin:0;font-size:10.5pt;line-height:1.6}
+.oath__fact{font-size:11.5pt !important;font-weight:800;color:#101815;margin-bottom:1.5mm !important}
+
+.sig{margin-top:2.2mm;break-inside:avoid}
+.sig__head{display:flex;align-items:baseline;gap:3mm;margin-bottom:1.5mm}
+.sig__title{font-size:11.5pt;font-weight:800;color:#141C19}
+.sigboxes{display:flex;flex-wrap:wrap;align-items:flex-end;gap:7mm}
+.sigbox{
+  flex:0 0 auto;width:68mm;height:20.5mm;
+  border:1.2px solid var(--line);border-radius:1.6mm;background:#fff;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:2mm;font-size:10pt;color:#3c4643;
+}
+.sigchild{display:flex;align-items:flex-end;gap:2mm;padding-bottom:2mm}
+.sigchild__k{font-size:10.5pt;font-weight:800;white-space:nowrap}
+.sigchild__blank{width:52mm}
+
+
+/* ---------- 고지문·푸터 ---------- */
+.legal{margin-top:1.8mm;padding-top:1.4mm;border-top:1px solid var(--line-soft);break-inside:avoid}
+.legal .note{
+  background:none;border:0;padding:0;margin:0 0 1.2mm;line-height:1.42;
+  font-size:9pt;color:#4d5653;
+}
+.print-foot{
+  display:flex;justify-content:space-between;gap:5mm;flex-wrap:wrap;
+  margin-top:1mm;padding-top:1mm;border-top:1px solid var(--line-soft);
+  font-size:8pt;line-height:1.4;color:var(--muted);
+}
+.print-foot b{font-weight:800;color:var(--green)}
+.runfoot{display:none}
+
+/* ---------- 인쇄 ---------- */
+@page{size:A4;margin:14mm 12mm}
+@media print{
+  html,body{background:#fff}
+  body{font-size:11pt}
+  .screen-only{display:none !important}
+  .sheet{
+    width:auto;min-height:0;margin:0;padding:0;
+    box-shadow:none;background:#fff;
+  }
+  .card{break-inside:auto}
+  .card__body > :first-child{break-before:avoid}
+  .signcard{break-inside:avoid}
+  .runfoot{display:none}
+}
+
+/* 서명 카드 안쪽만 조금 더 조밀하게 */
+.signcard .field{margin-bottom:2.3mm}
+.signcard .blank{height:8.2mm}
+.signcard .row > .field{margin-bottom:2.3mm}
