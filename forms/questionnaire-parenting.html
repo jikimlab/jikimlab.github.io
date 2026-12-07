@@ -1774,6 +1774,232 @@ window.FORM_META = {type:"parenting", name:"발달·양육 길잡이 상담 사�
     openModal('modal-result');
   }
 
+  /* ==========================================================================
+     설문 전체 이미지 (작성 내용 + 서명) — PNG
+     --------------------------------------------------------------------------
+     고객이 [제출하기]를 누르면, 적어 주신 문항·답변 전체와 맨 아래 서명을
+     설문지 모양 그대로 PNG 로 그려 서버(Code.gs)로 함께 보냅니다.
+     · 긴 양식도 잘리지 않도록 A4 비율 페이지로 나누어 저장합니다.
+     · html2canvas 같은 외부 라이브러리 없이 캔버스에 직접 그려
+       휴대폰에서도 안정적으로 동작하고 글자가 또렷합니다. (2배 해상도)
+     ========================================================================== */
+  var SIMG = {
+    W: 1240, H: 1754, MT: 96, MB: 96, ML: 88, MR: 88,
+    S: 2, LABEL: 316,
+    FONT: "'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Nanum Gothic',sans-serif",
+    DARK: '#152420', GREEN: '#1E4D40', GOLD: '#A9822B',
+    GRAY: '#67746D', LINE: '#E3E9E5', TINT: '#F7F9F7'
+  };
+
+  function simgFont(ctx, size, bold, color) {
+    ctx.font = (bold ? '700 ' : '400 ') + size + 'px ' + SIMG.FONT;
+    ctx.fillStyle = color || SIMG.DARK;
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+  }
+
+  /* 글자를 폭에 맞춰 줄바꿈합니다. (한글은 띄어쓰기, 긴 낱말은 글자 단위) */
+  function simgWrap(ctx, text, maxW) {
+    var out = [];
+    String(text == null ? '' : text).split(/\r?\n/).forEach(function (para) {
+      var p = para.replace(/\s+$/, '');
+      if (!p) { out.push(''); return; }
+      var line = '';
+      p.split(/\s+/).forEach(function (w) {
+        var t = line ? line + ' ' + w : w;
+        if (ctx.measureText(t).width <= maxW) { line = t; return; }
+        if (line) { out.push(line); line = ''; }
+        var chunk = '';
+        for (var i = 0; i < w.length; i++) {
+          var c = w.charAt(i);
+          if (ctx.measureText(chunk + c).width <= maxW) { chunk += c; }
+          else { if (chunk) out.push(chunk); chunk = c; }
+        }
+        line = chunk;
+      });
+      out.push(line);
+    });
+    return out.length ? out : [''];
+  }
+
+  function simgMeasureCtx() {
+    var c = document.createElement('canvas');
+    return c.getContext('2d');
+  }
+
+  /* 페이지에 들어갈 덩어리(제목·구역·문항)를 만들고 높이를 계산합니다. */
+  function simgBlocks(payload) {
+    var m = simgMeasureCtx();
+    var CW = SIMG.W - SIMG.ML - SIMG.MR;
+    var valW = CW - SIMG.LABEL - 34;
+    var blocks = [];
+
+    blocks.push({ t: 'title', h: 52, text: payload.formName || META.name || '' });
+    var bits = [];
+    if (BRAND) bits.push(BRAND);
+    bits.push('작성일 ' + (payload.writtenDate || '-'));
+    bits.push('제출 ' + (payload.submittedAtLocal || ''));
+    blocks.push({ t: 'sub', h: 40, text: bits.join('  ·  ') });
+    blocks.push({ t: 'rule', h: 26 });
+
+    var lastSec = null;
+    (payload.fields || []).forEach(function (f) {
+      if (String(f.section) !== String(lastSec)) {
+        lastSec = f.section;
+        blocks.push({ t: 'sec', h: 58, text: (f.section ? f.section + '. ' : '') + (f.sectionTitle || '') });
+      }
+      simgFont(m, 20, true, '#3B4A43');
+      var lab = simgWrap(m, f.label || '', SIMG.LABEL - 22);
+      simgFont(m, 20, false, SIMG.DARK);
+      var val = simgWrap(m, f.value || '', valW);
+      var lines = Math.max(lab.length, val.length, 1);
+      blocks.push({ t: 'row', h: lines * 29 + 20, label: lab, value: val });
+    });
+
+    /* 맨 아래 서명 */
+    blocks.push({ t: 'sec', h: 58, text: '서명' });
+    blocks.push({ t: 'sign', h: 176 });
+    blocks.push({
+      t: 'signnote', h: 66,
+      meta: '작성자  ' + (payload.writerName || '-') + '   ·   관계  ' + (payload.relation || '-') +
+            '   ·   작성일  ' + (payload.writtenDate || '-'),
+      text: '위 서명은 작성자가 전자적으로 서명한 이미지입니다.'
+    });
+    return blocks;
+  }
+
+  /* A4 비율 페이지로 나눕니다. 구역 제목만 페이지 끝에 남지 않게 여유를 둡니다. */
+  function simgPaginate(blocks) {
+    var avail = SIMG.H - SIMG.MT - SIMG.MB - 40;
+    var pages = [], cur = [], y = 0;
+    blocks.forEach(function (b) {
+      var need = b.h + (b.t === 'sec' ? 110 : 0);
+      if (y + need > avail && cur.length) { pages.push(cur); cur = []; y = 0; }
+      cur.push(b);
+      y += b.h;
+    });
+    if (cur.length) pages.push(cur);
+    return pages;
+  }
+
+  function simgRenderPage(blocks, pageNo, total, payload, sigImg) {
+    var c = document.createElement('canvas');
+    c.width = Math.round(SIMG.W * SIMG.S);
+    c.height = Math.round(SIMG.H * SIMG.S);
+    var x = c.getContext('2d');
+    x.scale(SIMG.S, SIMG.S);
+    x.fillStyle = '#FFFFFF';
+    x.fillRect(0, 0, SIMG.W, SIMG.H);
+    x.strokeStyle = SIMG.LINE;
+    x.lineWidth = 2;
+    x.strokeRect(1, 1, SIMG.W - 2, SIMG.H - 2);
+
+    var CW = SIMG.W - SIMG.ML - SIMG.MR;
+    var y = SIMG.MT;
+
+    if (pageNo > 1) {
+      simgFont(x, 17, true, SIMG.GOLD);
+      x.fillText(BRAND_EN || BRAND || '', SIMG.ML, SIMG.MT - 54);
+      simgFont(x, 17, false, SIMG.GRAY);
+      x.textAlign = 'right';
+      x.fillText((payload.formShort || payload.formName || '') + '  ·  ' + pageNo + ' / ' + total,
+        SIMG.W - SIMG.MR, SIMG.MT - 54);
+      x.textAlign = 'left';
+    }
+
+    blocks.forEach(function (b) {
+      if (b.t === 'title') {
+        simgFont(x, 33, true, SIMG.GREEN);
+        x.textAlign = 'center';
+        x.fillText(b.text, SIMG.W / 2, y + 4);
+        x.textAlign = 'left';
+      } else if (b.t === 'sub') {
+        simgFont(x, 18, false, SIMG.GRAY);
+        x.textAlign = 'center';
+        x.fillText(b.text, SIMG.W / 2, y + 8);
+        x.textAlign = 'left';
+      } else if (b.t === 'rule') {
+        x.fillStyle = SIMG.GOLD;
+        x.fillRect(SIMG.ML, y + 8, CW, 3);
+      } else if (b.t === 'sec') {
+        x.fillStyle = SIMG.GREEN;
+        x.fillRect(SIMG.ML, y + 20, 6, 26);
+        simgFont(x, 23, true, SIMG.GREEN);
+        x.fillText(b.text, SIMG.ML + 20, y + 18);
+        x.fillStyle = SIMG.LINE;
+        x.fillRect(SIMG.ML, y + b.h - 4, CW, 1.5);
+      } else if (b.t === 'row') {
+        x.fillStyle = SIMG.TINT;
+        x.fillRect(SIMG.ML, y + 2, CW, b.h - 8);
+        simgFont(x, 20, true, '#3B4A43');
+        b.label.forEach(function (ln, i) { x.fillText(ln, SIMG.ML + 14, y + 12 + i * 29); });
+        simgFont(x, 20, false, SIMG.DARK);
+        b.value.forEach(function (ln, i) { x.fillText(ln, SIMG.ML + SIMG.LABEL + 20, y + 12 + i * 29); });
+      } else if (b.t === 'sign') {
+        var bw = 520, bh = 150;
+        x.fillStyle = '#FFFFFF';
+        x.fillRect(SIMG.ML, y + 6, bw, bh);
+        x.strokeStyle = '#CBD6D0';
+        x.lineWidth = 2;
+        x.strokeRect(SIMG.ML, y + 6, bw, bh);
+        if (sigImg && sigImg.width) {
+          var sw = sigImg.width, sh = sigImg.height;
+          var k = Math.min((bw - 24) / sw, (bh - 20) / sh);
+          var dw = sw * k, dh = sh * k;
+          x.drawImage(sigImg, SIMG.ML + (bw - dw) / 2, y + 6 + (bh - dh) / 2, dw, dh);
+        } else {
+          simgFont(x, 18, false, SIMG.GRAY);
+          x.fillText('(서명 이미지 없음)', SIMG.ML + 20, y + 68);
+        }
+      } else if (b.t === 'signnote') {
+        simgFont(x, 20, true, SIMG.DARK);
+        x.fillText(b.meta, SIMG.ML, y + 12);
+        simgFont(x, 16, false, SIMG.GRAY);
+        x.fillText(b.text, SIMG.ML, y + 42);
+      }
+      y += b.h;
+    });
+
+    simgFont(x, 15, false, SIMG.GRAY);
+    x.fillText(BRAND_FOOT || '', SIMG.ML, SIMG.H - SIMG.MB + 8);
+    x.textAlign = 'right';
+    x.fillText('제출 ' + (payload.submittedAtLocal || '') + '  ·  ' + pageNo + ' / ' + total,
+      SIMG.W - SIMG.MR, SIMG.H - SIMG.MB + 8);
+    x.textAlign = 'left';
+
+    return c.toDataURL('image/png');
+  }
+
+  function simgRender(payload, sigImg) {
+    var pages = simgPaginate(simgBlocks(payload));
+    var total = pages.length;
+    var out = [];
+    for (var i = 0; i < total; i++) {
+      out.push(simgRenderPage(pages[i], i + 1, total, payload, sigImg));
+    }
+    return out;
+  }
+
+  /* 서명 이미지를 먼저 불러온 뒤 페이지 PNG(data URL) 배열을 만듭니다. */
+  function makeSurveyImages(payload) {
+    return new Promise(function (resolve) {
+      var done = false;
+      function go(img) {
+        if (done) return;
+        done = true;
+        var out = [];
+        try { out = simgRender(payload, img) || []; } catch (e) { out = []; }
+        resolve(out);
+      }
+      if (!payload.signature) { go(null); return; }
+      var im = new Image();
+      im.onload = function () { go(im); };
+      im.onerror = function () { go(null); };
+      try { im.src = payload.signature; } catch (e) { go(null); }
+      setTimeout(function () { go(im.complete && im.naturalWidth ? im : null); }, 5000);
+    });
+  }
+
   function submit() {
     if (busy || submitted) return;
     var bad = validate();
@@ -1795,8 +2021,18 @@ window.FORM_META = {type:"parenting", name:"발달·양육 길잡이 상담 사�
     busy = true;
     var oldLabel = submitBtn.innerHTML;
     submitBtn.disabled = true;
-    submitBtn.textContent = '전송 중…';
+    submitBtn.textContent = '설문 이미지 만드는 중…';
 
+    /* 작성 내용 전체 + 서명을 PNG 로 먼저 만들어 함께 보냅니다. (CRM 설문 미리보기용) */
+    makeSurveyImages(payload).then(function (imgs) {
+      if (imgs && imgs.length) payload.surveyImages = imgs;
+      submitBtn.textContent = '전송 중…';
+      sendPayload(payload, oldLabel);
+    });
+  }
+
+  /* 이미지를 만든 뒤 실제 전송을 맡는 부분 (기존 submit 의 전송 코드) */
+  function sendPayload(payload, oldLabel) {
     var ctrl = ('AbortController' in window) ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 30000);
 
