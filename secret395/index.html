@@ -228,7 +228,7 @@
       <span class="mark" aria-hidden="true"></span>
       <span class="txt"><b>지킴컨설팅</b><small>JIKIM CONSULTING</small></span>
     </a>
-    <span class="top-note">자료 허브 · 상담자료·도구 13종</span>
+    <span class="top-note">자료 허브 · 상담자료·도구 17종</span>
   </div>
 </header>
 
@@ -272,7 +272,7 @@
 </div>
 
 <noscript>
-  <div class="wrap" style="padding:16px 0;color:#7d4f1d;font-size:13px">자료 목록을 보려면 브라우저에서 자바스크립트를 켜 주세요. 자료 주소는 아래와 같습니다.<br>https://jikimlab.com/secret395/silson-guide.html · cerebrovascular-guide.html · cardiovascular-guide.html · circulatory-guide.html · cancer-guide.html · dementia-guide.html · silson-calculator.html · customer-reference.html · proposal-content-studio.html · coverage-report.html · short-pay-whole-life-guide.html · term-life-guide.html · annuity-guide.html</div>
+  <div class="wrap" style="padding:16px 0;color:#7d4f1d;font-size:13px">자료 목록을 보려면 브라우저에서 자바스크립트를 켜 주세요. 자료 주소는 아래와 같습니다.<br>https://jikimlab.com/secret395/silson-guide.html · cerebrovascular-guide.html · cardiovascular-guide.html · circulatory-guide.html · cancer-guide.html · dementia-guide.html · silson-calculator.html · customer-reference.html · proposal-content-studio.html · coverage-report.html · short-pay-whole-life-guide.html · term-life-guide.html · annuity-guide.html<br>공란 인쇄 양식: print/print-fingerprint.html · print/print-insurance-v1.html · print/print-insurance-v2.html · print/print-parenting.html</div>
 </noscript>
 
 <script>
@@ -365,6 +365,34 @@
           points: ["연금 수령 방식", "세제혜택·과세이연", "맞춤 설계 포인트"],
           url: BASE + "annuity-guide.html" }
       ]
+    },
+    {
+      no: "Section 04",
+      title: "공란 인쇄 양식",
+      count: "4종",
+      desc: "상담 자리에 들고 가는 빈 양식입니다. 손으로 적는 편이 편한 고객께 A4 세로로 인쇄해 드리고, 작성한 뒤에는 전자 양식으로 옮겨 받으세요.",
+      items: [
+        { no: "14", name: "지문적성검사 공란 양식", tag: "손작성 인쇄",
+          desc: "검사 대상자·보호자 정보부터 동의까지 손으로 적는 질문지 · A4 세로 인쇄",
+          points: ["대상자·보호자 정보", "신청 이유·궁금한 점", "동의 3종"],
+          openLabel: "인쇄용 열기",
+          url: "https://jikimlab.com/secret395/print/print-fingerprint.html" },
+        { no: "15", name: "보험상담 공란 양식 (기본)", tag: "손작성 인쇄",
+          desc: "고객 기본정보와 기존 보험·건강 이력을 적는 기본 질문지 · A4 세로 인쇄",
+          points: ["고객 기본정보", "기존 보험 확인", "건강·치료 이력"],
+          openLabel: "인쇄용 열기",
+          url: "https://jikimlab.com/secret395/print/print-insurance-v1.html" },
+        { no: "16", name: "보험상담 공란 양식 (심화)", tag: "손작성 인쇄",
+          desc: "카톡으로 보내던 12단계 심화 질문지를 종이로 옮긴 양식 · A4 세로 인쇄",
+          points: ["12단계 심화", "제3자 제공 동의", "카톡 발송 대응"],
+          openLabel: "인쇄용 열기",
+          url: "https://jikimlab.com/secret395/print/print-insurance-v2.html" },
+        { no: "17", name: "발달·양육 상담 공란 양식", tag: "손작성 인쇄",
+          desc: "아이의 발달 과정과 지원제도까지 적는 질문지 · A4 세로 인쇄",
+          points: ["아동·보호자 정보", "발달·검진 이력", "지원제도"],
+          openLabel: "인쇄용 열기",
+          url: "https://jikimlab.com/secret395/print/print-parenting.html" }
+      ]
     }
   ];
 
@@ -409,7 +437,7 @@
     open.rel = "noopener";
     open.setAttribute("data-open", item.name);
     open.setAttribute("aria-label", item.name + " 새 창에서 열기");
-    open.innerHTML = '열기<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    open.innerHTML = (item.openLabel || "열기") + '<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
     var copy = el("button", "btn soft copy-btn", "링크 복사");
     copy.type = "button";
