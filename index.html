@@ -1445,6 +1445,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .info__row{grid-template-columns:1fr;gap:3px}
 }
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WN0BKRMMLM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WN0BKRMMLM');
+</script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -4407,6 +4415,20 @@ wcs_add["wa"] = "33719abb74246c";
 if(window.wcs) {
   wcs_do();
 }
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target && e.target.closest ? e.target.closest('a') : null;
+  if (!a) return;
+  var href = a.getAttribute('href') || '';
+  var name = null;
+  if (href.indexOf('tel:') === 0) name = 'click_call';
+  else if (href.indexOf('place.naver.com') > -1) name = 'click_naver_booking';
+  else if (href.indexOf('pf.kakao.com') > -1) name = 'click_kakao';
+  if (name && typeof gtag === 'function') {
+    gtag('event', name, { link_url: href, link_text: (a.textContent || '').trim().slice(0, 50) });
+  }
+});
 </script>
 </body>
 </html>
