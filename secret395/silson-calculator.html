@@ -224,6 +224,38 @@
     .gen1-types span{height:100%}
   }
   .gen1-notice-text{font-size:12.5px;color:#5A5445;line-height:1.75;margin-top:8px}
+  .gen1-row{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:13px}
+  @media (min-width:641px){.gen1-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+  .gen1-box select{width:100%;padding:11px 12px;border:1px solid var(--bd-gold);border-radius:10px;background:#fff;font-size:13.5px;font-weight:700;color:var(--green);font-family:inherit;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--green) 50%),linear-gradient(135deg,var(--green) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:32px}
+  .gen1-date{display:flex;align-items:center;gap:8px}
+  .gen1-date select{flex:1 1 0;min-width:0;max-width:190px}
+  .g1-check{display:flex;align-items:center;gap:7px;margin-top:9px;font-size:12.5px;color:#5A5445;cursor:pointer}
+  .g1-check input{width:15px;height:15px;accent-color:var(--green)}
+  .g1-match{margin-top:15px;background:#fff;border:1px solid var(--bd-gold);border-radius:12px;padding:14px 15px}
+  .g1-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .g1-name{font-size:14.5px;font-weight:800;color:var(--green-deep);letter-spacing:-0.02em}
+  .g1-period{font-size:11.5px;font-weight:800;color:var(--gold-ink);background:var(--gold-tint);border:1px solid var(--bd-gold);border-radius:999px;padding:4px 10px}
+  .g1-spec{margin:11px 0 0}
+  .g1-spec > div{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px dashed var(--bd);font-size:12.5px;line-height:1.55}
+  .g1-spec > div:first-child{border-top:0;padding-top:2px}
+  .g1-spec dt{color:var(--muted);font-weight:700;flex:0 0 auto;margin:0}
+  .g1-spec dd{margin:0;font-weight:800;color:var(--green-deep);text-align:right;line-height:1.5}
+  .g1-spec dd small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:2px}
+  .g1-note{font-size:11.5px;color:#6F6350;line-height:1.65;margin-top:10px}
+  .g1-warn{display:flex;gap:6px;align-items:flex-start;margin-top:9px;font-size:11.5px;font-weight:700;color:#8A5B18;background:#FDF3E2;border-radius:9px;padding:8px 10px;line-height:1.55}
+  .g1-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:11px}
+  .g1-pdf{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--green);text-decoration:none;border:1px solid var(--bd-gold);border-radius:999px;padding:7px 12px;background:var(--gold-tint)}
+  .g1-pdf:hover{background:#fff}
+  .g1-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .g1-chips .cap{font-size:11px;font-weight:700;color:var(--muted);width:100%}
+  .g1-chip{font-size:11.5px;font-weight:700;color:var(--green);background:#fff;border:1px solid var(--bd);border-radius:999px;padding:6px 10px;cursor:pointer;font-family:inherit;line-height:1.3;max-width:100%;text-align:left}
+  .g1-chip.on{background:var(--green);border-color:var(--green);color:#fff}
+  .g1-fine{margin-top:12px;border-top:1px dashed var(--bd);padding-top:10px}
+  .g1-fine summary{font-size:12px;font-weight:800;color:var(--green);cursor:pointer}
+  .g1-fine .fields{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+  @media (min-width:641px){.g1-fine .fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .g1-fine label{font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px}
+  .g1-fine input{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:9px;font-size:13px;font-weight:700;color:var(--green-deep);font-family:inherit}
   .seg{display:flex;background:var(--green-soft);border:1px solid rgba(30,77,64,.08);border-radius:999px;padding:3px;gap:3px}
   .seg label{flex:1;text-align:center;position:relative;cursor:pointer}
   .seg input{position:absolute;opacity:0;width:1px;height:1px}
@@ -456,25 +488,53 @@
     </div>
 
     <section class="gen1-box" id="gen1Field" hidden aria-labelledby="gen1Title">
-      <h3 class="gen1-h" id="gen1Title">1세대 가입 유형 <span class="tagline">증권에서 확인</span></h3>
-      <p class="hint">1세대는 2009년 10월 표준화 이전 상품이라 회사별 약관이 다릅니다. 증권의 보험사로 유형을 골라 주세요.</p>
+      <h3 class="gen1-h" id="gen1Title">1세대 가입 정보 <span class="tagline">증권에서 확인</span></h3>
+      <p class="hint">1세대는 2009년 10월 표준화 이전 상품이라 보험사·가입시기별 약관이 다릅니다. 보험사와 가입 연월을 고르면 그 시기 약관의 지급 기준(보장률·공제·한도)을 찾아 계산에 그대로 반영합니다.</p>
 
-      <fieldset class="fs">
-        <legend>보험사 유형</legend>
-        <div class="gen1-types">
-          <label><input type="radio" name="gen1Type" value="damage" checked><span>손해보험 <small>(입원 100% 보상)</small></span></label>
-          <label><input type="radio" name="gen1Type" value="life"><span>생명보험 <small>(입원 80% 보상)</small></span></label>
-          <label><input type="radio" name="gen1Type" value="unknown"><span>모르겠음 <small>(증권 확인 필요)</small></span></label>
-        </div>
-      </fieldset>
+      <div class="gen1-row">
+        <fieldset class="fs">
+          <legend>① 보험사</legend>
+          <select id="g1Insurer" aria-label="보험사 선택">
+            <option value="">선택해 주세요</option>
+            <option value="hyundai">현대해상 · 손해보험</option>
+            <option value="kb">KB손해보험 · 손해보험</option>
+            <option value="db">DB손해보험 · 손해보험</option>
+            <option value="shinhan">신한라이프 · 단체실손</option>
+            <option value="kyobo">교보생명 · 생명보험</option>
+            <option value="other">기타 · 모르겠음</option>
+          </select>
+        </fieldset>
 
-      <fieldset class="fs">
-        <legend>통원 공제 <span class="opt">(통원 시)</span></legend>
-        <div class="seg">
-          <label><input type="radio" name="gen1Deduct" value="5000" checked><span>5천원</span></label>
-          <label><input type="radio" name="gen1Deduct" value="10000"><span>1만원</span></label>
-        </div>
-      </fieldset>
+        <fieldset class="fs">
+          <legend>② 가입 연월 <span class="opt">(증권의 계약일)</span></legend>
+          <div class="gen1-date">
+            <select id="g1Year" aria-label="가입 연도"></select>
+            <select id="g1Month" aria-label="가입 월"></select>
+          </div>
+          <label class="g1-check"><input type="checkbox" id="g1NoDate"> 가입일을 모르겠어요</label>
+        </fieldset>
+      </div>
+
+      <div class="g1-match" id="g1Match" hidden></div>
+
+      <div id="g1Fallback" hidden>
+        <fieldset class="fs">
+          <legend>보험사 유형</legend>
+          <div class="gen1-types">
+            <label><input type="radio" name="gen1Type" value="damage" checked><span>손해보험 <small>(입원 100% 보상)</small></span></label>
+            <label><input type="radio" name="gen1Type" value="life"><span>생명보험 <small>(입원 80% 보상)</small></span></label>
+            <label><input type="radio" name="gen1Type" value="unknown"><span>모르겠음 <small>(증권 확인 필요)</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend>통원 공제 <span class="opt">(통원 시)</span></legend>
+          <div class="seg">
+            <label><input type="radio" name="gen1Deduct" value="5000" checked><span>5천원</span></label>
+            <label><input type="radio" name="gen1Deduct" value="10000"><span>1만원</span></label>
+          </div>
+        </fieldset>
+      </div>
 
       <p class="gen1-hint" id="gen1Hint">급여·비급여를 합산해 계산하는 참고 계산입니다. 실제 지급액은 가입 약관에 따라 달라집니다.</p>
     </section>
@@ -644,7 +704,7 @@
 
     <div class="card" id="gen1NoticeCard" hidden>
       <h2>1세대 가입자 안내 <span class="tagline">반드시 확인</span></h2>
-      <p class="gen1-notice-text" id="gen1NoticeText">1세대는 2009년 10월 표준화 이전 상품으로 회사·가입시기별 약관이 달라, 실제 지급액은 가입 약관에 따라 달라질 수 있습니다. (입원 가입한도 3천만~1억원, 통원 회당 10~100만원 등 한도는 별도 확인)</p>
+      <p class="gen1-notice-text" id="gen1NoticeText">1세대는 2009년 10월 표준화 이전 상품으로 회사·가입시기별 약관이 달라, 실제 지급액은 가입 약관에 따라 달라질 수 있습니다. 위에서 고른 보험사·가입시기로 해당 약관 기준을 찾아 계산했습니다. 증권에 적힌 입원·통원 한도와 통원 공제액이 다르면 ‘한도·공제 수치 직접 조정’에서 바꿔 주세요.</p>
       <p class="hint">보험사 앱이나 증권에서 가입 보험사(손해보험/생명보험), 통원 공제액, 가입 한도를 확인하실 수 있습니다.</p>
     </div>
 
@@ -738,6 +798,85 @@
     ].join("\n")
   };
 
+  /* ---------- 1세대 보험사·가입시기 약관 매칭 데이터 ----------
+     2026-12 약관 원문(현대해상·KB·DB·신한라이프 PDF, 교보생명은 생명보험협회 공시·보도)에서 확인한 값.
+     inLimit·outDeduct·outLimit 이 null 이면 그 금액은 약관에 없고 증권에 기재된 가입금액을 따릅니다. */
+  var G1P = {"hyundai":[["무배당 행복을다모은보험(Hi0505)(1편_총칙,장기)","2005-09-12","2006-04-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/happyall_policy(Hi0505)_0912_1.pdf"],["무배당 행복을다모은보험(Hi0604)","2006-04-01","2007-10-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/policy(Hi0604)_24.pdf"],["무배당 닥터코리아간병보험(Hi0607)","2006-07-03","2006-08-02","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/doctorkorea(Hi0607)_policy0.pdf"],["무배당 현대닥터코리아메디컬보험(Hi0610)(11~14종)","2006-10-13","2007-04-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/doctorkorea(Hi0610)_policy.pdf"],["무배당 굿앤굿어린이CI보험(Hi0701)","2007-01-08","2007-10-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/child_3.pdf"],["무배당 뉴현대닥터코리아메디컬보험(Hi0703)(1,2,4종)","2007-03-09","2007-10-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/newdoctor(Hi0703)_%20policy1.pdf"],["무배당 하이라이프80평생의료보험(Hi0703)","2007-03-12","2007-10-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/hilife80(Hi0703)_policy.pdf"],["무배당 하이케어의료보험(Hi0604)","2007-04-02","2007-10-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/policy(Hi0604)22.pdf"],["무배당 하이웰스어린이보험(Hi0704)","2007-04-02","2007-10-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/hiwellsch(Hi0704)_policy.pdf"],["무배당 현대닥터코리아메디컬보험(Hi0710)(3종)","2007-10-01","2008-04-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/hydoctorkoreamedical(Hi0710)3_1.pdf"],["무배당 현대닥터코리아메디컬보험(Hi0710)(1,2,4종)","2007-10-01","2008-04-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/doctorkoreamedical(Hi0710)124_1.pdf"],["무배당 행복을다모은보험(Hi0710)","2007-10-01","2008-04-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/happy(Hi0710)_1.pdf"],["무배당 하이케어의료보험(Hi0710)","2007-10-01","2008-04-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/hicare(Hi0710)_1.pdf"],["무배당 하이웰스어린이보험(Hi0710)","2007-10-01","2007-12-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/hiwellschile(Hi0710)_1.pdf"],["무배당 하이라이프80평생의료보험(Hi0710)","2007-10-01","2008-04-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/hilife80(Hi0710)_1.pdf"],["무배당 닥터코리아간병보험(Hi0710)","2007-10-01","2008-04-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/doctorkoreacare(Hi0710)_1.pdf"],["무배당 굿앤굿어린이CI보험(Hi0710)","2007-10-01","2008-04-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/goodchildci(Hi0710)_1.pdf"],["무배당 하이웰스어린이보험(Hi0712)","2007-12-01","2008-04-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/hiwellskid(Hi0712)_1.pdf"],["무배당 현대닥터코리아메디컬보험(Hi0804)(3종)","2008-04-01","2009-04-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/hydoctorkoreamedical(Hi0804)3_1.pdf"],["무배당 현대닥터코리아메디컬보험(Hi0804)(1,2,4종)","2008-04-01","2008-12-23","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/hydoctorkoreamedical(Hi0804)124_1.pdf"],["무배당 행복을다모은보험(Hi0804)","2008-04-01","2008-10-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/30.pdf"],["무배당 하이케어의료보험(Hi0804)","2008-04-01","2009-04-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/hicaremedical(Hi0804)_1.pdf"],["무배당 하이웰스어린이보험(Hi0804)","2008-04-01","2009-04-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/hiwellschild(Hi0804)_1.pdf"],["무배당 하이라이프80평생의료보험(Hi0804)","2008-04-01","2009-04-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/hilife80(Hi0804)_1.pdf"],["무배당 굿앤굿어린이CI보험(Hi0804)","2008-04-01","2008-09-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/goodchildCI(Hi0804)_1.pdf"],["무배당 100세행복보장보험(Hi0804)","2008-04-15","2009-04-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/100happy_10.pdf"],["무배당 굿앤굿어린이CI보험(Hi0809)","2008-09-01","2009-04-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/childCI(Hi0809)_1.pdf"],["무배당 현대닥터코리아의료보험(Hi0809) (3종)","2008-09-10","2009-04-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/3-3.pdf"],["무배당 현대닥터코리아의료보험(Hi0809) (1,2,4종)","2008-09-10","2009-04-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/3-124.pdf"],["무배당 행복을다모은보험(Hi0810)","2008-10-01","2009-04-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/goods/3.pdf"],["무배당 하이라이프하이콜종합보험(Hi0904)","2009-04-01","2009-08-01","https://www.hi.co.kr/FileActionServlet/preview/0/data/201311/hicalltotal_hi0904_1.pdf"]],"kb":[["무배당 또하나의의료보험(L5.12)","2005-12-29","2006-03-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2868_1_1.pdf"],["무배당 또하나의의료보험(L6.04)","2006-04-03","2007-04-02","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2870_1_1.pdf"],["무배당 엘플라워희망보험(L6.10)","2007-02-12","2007-03-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2900_1_1.pdf"],["무배당 LIG웰빙보험(장기)","2007-02-12","2007-03-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2812_1_1.pdf"],["무배당 LIG웰빙보험(장기)","2007-04-01","2007-09-30","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2812_1_1_20070401.pdf"],["무배당 엘플라워희망보험(L7.04)","2007-04-02","2007-09-30","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2931_1_1.pdF"],["무배당 또하나의의료보험(L7.04)","2007-04-02","2007-09-30","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2906_1_1.pdf"],["무배당 꼬꼬마자녀보험(L7.04)","2007-04-02","2007-09-30","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2924_1_1.pdf"],["무배당 엘플라워 골드키즈보험(L7.05)","2007-05-21","2007-09-30","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2933_1_1.pdf"],["무배당희망구름자녀보험(L7.10)","2007-10-01","2008-03-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2941_1_1.pdf"],["무배당또하나의의료보험(L7.10)","2007-10-01","2008-03-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2939_1_1.pdf"],["무배당 LIG희망보험(L7.10)_GA","2007-10-01","2008-03-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2965_1_1.pdf"],["무배당 LIG희망보험(L7.10)","2007-10-01","2008-03-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2966_1_1.pdf"],["무배당 LIG웰빙보험(장기)","2007-10-01","2008-03-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2812_1_1_(20071001).pdf"],["무배당 LIG꼬꼬마자녀보험(L7.10)","2007-10-01","2008-03-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2961_1_1.pdf"],["무배당 LIG골드키즈보험(L7.10)","2007-10-01","2008-03-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2968_1_1.pdf"],["무배당 LIG닥터플러스보험(L8.02)_GA","2008-02-01","2008-03-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2974_1_1.pdf"],["무배당 희망구름자녀보험(L8.04)","2008-04-01","2009-03-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2A02_1_1.pdf"],["무배당 또하나의의료보험(L8.04)","2008-04-01","2009-03-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2A00_1_1.pdf"],["무배당 LIG헬스케어건강보험(L8.04)_GA","2008-04-01","2008-06-30","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2975_2988_2A15_1_1.pdf"],["무배당 LIG헬스케어건강보험(L8.04)","2008-04-01","2008-06-30","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2975_2988_2A15_1_1.pdf"],["무배당 LIG자녀사랑꼬꼬마보험(L8.04)","2008-04-01","2008-11-07","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2984_1_1.pdf"],["무배당 LIG웰빙보험(장기)","2008-04-01","2008-06-30","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2812_1_1_20080401.pdf"],["무배당 LIG닥터플러스보험(L8.04)_GA","2008-04-01","2008-06-30","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2976_1_1.pdf"],["무배당 LIG골드키즈보험(L8.04)","2008-04-01","2008-08-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2993_1_1.pdf"],["무배당 LIG헬스케어건강보험(L8.07)","2008-07-01","2008-08-19","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2A20_1_1_200807%5B0%5D.pdf"],["무배당 LIG웰빙보험(장기)","2008-07-01","2008-08-19","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2812_1_1_20080701.pdf"],["무배당 LIG닥터플러스보험(L8.07)_GA","2008-07-01","2008-08-19","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2A21_1_1_200807.pdf"],["무배당 LIG헬스케어건강보험(L8.07)","2008-08-20","2008-10-08","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2A20_1_1_200808.PDF"],["무배당 LIG웰빙보험(장기)","2008-08-20","2008-10-08","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2812_1_1_20080820.pdf.pdf"],["무배당 LIG닥터플러스보험(L8.07)_GA","2008-08-20","2008-10-08","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2A21_1_1_200808.pdf"],["무배당 LIG생활보장보험(L8.09)","2008-09-05","2008-10-19","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2A23_1_1_20080905.pdf"],["무배당 LIG헬스케어건강보험(L8.07)","2008-10-09","2009-03-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2A20_1_1_200810.PDF"],["무배당 LIG웰빙보험(장기)","2008-10-09","2009-03-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2812_1_1_20081009.pdf"],["무배당 LIG닥터플러스보험(L8.07)_GA","2008-10-09","2009-03-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2A21_1_1_200810.pdf"],["무배당 LIG생활보장보험(L8.09)","2008-10-20","2009-03-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2A23_1_1_20081020.pdf"],["무배당 LIG희망플러스자녀보험(L8.11)","2008-11-03","2009-03-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2A28_1_1_20081103.pdf"],["무배당 LIG희망플러스자녀보험(L8.11)","2008-11-26","2009-03-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2A32_1_1.pdf"],["무배당 LIG희망플러스자녀보험(L9.04)","2009-04-01","2009-07-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2A54_1_1.pdf"],["무배당 LIG헬스케어건강보험(L9.04)","2009-04-01","2009-07-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2A51_1_1.pdf"],["무배당 LIG웰빙보험(장기)","2009-04-01","2009-07-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2812_1_1_20090401.pdf"],["무배당 LIG생활보장보험(L9.04)","2009-04-01","2009-07-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2A50_1_1.pdf"],["무배당 LIG닥터플러스보험(L9.04)_GA","2009-04-01","2009-07-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2A49_1_1.pdf"],["무배당 LIG뉴라이프건강보험(L9.04)","2009-04-14","2009-07-31","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=2A64_1_1.pdf"],["무배당 LIG희망플러스자녀보험(L9.08)","2009-08-01","2009-09-30","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=21088_1_1.pdf"],["무배당 LIG헬스케어건강보험(L9.08)","2009-08-01","2009-09-30","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=21085_1_1.pdf"],["무배당 LIG웰빙보험(장기)","2009-08-01","2009-09-30","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20812_1_1_20090801.pdf"],["무배당 LIG생활보장보험(L9.08)","2009-08-01","2009-09-30","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=21084_1_1.pdf"],["무배당 LIG닥터플러스보험(L9.08)_GA","2009-08-01","2009-09-30","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=21083_1_1.pdf"],["무배당 LIG뉴라이프건강보험(L9.08)","2009-08-01","2009-09-30","https://www.kbinsure.co.kr/CG802030003.ec?fileNm=21091_1_1.Pdf"]],"shinhan":[["(무)신한단체실손의료보험(갱신형)","2004-02-16","2004-03-31","https://www.shinhanlife.co.kr/bizxpress/cdh/cdhi/gd/pr/__etc/%5B3%5D11%5B1%5D.%EC%95%BD%EA%B4%80(20050302)-1.pdf"],["(무)신한단체실손의료보험(갱신형)","2005-02-25","2006-02-25","https://www.shinhanlife.co.kr/bizxpress/cdh/cdhi/gd/pr/__etc/%5B3%5D11%5B1%5D.%EC%95%BD%EA%B4%80(20050307)-1.pdf"],["(무)신한단체실손의료보험(갱신형)","2009-02-26","2009-03-31","https://www.shinhanlife.co.kr/bizxpress/cdh/cdhi/gd/pr/__etc/%5B3%5D(%EB%AC%B4)%EC%8B%A0%ED%95%9C%EB%8B%A8%EC%B2%B4%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%98(2009)%20%EC%95%BD%EA%B4%80.pdf"],["(무)신한단체실손의료보험(갱신형)","2009-04-01","2010-03-31","https://www.shinhanlife.co.kr/bizxpress/cdh/cdhi/gd/pr/__etc/%5B3%5D(%EB%AC%B4)%EC%8B%A0%ED%95%9C%EB%8B%A8%EC%B2%B4%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%98(2009)%20%EC%95%BD%EA%B4%80.pdf"]],"db":[["장기종합자녀사랑보험","1997-03-10","1997-06-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/134_%EC%95%BD%EA%B4%801_%EC%9E%A5%EA%B8%B0%EC%A2%85%ED%95%A9%EC%9E%90%EB%85%80%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%98.pdf"],["장기종합신자녀사랑보험","1997-07-01","1999-05-01","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/134_%EC%95%BD%EA%B4%802_%EC%9E%90%EB%85%80%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%98.pdf"],["무배당 장기간병 동부건강의료보험","2003-04-01","2003-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/179_%EC%95%BD%EA%B4%801_%E7%84%A1%EB%8F%99%EB%B6%80%EA%B1%B4%EA%B0%95%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%98.pdf"],["무배당 장기간병 동부건강의료보험Ⅱ","2003-10-01","2004-12-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/179_%EC%95%BD%EA%B4%802_%E7%84%A1%EB%8F%99%EB%B6%80%EA%B1%B4%EA%B0%95%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%98%E2%85%A1.pdf"],["무배당 동부큰사랑자녀보험Ⅱ","2003-10-01","2004-08-09","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/178_20031001_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%EB%8F%99%EB%B6%80%ED%81%B0%EC%82%AC%EB%9E%91%EC%9E%90%EB%85%80%EB%B3%B4%ED%97%98%E2%85%A1%280%29.pdf"],["무배당 동부 건강OK 의료보장보험Ⅲ","2003-10-01","2005-04-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/183_%EC%95%BD%EA%B4%801_%EB%AC%B4%EB%B0%B0%EB%8B%B9%EB%8F%99%EB%B6%80%EA%B1%B4%EA%B0%95OK%EC%9D%98%EB%A3%8C%EB%B3%B4%EC%9E%A5%EB%B3%B4%ED%97%98%E2%85%A2.pdf"],["무배당컨버전스보험","2004-04-16","2005-04-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/30299_%EC%BB%A8%EB%B2%84%EC%A0%84%EC%8A%A4%EB%B3%B4%ED%97%98_20040416.pdf"],["무배당프로미가족사랑보험 (성인형)0505","2005-05-02","2006-01-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/315_20050502_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EA%B0%80%EC%A1%B1%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%98%20%28%EC%84%B1%EC%9D%B8%ED%98%95%290505.pdf"],["무배당컨버전스보험(0505판매)","2005-05-02","2005-09-04","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/299_20050502_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%EC%BB%A8%EB%B2%84%EC%A0%84%EC%8A%A4%EB%B3%B4%ED%97%98%280505%ED%8C%90%EB%A7%A4%29.pdf"],["무배당건강OK의료보장보험0505","2005-05-02","2005-09-12","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/207_%EC%95%BD%EA%B4%801_%EB%AC%B4%EB%B0%B0%EB%8B%B9%EA%B1%B4%EA%B0%95OK%EC%9D%98%EB%A3%8C%EB%B3%B4%EC%9E%A5%EB%B3%B4%ED%97%980505.pdf"],["무배당 이지스라이프보험0509","2005-09-01","2006-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/225_20050901_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%EC%9D%B4%EC%A7%80%EC%8A%A4%EB%9D%BC%EC%9D%B4%ED%94%84%EB%B3%B4%ED%97%980509.pdf"],["무배당 프로미 리더스헬스케어보험0508","2005-09-02","2006-01-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/319_20050902_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%20%EB%A6%AC%EB%8D%94%EC%8A%A4%ED%97%AC%EC%8A%A4%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%980508.pdf"],["컨버전스보험0509","2005-09-05","2006-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/299_20050905_%EC%95%BD%EA%B4%80_%EC%BB%A8%EB%B2%84%EC%A0%84%EC%8A%A4%EB%B3%B4%ED%97%980509%5B1%5D.pdf"],["무배당건강OK의료보장보험0509","2005-09-12","2006-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/226_%EC%95%BD%EA%B4%801_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%EA%B1%B4%EA%B0%95OK%EC%9D%98%EB%A3%8C%EB%B3%B4%EC%9E%A5%EB%B3%B4%ED%97%980509.pdf"],["무배당 프로미 베스트 가족사랑보험(자녀형)0512","2005-12-19","2006-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/321_%EC%95%BD%EA%B4%801_%ED%94%84%EB%A1%9C%EB%AF%B8%EB%B2%A0%EC%8A%A4%ED%8A%B8%EA%B0%80%EC%A1%B1%EC%82%AC%EB%9E%910505%28%EC%9E%90%EB%85%80%ED%98%95%29.pdf"],["무배당 프로미 베스트 가족사랑보험(성인형)0512","2005-12-19","2006-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/321_20051219_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%20%EB%B2%A0%EC%8A%A4%ED%8A%B8%20%EA%B0%80%EC%A1%B1%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%98%28%EC%84%B1%EC%9D%B8%ED%98%95%290512.pdf"],["무배당 프로미 뷰티라이프보험0601","2006-01-16","2006-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/232_20060116_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%20%EB%B7%B0%ED%8B%B0%EB%9D%BC%EC%9D%B4%ED%94%84%EB%B3%B4%ED%97%980601.pdf"],["무배당 프로미라이프 컨버전스보험(06.4월 판매개시)","2006-04-01","2006-10-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/299_20060401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%BB%A8%EB%B2%84%EC%A0%84%EC%8A%A4%EB%B3%B4%ED%97%98%2806.4%EC%9B%94%20%ED%8C%90%EB%A7%A4%EA%B0%9C%EC%8B%9C%29%5B2%5D.pdf"],["무배당 프로미라이프 이지스건강보험0604","2006-04-01","2006-10-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/225_20060401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%9D%B4%EC%A7%80%EC%8A%A4%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980604.pdf"],["무배당 프로미라이프 뷰티케어보험0604","2006-04-01","2007-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/234_20060401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B7%B0%ED%8B%B0%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%980604.pdf"],["무배당 프로미라이프 다이렉트헬스보험0604","2006-04-01","2007-01-10","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/239_20060401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%ED%97%AC%EC%8A%A4%EB%B3%B4%ED%97%980604%5B1%5D.pdf"],["무배당 프로미라이프 건강OK의료보험0604","2006-04-01","2006-10-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/226_20060401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B1%B4%EA%B0%95OK%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%980604.pdf"],["무배당 프로미라이프 가족사랑보험0604(자녀형)","2006-04-01","2007-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/326_20060401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%980604.pdf"],["무배당 프로미라이프 가족사랑보험0604(성인형)","2006-04-01","2007-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/30326_20060401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%980604%28%EC%84%B1%EC%9D%B8%ED%98%95%29.pdf"],["무배당 프로미라이프 큰별사랑보험 0605 - 태아형,자녀형","2006-05-18","2007-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/241_20060518_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%ED%81%B0%EB%B3%84%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%98%200605%5B1%5D.pdf"],["무배당 프로미라이프 가족건강보험0610(자녀형)","2006-10-16","2007-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/332_20061016_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980610.pdf"],["무배당 프로미라이프 가족건강보험0610(성인형)","2006-10-16","2007-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/332_20061016_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980610%28%EC%84%B1%EC%9D%B8%ED%98%95%29.pdf"],["무배당 프로미라이프 다이렉트헬스보험0604(KGA)","2006-10-18","2007-02-15","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/245_20061018_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%ED%97%AC%EC%8A%A4%EB%B3%B4%ED%97%980604%28KGA%29%5B1%5D.pdf"],["무배당 프로미라이프 컨버전스보험(06.11월 판매개시)","2006-11-01","2007-01-15","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/299_20061101_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%BB%A8%EB%B2%84%EC%A0%84%EC%8A%A4%EB%B3%B4%ED%97%98%2806.11%EC%9B%94%20%ED%8C%90%EB%A7%A4%EA%B0%9C%EC%8B%9C%29%5B1%5D.pdf"],["무배당 프로미라이프 이지스건강보험0611","2006-11-01","2007-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/248_20061101_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%9D%B4%EC%A7%80%EC%8A%A4%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980611.pdf"],["무배당 프로미라이프 건강OK의료보험0611(OK의료플랜)","2006-11-01","2007-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/247_20061101_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B1%B4%EA%B0%95OK%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%980611%28OK%EC%9D%98%EB%A3%8C%ED%94%8C%EB%9E%9C%29.pdf"],["무배당 프로미라이프 건강OK의료보험0611","2006-11-01","2007-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/249_20061101_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B1%B4%EA%B0%95OK%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%980611%280%29.pdf"],["무배당 프로미라이프 드림케어보험0611","2006-11-07","2007-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/246_20061107_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%93%9C%EB%A6%BC%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%980611.pdf"],["무배당 프로미라이프 베스트자녀사랑보험0611","2006-12-14","2007-04-01","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/240_20061214_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%9E%90%EB%85%80%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%980611.pdf"],["무배당 프로미라이프 다이렉트으뜸안심보험0701-vip의료보장플랜","2007-01-02","2007-04-01","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/250_20070102_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%20%EC%9C%BC%EB%9C%B8%EC%95%88%EC%8B%AC%EB%B3%B4%ED%97%980701.pdf"],["무배당 프로미라이프 컨버전스보험(07.1월 판매개시)","2007-01-16","2007-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/30299_20070116_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%BB%A8%EB%B2%84%EC%A0%84%EC%8A%A4%EB%B3%B4%ED%97%98%2807.1%EC%9B%94%20%ED%8C%90%EB%A7%A4%EA%B0%9C%EC%8B%9C%29.pdf"],["무배당 프로미라이프 다이렉트헬스보험0612(KGA)","2007-02-16","2007-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/245_20070216_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%ED%97%AC%EC%8A%A4%EB%B3%B4%ED%97%980612%28KGA%29.pdf"],["무배당 프로미라이프 다이렉트으뜸안심보험0701-VIP의료보장A~E","2007-02-22","2007-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/250_20070222_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%EC%9C%BC%EB%9C%B8%EC%95%88%EC%8B%AC%EB%B3%B4%ED%97%980701-VIP%EC%9D%98%EB%A3%8C%EB%B3%B4%EC%9E%A5A~E.pdf"],["무배당 프로미라이프 큰별사랑보험0704(태아형,자녀형)","2007-04-01","2007-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/253_20070401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%ED%81%B0%EB%B3%84%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%980704%28%ED%83%9C%EC%95%84%ED%98%95%2C%EC%9E%90%EB%85%80%ED%98%95%29%5B2%5D.pdf"],["무배당 프로미라이프 컨버전스보험(07.4월 판매개시)","2007-04-01","2007-05-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/30299_20070401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%BB%A8%EB%B2%84%EC%A0%84%EC%8A%A4%EB%B3%B4%ED%97%98%2807.4%EC%9B%94%20%ED%8C%90%EB%A7%A4%EA%B0%9C%EC%8B%9C%29%280%29.pdf"],["무배당 프로미라이프 이지스종합보험0704(GA)","2007-04-01","2007-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/258_20070401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%9D%B4%EC%A7%80%EC%8A%A4%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%980704%28GA%29.pdf"],["무배당 프로미라이프 이지스종합보험0704","2007-04-01","2007-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/254_20070401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%9D%B4%EC%A7%80%EC%8A%A4%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%980704.pdf"],["무배당 프로미라이프 으뜸안심보험0704(VIP의료보장플랜A~E)","2007-04-01","2007-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/257_20070401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%9C%BC%EB%9C%B8%EC%95%88%EC%8B%AC%EB%B3%B4%ED%97%980704%28VIP%EC%9D%98%EB%A3%8C%EB%B3%B4%EC%9E%A5%ED%94%8C%EB%9E%9CA~E%29.pdf"],["무배당 프로미라이프 으뜸안심보험0704(VIP상해,의료보장, 프리미엄의료보장)","2007-04-01","2007-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/257_20070401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%9C%BC%EB%9C%B8%EC%95%88%EC%8B%AC%EB%B3%B4%ED%97%980704%28VIP%EC%83%81%ED%95%B4%2C%EC%9D%98%EB%A3%8C%EB%B3%B4%EC%9E%A5%2C%20%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84%EC%9D%98%EB%A3%8C%EB%B3%B4%EC%9E%A5%29.pdf"],["무배당 프로미라이프 베스트자녀사랑보험0704(자녀사랑OK플랜Ⅱ)","2007-04-01","2007-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/240_20070401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%9E%90%EB%85%80%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%980704%28%EC%9E%90%EB%85%80%EC%82%AC%EB%9E%91OK%ED%94%8C%EB%9E%9C%E2%85%A1%29.pdf"],["무배당 프로미라이프 베스트자녀사랑보험0704","2007-04-01","2007-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/240_20070401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%9E%90%EB%85%80%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%980704.pdf"],["무배당 프로미라이프 드림케어보험0704","2007-04-01","2007-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/246_20070401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%93%9C%EB%A6%BC%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%980704%5B1%5D.pdf"],["무배당 프로미라이프 다이렉트헬스보험0704","2007-04-01","2007-06-19","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/256_20070401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%ED%97%AC%EC%8A%A4%EB%B3%B4%ED%97%980704%5B1%5D.pdf"],["무배당 프로미라이프 건강OK의료보험0704(다이렉트OK의료플랜)","2007-04-01","2007-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/247_20070401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B1%B4%EA%B0%95OK%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%980704%28%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8OK%EC%9D%98%EB%A3%8C%ED%94%8C%EB%9E%9C%29.pdf"],["무배당 프로미라이프 건강OK의료보험0704(3대질병플랜AB형)","2007-04-01","2007-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/247_20070401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B1%B4%EA%B0%95OK%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%980704%283%EB%8C%80%EC%A7%88%EB%B3%91%ED%94%8C%EB%9E%9C%29.pdf"],["무배당 프로미라이프 건강OK의료보험0704","2007-04-01","2007-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/249_20070401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B1%B4%EA%B0%95OK%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%980704.pdf"],["무배당 프로미라이프 가족사랑보험0704(신채널)","2007-04-01","2007-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/243_20070401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%980704%28%EC%8B%A0%EC%B1%84%EB%84%90%29.pdf"],["무배당 프로미라이프 가족사랑보험0704","2007-04-01","2007-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/337_20070401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%980704.pdf"],["무배당 프로미라이프 가족건강보험0704","2007-04-01","2007-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/334_20070401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980704.pdf"],["무배당 프로미라이프 가족건강보험0704","2007-04-01","2007-11-01","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/260_20070401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980704.pdf"],["무배당 프로미라이프 컨버전스보험(07.6월판매개시)","2007-06-01","2007-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/299_20070601_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%BB%A8%EB%B2%84%EC%A0%84%EC%8A%A4%EB%B3%B4%ED%97%98%2807.6%EC%9B%94%ED%8C%90%EB%A7%A4%EA%B0%9C%EC%8B%9C%29.pdf"],["무배당 프로미라이프 다이렉트헬스보험0706","2007-06-20","2007-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/257_20070620_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%ED%97%AC%EC%8A%A4%EB%B3%B4%ED%97%980706.pdf"],["무배당 프로미라이프 100세청춘보험0708","2007-08-16","2007-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/263_20070816_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20100%EC%84%B8%EC%B2%AD%EC%B6%98%EB%B3%B4%ED%97%980708%5B2%5D.pdf"],["무배당 프로미라이프 컨버전스보험(07.10월 판매개시)","2007-10-01","2007-10-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/299_20071001_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%BB%A8%EB%B2%84%EC%A0%84%EC%8A%A4%EB%B3%B4%ED%97%98.pdf"],["무배당 프로미라이프 이지스종합보험0710(GA)","2007-10-01","2007-10-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/266_20071001_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%9D%B4%EC%A7%80%EC%8A%A4%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%980710%28GA%29.pdf"],["무배당 프로미라이프 이지스종합보험0710","2007-10-01","2007-10-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/265_20071001_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%9D%B4%EC%A7%80%EC%8A%A4%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%980710.pdf"],["무배당 프로미라이프 으뜸안심보험0710(VIP의료보장플랜A~E)","2007-10-01","2007-10-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/270_20071001_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%9C%BC%EB%9C%B8%EC%95%88%EC%8B%AC%EB%B3%B4%ED%97%980710%28VIP%EC%9D%98%EB%A3%8C%EB%B3%B4%EC%9E%A5%ED%94%8C%EB%9E%9CA~E%29.pdf"],["무배당 프로미라이프 베스트자녀사랑0710","2007-10-01","2007-10-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/271_20071001_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%9E%90%EB%85%80%EC%82%AC%EB%9E%910710%5B1%5D.pdf"],["무배당 프로미라이프 다이렉트헬스보험0710","2007-10-01","2007-10-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/269_20071001_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%ED%97%AC%EC%8A%A4%EB%B3%B4%ED%97%980710.pdf"],["무배당 프로미라이프 건강OK의료보험0710(다이렉트OK의료)","2007-10-01","2007-10-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/272_20071001_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B1%B4%EA%B0%95OK%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%980710%28%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8OK%EC%9D%98%EB%A3%8C%29.pdf"],["무배당 프로미라이프 건강OK의료보험0710","2007-10-01","2007-10-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/264_20071001_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B1%B4%EA%B0%95OK%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%980710.pdf"],["무배당 프로미라이프 100세청춘보험0710","2007-10-01","2007-10-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/263_20071001_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20100%EC%84%B8%EC%B2%AD%EC%B6%98%EB%B3%B4%ED%97%980710.pdf"],["무배당 프로미라이프 가족사랑보험0710","2007-10-05","2008-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/339_20071005_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%980710.pdf"],["무배당 프로미라이프 가족건강보험0710","2007-10-05","2008-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/342_20071005_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980710.pdf"],["무배당 프로미라이프 컨버전스보험(07.11월 판매개시)","2007-11-01","2008-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/299_20071101_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%BB%A8%EB%B2%84%EC%A0%84%EC%8A%A4%EB%B3%B4%ED%97%98%2807.11%EC%9B%94%20%ED%8C%90%EB%A7%A4%EA%B0%9C%EC%8B%9C%29.pdf"],["무배당 프로미라이프 이지스종합보험0711(GA)","2007-11-01","2008-01-03","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/266_20071101_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%9D%B4%EC%A7%80%EC%8A%A4%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%980711%28GA%29.pdf"],["무배당 프로미라이프 이지스종합보험0711","2007-11-01","2008-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/265_20071101_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%9D%B4%EC%A7%80%EC%8A%A4%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%980711.pdf"],["무배당 프로미라이프 으뜸안심보험0711(VIP의료보장플랜A~E)","2007-11-01","2008-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/275_20071101_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%9C%BC%EB%9C%B8%EC%95%88%EC%8B%AC%EB%B3%B4%ED%97%980711%28VIP%EC%9D%98%EB%A3%8C%EB%B3%B4%EC%9E%A5%ED%94%8C%EB%9E%9CA~E%29%280%29.pdf"],["무배당 프로미라이프 베스트자녀사랑0711","2007-11-01","2008-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/276_20071101_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%9E%90%EB%85%80%EC%82%AC%EB%9E%910711.pdf"],["무배당 프로미라이프 다이렉트헬스보험0711","2007-11-01","2008-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/274_20071101_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%ED%97%AC%EC%8A%A4%EB%B3%B4%ED%97%980711%5B2%5D.pdf"],["무배당 프로미라이프 건강OK의료보험0711","2007-11-01","2008-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/264_20071101_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B1%B4%EA%B0%95OK%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%980711.pdf"],["무배당 프로미라이프 가족건강보험0710(신채널)","2007-11-01","2008-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/273_20071101_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980710.pdf"],["무배당 프로미라이프 100세청춘보험0711","2007-11-01","2008-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/263_20071101_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20100%EC%84%B8%EC%B2%AD%EC%B6%98%EB%B3%B4%ED%97%980711.pdf"],["무배당 프로미라이프 가족사랑보험0710(신채널)","2007-12-11","2008-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/279_20071211_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%980710%28%EC%8B%A0%EC%B1%84%EB%84%90%29.pdf"],["무배당 프로미라이프 파워라이프보험0712(GA)","2008-01-04","2008-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/280_20080104_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%ED%8C%8C%EC%9B%8C%EB%9D%BC%EC%9D%B4%ED%94%84%EB%B3%B4%ED%97%980712%28GA%29.pdf"],["무배당 프로미라이프 롱런인생보험0801","2008-01-24","2008-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/281_20080124_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%A1%B1%EB%9F%B0%EC%9D%B8%EC%83%9D%EB%B3%B4%ED%97%980801.pdf"],["무배당 프로미라이프 파워라이프보험0804(GA)","2008-04-01","2009-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/280_20080401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%ED%8C%8C%EC%9B%8C%EB%9D%BC%EC%9D%B4%ED%94%84%EB%B3%B4%ED%97%980804%28GA%29.pdf"],["무배당 프로미라이프 컨버전스보험 (08.4월 판매개시)","2008-04-01","2008-11-16","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/299_20080401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%BB%A8%EB%B2%84%EC%A0%84%EC%8A%A4%EB%B3%B4%ED%97%98%20%2808.4%EC%9B%94%20%ED%8C%90%EB%A7%A4%EA%B0%9C%EC%8B%9C%29.pdf"],["무배당 프로미라이프 이지스종합보험0804","2008-04-01","2009-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/265_20080401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%9D%B4%EC%A7%80%EC%8A%A4%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%980804.pdf"],["무배당 프로미라이프 베스트자녀사랑보험0804","2008-04-01","2008-08-19","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/276_20080401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%9E%90%EB%85%80%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%980804.pdf"],["무배당 프로미라이프 롱런인생보험0804","2008-04-01","2009-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/281_20080401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%A1%B1%EB%9F%B0%EC%9D%B8%EC%83%9D%EB%B3%B4%ED%97%980804.pdf"],["무배당 프로미라이프 다이렉트헬스보험0804","2008-04-01","2009-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/274_20080401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%ED%97%AC%EC%8A%A4%EB%B3%B4%ED%97%980804.pdf"],["무배당 프로미라이프 건강OK의료보험0804","2008-04-01","2009-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/264_20080401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B1%B4%EA%B0%95OK%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%980804.pdf"],["무배당 프로미라이프 가족사랑보험0804 (신채널)","2008-04-01","2009-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/279_20080401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%980804%20%28%EC%8B%A0%EC%B1%84%EB%84%90%29.pdf"],["무배당 프로미라이프 가족사랑보험0804","2008-04-01","2009-02-01","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/345_20080401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%980804.pdf"],["무배당 프로미라이프 가족건강보험0804 (신채널)","2008-04-01","2009-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/273_20080401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980804%20%28%EC%8B%A0%EC%B1%84%EB%84%90%29.pdf"],["무배당 프로미라이프 가족건강보험0804","2008-04-01","2008-08-10","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/347_20080401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980804.pdf"],["무배당 프로미라이프 100세청춘보험0804","2008-04-01","2008-08-04","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/263_20080401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20100%EC%84%B8%EC%B2%AD%EC%B6%98%EB%B3%B4%ED%97%980804.pdf"],["다이렉트100세건강보험0807","2008-07-21","2008-08-20","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/288_20080721_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8100%EC%84%B8%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980807.pdf"],["무배당 프로미라이프 브라보라이프보험0808","2008-08-04","2008-09-10","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/289_20080804_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B8%8C%EB%9D%BC%EB%B3%B4%EB%9D%BC%EC%9D%B4%ED%94%84%EB%B3%B4%ED%97%980808%5B1%5D.pdf"],["무배당 프로미라이프 100세청춘보험0808","2008-08-04","2008-09-08","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/290_20080804_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20100%EC%84%B8%EC%B2%AD%EC%B6%98%EB%B3%B4%ED%97%980808.pdf"],["무배당 프로미라이프 가족건강보험0808","2008-08-11","2008-09-16","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/360_20080811_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980808.pdf"],["무배당 프로미라이프 베스트자녀사랑보험0808","2008-08-20","2009-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/276_20080820_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%9E%90%EB%85%80%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%980808.pdf"],["다이렉트100세건강보험0808","2008-08-20","2008-09-01","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/288_20080820_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8100%EC%84%B8%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980808%5B1%5D.pdf"],["다이렉트100세건강보험0808","2008-09-02","2008-12-15","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/288_20080902_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8100%EC%84%B8%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980808.pdf"],["무배당 프로미라이프 브라보라이프보험0808","2008-09-11","2009-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/289_20080911_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B8%8C%EB%9D%BC%EB%B3%B4%EB%9D%BC%EC%9D%B4%ED%94%84%EB%B3%B4%ED%97%980808.pdf"],["무배당 프로미라이프 가족건강보험0808","2008-09-17","2009-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/360_20080917_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980808.pdf"],["무배당 프로미라이프 베스트자녀저축보험0810","2008-10-16","2009-02-01","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/296_20081016_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%9E%90%EB%85%80%EC%A0%80%EC%B6%95%EB%B3%B4%ED%97%980810%5B1%5D.pdf"],["무배당 프로미라이프 브라보라이프보험0808(GA전용TM)","2008-11-06","2009-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/297_20081106_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B8%8C%EB%9D%BC%EB%B3%B4%EB%9D%BC%EC%9D%B4%ED%94%84%EB%B3%B4%ED%97%980808%28GA%EC%A0%84%EC%9A%A9TM%29.pdf"],["다이렉트100세건강보험0812(아이러브100세플랜)","2008-12-16","2009-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/851_20081216_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8100%EC%84%B8%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980812%28%EC%95%84%EC%9D%B4%EB%9F%AC%EB%B8%8C100%EC%84%B8%ED%94%8C%EB%9E%9C%29.pdf"],["다이렉트100세건강보험0812(100세든든플랜)","2008-12-16","2009-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/288_20081216_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8100%EC%84%B8%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980812.pdf"],["무배당 프로미라이프 100세청춘보험0901","2009-01-22","2009-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/292_20090122_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20100%EC%84%B8%EC%B2%AD%EC%B6%98%EB%B3%B4%ED%97%980901.pdf"],["무배당 프로미라이프 자녀사랑보험0902","2009-02-02","2009-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/361_20090202_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%9E%90%EB%85%80%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%980902.pdf"],["무배당 프로미라이프 베스트자녀저축보험0902","2009-02-02","2009-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/296_20090202_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%9E%90%EB%85%80%EC%A0%80%EC%B6%95%EB%B3%B4%ED%97%980902.pdf"],["무배당 프로미라이프 우먼스토리보험0902","2009-02-19","2009-03-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/853_20090219_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%9A%B0%EB%A8%BC%EC%8A%A4%ED%86%A0%EB%A6%AC%EB%B3%B4%ED%97%980902.pdf"],["무배당 프로미라이프 컬러풀어린이안심보험0904","2009-04-01","2009-07-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/855_20090401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%BB%AC%EB%9F%AC%ED%92%80%EC%96%B4%EB%A6%B0%EC%9D%B4%EC%95%88%EC%8B%AC%EB%B3%B4%ED%97%980904%5B1%5D.pdf"],["무배당 프로미라이프 컨버전스보험(09.4월 판매개시)","2009-04-01","2009-07-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/299_20090401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%BB%A8%EB%B2%84%EC%A0%84%EC%8A%A4%EB%B3%B4%ED%97%98%5B1%5D.pdf"],["무배당 프로미라이프 자녀사랑보험0904","2009-04-01","2009-07-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/363_20090401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%9E%90%EB%85%80%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%980904%5B1%5D.pdf"],["무배당 프로미라이프 우먼스토리보험0904","2009-04-01","2009-07-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/853_20090401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EC%9A%B0%EB%A8%BC%EC%8A%A4%ED%86%A0%EB%A6%AC%EB%B3%B4%ED%97%980904%5B2%5D.pdf"],["무배당 프로미라이프 브라보라이프보험0904(GA전용TM)","2009-04-01","2009-05-11","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/860_20090401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B8%8C%EB%9D%BC%EB%B3%B4%EB%9D%BC%EC%9D%B4%ED%94%84%EB%B3%B4%ED%97%980904%28GA%EC%A0%84%EC%9A%A9TM%29%5B2%5D.pdf"],["무배당 프로미라이프 브라보라이프보험0904","2009-04-01","2009-05-11","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/289_20090401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B8%8C%EB%9D%BC%EB%B3%B4%EB%9D%BC%EC%9D%B4%ED%94%84%EB%B3%B4%ED%97%980904%5B2%5D.pdf"],["무배당 프로미라이프 베스트자녀저축보험0904","2009-04-01","2009-07-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/296_20090401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%9E%90%EB%85%80%EC%A0%80%EC%B6%95%EB%B3%B4%ED%97%980904%5B1%5D.pdf"],["무배당 프로미라이프 베스트자녀사랑보험0904","2009-04-01","2009-07-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/276_20090401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%9E%90%EB%85%80%EC%82%AC%EB%9E%91%EB%B3%B4%ED%97%980904%5B1%5D.pdf"],["무배당 프로미라이프 롱런인생보험0904","2009-04-01","2009-07-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/281_20090401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%A1%B1%EB%9F%B0%EC%9D%B8%EC%83%9D%EB%B3%B4%ED%97%980904%5B4%5D.pdf"],["무배당 프로미라이프 가족건강보험0904","2009-04-01","2009-07-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/367_20090401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980904%5B2%5D.pdf"],["무배당 프로미라이프 100세청춘보험0904","2009-04-01","2009-07-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/292_20090401_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20100%EC%84%B8%EC%B2%AD%EC%B6%98%EB%B3%B4%ED%97%980904%5B1%5D.pdf"],["다이렉트100세건강보험0904(아이러브100세플랜)","2009-04-01","2009-07-31","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/851_20090401_%EC%95%BD%EA%B4%80_%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8100%EC%84%B8%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980904%28%EC%95%84%EC%9D%B4%EB%9F%AC%EB%B8%8C100%EC%84%B8%ED%94%8C%EB%9E%9C%29.pdf"],["무배당 프로미라이프 다이렉트100세건강보험0907(자녀형)","2009-08-01","2009-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/851_20090801_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8100%EC%84%B8%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980907%28%EC%9E%90%EB%85%80%ED%98%95%29%5B1%5D.pdf"],["무배당 프로미라이프 다이렉트100세건강보험0907(성인형)","2009-08-01","2009-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/288_20090801_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8100%EC%84%B8%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980907%28%EC%84%B1%EC%9D%B8%ED%98%95%29.pdf"],["무배당 프로미라이프 가족건강보험0907","2009-08-01","2009-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/374_20090801_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EA%B0%80%EC%A1%B1%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%980907%280%29.pdf"],["무배당 프로미라이프 베스트자녀저축보험0908","2009-08-18","2009-09-30","https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/296_20090818_%EC%95%BD%EA%B4%80_%EB%AC%B4%EB%B0%B0%EB%8B%B9%20%ED%94%84%EB%A1%9C%EB%AF%B8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%9E%90%EB%85%80%EC%A0%80%EC%B6%95%EB%B3%B4%ED%97%980908.pdf"]],"kyobo":[["(무)비전플러스헬스케어보험","2003-11-28","2004-03-24","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/(%EB%AC%B4)%EB%B9%84%EC%A0%84%ED%94%8C%EB%9F%AC%EC%8A%A4%ED%97%AC%EC%8A%A4%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%98(2003.11).pdf"],["(무)비전플러스헬스케어보험","2004-03-25","2004-06-29","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/(%EB%AC%B4)%EB%B9%84%EC%A0%84%ED%94%8C%EB%9F%AC%EC%8A%A4%ED%97%AC%EC%8A%A4%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%98(2004.03).pdf"],["(무)비전플러스헬스케어보험","2004-06-30","2004-08-31","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/(%EB%AC%B4)%EB%B9%84%EC%A0%84%ED%94%8C%EB%9F%AC%EC%8A%A4%ED%97%AC%EC%8A%A4%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%98(2004.06).pdf"],["(무)비전플러스헬스케어보험","2004-09-01","2005-03-31","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/(%EB%AC%B4)%EB%B9%84%EC%A0%84%ED%94%8C%EB%9F%AC%EC%8A%A4%ED%97%AC%EC%8A%A4%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%98(2004.09).pdf"],["(무)비전플러스헬스케어보험Ⅱ","2006-04-01","2007-03-05","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1222391355237_(%EB%AC%B4)%EB%B9%84%EC%A0%84%ED%94%8C%EB%9F%AC%EC%8A%A4%ED%97%AC%EC%8A%A4%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%98(2006%5B1%5D.04)02.pdf"],["(무)비전플러스헬스케어보험Ⅱ","2007-03-06","2008-05-31","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1222391388500_(%EB%AC%B4)%EB%B9%84%EC%A0%84%ED%94%8C%EB%9F%AC%EC%8A%A4%ED%97%AC%EC%8A%A4%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%98%E2%85%A1(2007%5B1%5D.03)02.pdf"],["(무)비전플러스헬스케어보험Ⅱ","2008-06-01","2008-10-31","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1222391416063_(%EB%AC%B4)%EB%B9%84%EC%A0%84%ED%94%8C%EB%9F%AC%EC%8A%A4%ED%97%AC%EC%8A%A4%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%98%E2%85%A1(2008%5B1%5D.06)02.pdf"],["(무)교보어린이CI보험","2008-06-01","2008-06-30","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%96%B4%EB%A6%B0%EC%9D%B4CI%EB%B3%B4%ED%97%98(2008.06)02.pdf"],["(무)참사랑효보험","2008-07-01","2008-09-17","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/(%EB%AC%B4)%EC%B0%B8%EC%82%AC%EB%9E%8C%ED%9A%A8%EB%B3%B4%ED%97%98(2008.07)02.pdf"],["(무)교보웰빙건강보험Ⅱ","2008-07-01","2008-09-17","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1222332480866_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%9B%B0%EB%B9%99%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%E2%85%A1(2008%5B1%5D.07)02.pdf"],["(무)교보어린이CI보험","2008-07-01","2008-09-17","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%96%B4%EB%A6%B0%EC%9D%B4CI%EB%B3%B4%ED%97%98(2008.06)02.pdf"],["(무)교보실버케어보험","2008-07-01","2008-09-17","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%8B%A4%EB%B2%84%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%98(2008.07)02.pdf"],["(무)교보다이렉트어린이보험","2008-07-08","2008-09-17","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/(%EB%AC%B4)%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%EB%9D%BC%EC%9D%B4%ED%94%84%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B3%B4%ED%97%98(2008.07_1)02.pdf"],["(무)교보다이렉트건강보험","2008-07-08","2008-09-17","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98(2008.07_1)02.pdf"],["(무)참사랑효보험","2008-09-18","2008-10-31","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1222668063673_11-2.(%EB%AC%B4)%EC%B0%B8%EC%82%AC%EB%9E%91%ED%9A%A8%EB%B3%B4%ED%97%98%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2008.09.18).pdf"],["(무)교보웰빙건강보험Ⅱ","2008-09-18","2008-10-31","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1222668207043_12-2.(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%9B%B0%EB%B9%99%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98ll%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2008.09.18).pdf"],["(무)교보어린이CI보험","2008-09-18","2008-10-31","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1222667950207_10-2.(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%96%B4%EB%A6%B0%EC%9D%B4CI%EB%B3%B4%ED%97%98%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2008.09.18).pdf"],["(무)교보실버케어보험","2008-09-18","2008-10-31","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1222668485042_14-2.(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%8B%A4%EB%B2%84%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%98%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2008.09.18).pdf"],["(무)교보다이렉트어린이보험","2008-09-18","2008-10-31","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1222669078950_18-2.(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B3%B4%ED%97%98%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2008.09.18).pdf"],["(무)교보다이렉트건강보험","2008-09-18","2008-10-31","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1222669194821_19-2.(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2008.09.18).pdf"],["(무)교보가족사랑CI종신보험(통합형)[(무)FA교보가족사랑CI종신보험(통합형)]","2008-10-21","2009-03-31","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1225267595971_%EB%AC%B4%EB%B0%B0%EB%8B%B9%EA%B0%80%EC%A1%B1%EC%82%AC%EB%9E%91%EA%B5%90%EB%B3%B4CI%EC%A2%85%EC%8B%A0%EB%B3%B4%ED%97%98(%ED%86%B5%ED%95%A9%ED%98%95)%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2008.10.21).pdf"],["(무)참사랑효보험","2008-11-01","2009-03-31","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1225674404077_(%EB%AC%B4)%EC%B0%B8%EC%82%AC%EB%9E%91%ED%9A%A8%EB%B3%B4%ED%97%98%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2008.09.18).pdf"],["(무)비전플러스헬스케어보험Ⅱ","2008-11-01","2009-03-31","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1225677939873_(%EB%AC%B4)%EB%B9%84%EC%A0%84%ED%94%8C%EB%9F%AC%EC%8A%A4%ED%97%AC%EC%8A%A4%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%98%E2%85%A1(2008.06)02.pdf"],["(무)교보웰빙건강보험Ⅱ","2008-11-01","2009-03-31","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1225674227396_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%9B%B0%EB%B9%99%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98ll%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2008.09.18).pdf"],["(무)교보어린이CI보험","2008-11-01","2009-03-31","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1225673730261_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%96%B4%EB%A6%B0%EC%9D%B4CI%EB%B3%B4%ED%97%98%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2008.09.18).pdf"],["(무)교보실버케어보험","2008-11-01","2009-03-31","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1225674136527_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%8B%A4%EB%B2%84%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%98%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2008.09.18).pdf"],["(무)교보다이렉트어린이보험","2008-11-01","2009-03-31","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1225685254315_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B3%B4%ED%97%98%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2008.09.18).pdf"],["(무)교보다이렉트건강보험","2008-11-01","2009-03-31","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1225683926526_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2008.09.18).pdf"],["(무)참사랑효보험","2009-04-01","2009-05-06","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1239259563128_%EB%AC%B4%EB%B0%B0%EB%8B%B9%EC%B0%B8%EC%82%AC%EB%9E%91%ED%9A%A8%EB%B3%B4%ED%97%98_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80_20090407_.pdf"],["(무)비전플러스헬스케어보험Ⅱ","2009-04-01","2009-05-06","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1239258118743_(%EB%AC%B4)%EB%B9%84%EC%A0%84%ED%94%8C%EB%9F%AC%EC%8A%A4%ED%97%AC%EC%8A%A4%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%98II_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.04.01).pdf"],["(무)교보웰빙건강보험Ⅱ","2009-04-01","2009-05-06","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1239179754208_%EB%AC%B4%EB%B0%B0%EB%8B%B9%EA%B5%90%EB%B3%B4%EC%9B%B0%EB%B9%99%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98ll_%20%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80_20090407_.pdf"],["(무)교보어린이CI보험","2009-04-01","2009-05-06","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%96%B4%EB%A6%B0%EC%9D%B4CI%EB%B3%B4%ED%97%98%20%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.04.01)%5B20130218171518997%5D.pdf"],["(무)교보실버케어보험","2009-04-01","2009-05-06","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1239241176366_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%8B%A4%EB%B2%84%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%98_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.04.01).pdf"],["(무)교보다이렉트어린이보험","2009-04-01","2009-05-06","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1239241378552_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%EC%96%B4%EB%A6%B0%EC%9D%B4_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.04.01).pdf"],["(무)교보다이렉트건강보험","2009-04-01","2009-05-06","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1239240374980_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(20090401).pdf"],["(무)교보가족사랑통합보험[(무)FA교보가족사랑통합보험]","2009-04-01","2009-05-06","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1239241312511_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EA%B0%80%EC%A1%B1%EC%82%AC%EB%9E%91%ED%86%B5%ED%95%A9%EB%B3%B4%ED%97%98_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.04.01).pdf"],["(무)교보어린이CI종신보험","2009-05-06","2009-06-30","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1247191263524_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%96%B4%EB%A6%B0%EC%9D%B4CI%EC%A2%85%EC%8B%A0%EB%B3%B4%ED%97%98_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.05.06).pdf"],["(무)참사랑효보험","2009-05-07","2009-06-30","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1247115892162_(%EB%AC%B4)%EC%B0%B8%EC%82%AC%EB%9E%91%ED%9A%A8%EB%B3%B4%ED%97%98_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.05.07).pdf"],["(무)비전플러스헬스케어보험Ⅱ","2009-05-07","2009-09-30","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1242025967983_(%EB%AC%B4)%EB%B9%84%EC%A0%84%ED%94%8C%EB%9F%AC%EC%8A%A4%ED%97%AC%EC%8A%A4%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%98%E2%85%A1_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.05.07).pdf"],["(무)교보웰빙건강보험Ⅱ","2009-05-07","2009-06-30","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1247117006049_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%9B%B0%EB%B9%99%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98ll_%20%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.05.07).pdf"],["(무)교보어린이CI보험","2009-05-07","2009-06-30","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1247191336450_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%96%B4%EB%A6%B0%EC%9D%B4CI%EB%B3%B4%ED%97%98_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.05.07).pdf"],["(무)교보실버케어보험","2009-05-07","2009-06-30","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1247126374333_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%8B%A4%EB%B2%84%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%98_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.05.07).pdf"],["(무)교보다이렉트어린이보험","2009-05-07","2009-06-30","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1247126332829_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%EC%96%B4%EB%A6%B0%EC%9D%B4_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.05.07).pdf"],["(무)교보다이렉트건강보험","2009-05-07","2009-06-30","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1247117987960_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.05.07).pdf"],["(무)교보가족사랑통합보험[(무)FA교보가족사랑통합보험]","2009-05-07","2009-06-30","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1247126295827_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EA%B0%80%EC%A1%B1%EC%82%AC%EB%9E%91%ED%86%B5%ED%95%A9%EB%B3%B4%ED%97%98_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.05.07).pdf"],["(무)참사랑효보험","2009-07-01","2009-09-30","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1247126663930_(%EB%AC%B4)%EC%B0%B8%EC%82%AC%EB%9E%91%ED%9A%A8%EB%B3%B4%ED%97%98_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.05.07).pdf"],["(무)교보웰빙건강보험Ⅱ","2009-07-01","2009-09-30","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1247119786758_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%9B%B0%EB%B9%99%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98ll_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.05.07).pdf"],["(무)교보어린이CI종신보험","2009-07-01","2009-09-30","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1247192733781_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%96%B4%EB%A6%B0%EC%9D%B4CI%EC%A2%85%EC%8B%A0%EB%B3%B4%ED%97%98_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.07.01).pdf"],["(무)교보어린이CI보험","2009-07-01","2009-08-03","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1247191594934_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%96%B4%EB%A6%B0%EC%9D%B4CI%EB%B3%B4%ED%97%98_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.05.07).pdf"],["(무)교보실버케어보험","2009-07-01","2009-09-30","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1247126590820_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%8B%A4%EB%B2%84%EC%BC%80%EC%96%B4%EB%B3%B4%ED%97%98_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.05.07).pdf"],["(무)교보다이렉트어린이보험","2009-07-01","2009-09-30","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1247469591508_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%EC%96%B4%EB%A6%B0%EC%9D%B4_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.05.07).pdf"],["(무)교보다이렉트건강보험","2009-07-01","2009-09-30","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1247118707768_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.05.07).pdf"],["(무)교보가족사랑통합보험[(무)FA교보가족사랑통합보험]","2009-07-01","2009-09-30","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1247126424095_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EA%B0%80%EC%A1%B1%EC%82%AC%EB%9E%91%ED%86%B5%ED%95%A9%EB%B3%B4%ED%97%98_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.07.01).pdf"],["(무)교보어린이CI보험","2009-08-04","2009-09-30","https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/1249624974397_(%EB%AC%B4)%EA%B5%90%EB%B3%B4%EC%96%B4%EB%A6%B0%EC%9D%B4CI%EB%B3%B4%ED%97%98_%ED%86%B5%ED%95%A9%EC%95%BD%EA%B4%80(2009.08.04).pdf"]]};
+
+  var GEN1 = {
+    hyundai: {
+      name: "현대해상", kind: "손해보험",
+      products: G1P.hyundai,
+      eras: [
+        { from:"1999-01", to:"2008-08", label:"2005.09~2008.08 판매 약관",
+          inRate:100, inLimit:30000000, room:50, roomLimit:null,
+          outRate:100, outDeduct:5000, outLimit:100000, outDays:30, outFreq:"통산 30일", drug:null,
+          noNhisIn:40, noNhisOut:40,
+          note:"입원 1회당 3,000만원, 통원 5,000원 공제 후 100%·1일 10만원(통산 30일)이 약관에 적힌 시기입니다." },
+        { from:"2008-09", to:"2009-09", label:"2008.09~2009.09 판매 약관",
+          inRate:100, inLimit:null, inLimitDefault:30000000, room:50, roomLimit:null,
+          outRate:100, outDeduct:5000, outLimit:100000, outDays:30, outFreq:"통산 30일", drug:null,
+          noNhisIn:40, noNhisOut:40,
+          note:"금액 한도는 약관이 아니라 증권에 적힌 가입금액을 따릅니다(대개 입원 3,000만원·통원 1일 10만원)." }
+      ]
+    },
+    kb: {
+      name: "KB손해보험", kind: "손해보험",
+      products: G1P.kb,
+      eras: [
+        { from:"1999-01", to:"2008-07", label:"2005.12~2008.07 판매 약관",
+          inRate:100, inLimit:30000000, room:50, roomLimit:null,
+          outRate:100, outDeduct:5000, outLimit:100000, outDays:30, outFreq:"통산 30일", drug:null,
+          noNhisIn:40, noNhisOut:40,
+          note:"입원 1회 3,000만원, 통원 5,000원 공제 후 100%·1일 10만원(통산 30일)이 약관에 적힌 시기입니다." },
+        { from:"2008-08", to:"2009-09", label:"2008.08~2009.09 판매 약관",
+          inRate:100, inLimit:null, inLimitDefault:30000000, room:50, roomLimit:null,
+          outRate:100, outDeduct:null, outDeductDefault:5000, outLimit:null, outLimitDefault:100000, outDays:30, outFreq:"통산 30일", drug:null,
+          noNhisIn:40, noNhisOut:40,
+          note:"통원 공제는 ‘증권에 기재된 자기부담금’(대개 5,000원), 한도도 증권에 적힌 금액을 따릅니다." }
+      ]
+    },
+    db: {
+      name: "DB손해보험", kind: "손해보험",
+      products: G1P.db,
+      eras: [
+        { from:"1997-01", to:"2008-12", label:"~2008.12 판매 약관",
+          inRate:100, inLimit:30000000, room:50, roomLimit:null,
+          outRate:100, outDeduct:5000, outLimit:100000, outDays:30, outFreq:"통산 30일", drug:null,
+          noNhisIn:40, noNhisOut:40,
+          note:"입원 1회 3,000만원, 통원 5,000원 공제 후 100%·1일 10만원(통산 30일)이 약관에 적힌 시기입니다." },
+        { from:"2009-01", to:"2009-09", label:"2009.01~2009.09 판매 약관",
+          inRate:100, inLimit:null, inLimitDefault:30000000, room:50, roomLimit:null,
+          outRate:100, outDeduct:5000, outLimit:100000, outDays:30, outFreq:"통산 30일", drug:null,
+          noNhisIn:40, noNhisOut:40,
+          note:"금액 한도는 약관이 아니라 증권에 적힌 가입금액을 따릅니다(대개 입원 3,000만원·통원 1일 10만원). 2008년 하반기 일부 상품은 통원 1일 한도가 30만원입니다." }
+      ]
+    },
+    shinhan: {
+      name: "신한라이프", kind: "단체실손",
+      products: G1P.shinhan,
+      eras: [
+        { from:"2004-01", to:"2009-09", label:"2004.02~2009.09 판매 약관",
+          inRate:100, inLimit:null, room:null, roomLimit:null,
+          outRate:100, outDeduct:5000, outDeductDefault:5000, outLimit:null, outLimitDefault:100000, outDays:30, outFreq:"통산 30일", drug:null,
+          noNhisIn:40, noNhisOut:40,
+          note:"단체실손 약관은 입원 급여 본인부담·비급여 전액 보상, 통원은 1종 1만원·2종 5천원 공제입니다. 한도는 단체 계약서·증권에 적힌 금액을 따릅니다." }
+      ]
+    },
+    kyobo: {
+      name: "교보생명", kind: "생명보험",
+      products: G1P.kyobo,
+      eras: [
+        { from:"2005-01", to:"2009-09", label:"2005.08~2009.09 판매 약관",
+          inRate:80, inLimit:30000000, inLimitNote:"연간", room:50, roomLimit:80000,
+          outRate:80, outDeduct:5000, outLimit:100000, outDays:null, outFreq:"연 180회",
+          drug:{ deduct:3000, rate:80, limit:50000, freq:"연 180회" },
+          noNhisIn:null, noNhisOut:null,
+          note:"생명보험사 1세대는 실제 부담 의료비의 80%를 보상합니다. 통원 5,000원·처방조제 3,000원을 공제한 금액의 80%, 입원 연 3,000만원·통원 1회 10만원(연 180회)·처방 1회 5만원(연 180회), 병실료 차액 50%(1일 8만원)입니다." }
+      ]
+    }
+  };
+
   /* ---------- 상태 ---------- */
   var state = {
     gen: null,
@@ -750,6 +889,11 @@
     exc: { three:false, dental:false, exempt:false },
     gen1Type: "damage",
     gen1Deduct: 5000,
+    gen1Insurer: "",
+    gen1YM: "",
+    gen1NoDate: false,
+    gen1Product: null,
+    gen1Adj: { inLimit:null, outDeduct:null, outLimit:null },
     policy: { name:"", text:"" },
     ocrText: ""
   };
@@ -824,9 +968,10 @@
     if (policyTitle) policyTitle.textContent = (state.gen === "1") ? "약관 파일로 확인" : "세대별 약관 업로드";
     if (policyDetails) policyDetails.open = false;
 
-    // 1세대 보험사 유형·통원 공제 선택 블록
+    // 1세대 보험사·가입시기 매칭 블록
     var g1Field = $("#gen1Field");
     if (g1Field) g1Field.hidden = (state.gen !== "1");
+    if (state.gen === "1") renderGen1Match();
 
     // 1·5세대 안내 + 내 약관 수치로 계산(직접 입력)
     var isManual = !g.auto;
@@ -884,18 +1029,18 @@
     if (state.gen === "1") {
       box.innerHTML =
         '<div class="badge-row"><span class="badge warn">약관 및 특약 확인 필요</span></div>' +
-        "<h2>1세대(구실손)는 보험사 유형을 골라 참고 계산합니다</h2>" +
-        "<p>1세대는 가입 시기와 상품에 따라 자기부담률·공제액·한도가 달라, 같은 금액이라도 지급액이 크게 다릅니다. 위에서 <b>보험사 유형</b>과 <b>통원 공제</b>를 고르면 바로 참고 계산이 됩니다.</p>" +
+        "<h2>1세대(구실손)는 보험사·가입시기 약관으로 계산합니다</h2>" +
+        "<p>1세대는 가입 시기와 상품에 따라 자기부담률·공제액·한도가 달라, 같은 금액이라도 지급액이 크게 다릅니다. 위에서 <b>보험사</b>와 <b>가입 연월</b>을 고르면 그 시기 약관 기준이 자동으로 적용됩니다.</p>" +
         "<h3>필요한 문서</h3>" +
         '<div class="docs"><span>보험증권(가입일·보장내용)</span><span>해당 상품 약관(보통약관·특약)</span><span>최근 갱신·보험료 안내장</span></div>' +
         "<h3>확인 항목</h3>" +
         "<ul>" +
         "<li>상해 / 질병 가입 여부 (한쪽만 가입한 경우가 많습니다)</li>" +
-        "<li>급여·비급여 자기부담률</li>" +
-        "<li>통원 공제액(5천원 등)과 통원·입원 보장한도</li>" +
+        "<li>급여·비급여 자기부담률과 통원 공제액(5천원 등)</li>" +
+        "<li>증권에 적힌 입원 1회·통원 1일 보장한도</li>" +
         "<li>처방조제비 공제 및 특약(수술·질병 등) 가입 여부</li>" +
         "</ul>" +
-        '<p style="margin-top:14px">증권에서 지급률·공제액을 확인하셨다면 아래 <b>‘내 약관 수치로 계산’</b>에 넣어 더 정확하게 계산할 수 있습니다.</p>';
+        '<p style="margin-top:14px">5개사(현대해상·KB손해보험·DB손해보험·신한라이프·교보생명)에 없으면 <b>기타·모르겠음</b>에서 손해/생명 유형을 고르거나, 증권에서 확인한 수치를 아래 <b>‘내 약관 수치로 계산’</b>에 넣어 주세요.</p>';
     } else {
       box.innerHTML =
         '<div class="badge-row"><span class="badge warn">약관 및 특약 확인 필요</span></div>' +
@@ -924,9 +1069,124 @@
     else el.textContent = "직접 입력한 최소공제액을 적용합니다.";
   }
 
+  function renderGen1Match(){
+    var box = $("#g1Match");
+    var fb = $("#g1Fallback");
+    if (!box) return;
+    readGen1();
+    var insKey = state.gen1Insurer;
+
+    if (!insKey || insKey === "other") {
+      box.hidden = true;
+      box.innerHTML = "";
+      if (fb) fb.hidden = false;
+      return;
+    }
+    if (fb) fb.hidden = true;
+
+    var ins = GEN1[insKey];
+    var mt = g1EraFor(insKey, state.gen1YM);
+    if (!ins || !mt) { box.hidden = true; return; }
+    var e = mt.era;
+    var rule = gen1Rule();
+    var rows = [];
+
+    var inTxt = e.inRate + "% <small>자기부담 " + (100 - e.inRate) + "%" + (e.room ? " · 병실료 차액 " + e.room + "%" + (e.roomLimit ? " (1일 " + manwon(e.roomLimit) + ")" : "") : "") + "</small>";
+    rows.push(["입원 급여·비급여", inTxt]);
+
+    var inLimitTxt;
+    if (rule.inLimitFromCert) inLimitTxt = "증권 기재<small>증권의 가입금액을 따름 (통상 3,000만원)</small>";
+    else inLimitTxt = (rule.inLimit ? manwon(rule.inLimit) : "증권 기재")
+      + (e.inLimitNote ? "<small>" + e.inLimitNote + " 기준</small>" : (insKey === "shinhan" ? "<small>단체 계약서·증권 기재</small>" : ""));
+    rows.push([e.inLimitNote ? "입원 " + e.inLimitNote + " 한도" : "입원 1회 한도", inLimitTxt]);
+
+    var outTxt = manwon(rule.outDeduct) + " 공제 후 " + e.outRate + "%"
+      + (rule.outDeductFromCert ? "<small>증권 기재 자기부담금 (통상 5,000원)</small>" : "<small>통원 1일 기준 공제</small>");
+    rows.push(["통원 공제·지급률", outTxt]);
+
+    var outLimitTxt = (rule.outLimitFromCert
+        ? "증권 기재<small>증권의 가입금액을 따름 (통상 1일 10만원)</small>"
+        : manwon(rule.outLimit || 0) + (e.outFreq ? "<small>1일 한도 · " + e.outFreq + "</small>" : "<small>1일 한도</small>"));
+    rows.push(["통원 1일 한도", outLimitTxt]);
+
+    if (e.drug) rows.push(["처방조제비", manwon(e.drug.deduct) + " 공제 후 " + e.drug.rate + "% <small>1회 " + manwon(e.drug.limit) + " · " + (e.drug.freq || "") + "</small>"]);
+
+    if (e.noNhisIn || e.noNhisOut) {
+      rows.push(["건강보험 미적용", (e.noNhisIn ? "입원 " + e.noNhisIn + "%" : "") + (e.noNhisIn && e.noNhisOut ? " · " : "") + (e.noNhisOut ? "통원 " + e.noNhisOut + "%" : "") + " <small>국민건강보험을 적용받지 못한 경우</small>"]);
+    }
+
+    var ymTxt = state.gen1YM ? (state.gen1YM.replace("-", ".") + " 가입") : (state.gen1NoDate ? "가입일 미확인" : "가입 연월 미입력");
+    var periodTxt = mt.guessed ? "가장 최근 판매 약관" : e.label;
+
+    var warn = "";
+    if (!state.gen1YM && !state.gen1NoDate) warn = '<div class="g1-warn">가입 연월을 고르면 그 시기 약관 기준으로 바뀝니다. 지금은 ' + e.label + ' 기준으로 보여 드립니다.</div>';
+    else if (mt.guessed) warn = '<div class="g1-warn">가입일을 몰라 ' + e.label + ' 기준으로 계산합니다. 증권의 계약일을 확인하면 더 정확합니다.</div>';
+    else if (mt.out === "late") warn = '<div class="g1-warn">2009.10 이후 가입은 2세대입니다. 세대 선택을 다시 확인해 주세요.</div>';
+    else if (mt.out === "early") warn = '<div class="g1-warn">1세대 판매 시작(2003년 전후)보다 이른 날짜입니다. 계약일을 다시 확인해 주세요.</div>';
+
+    // 상품 후보
+    var prods = g1ProductsFor(insKey, state.gen1YM);
+    var chips = "";
+    if (state.gen1YM && prods.length) {
+      var show = prods.slice(0, 4);
+      chips = '<div class="g1-chips"><span class="cap">이 시기 판매 상품 ' + prods.length + '건 · 증권의 상품명을 눌러 약관을 확인하세요</span>' +
+        show.map(function(p, i){
+          var on = state.gen1Product && state.gen1Product[3] === p[3] ? " on" : "";
+          return '<button type="button" class="g1-chip' + on + '" data-g1p="' + i + '">' + p[0] + "</button>";
+        }).join("") + "</div>";
+    }
+
+    // 약관 링크: 고른 상품 → 그 시기 상품 → 가장 가까운 상품
+    var linkP = state.gen1Product || prods[0] || g1ProductNear(insKey, state.gen1YM) || null;
+    var pdf = linkP
+      ? '<a class="g1-pdf" href="' + linkP[3] + '" target="_blank" rel="noopener noreferrer">📄 매칭 약관 PDF 보기' + (state.gen1Product ? " · " + linkP[0] : "") + "</a>"
+      : "";
+
+    var adjNote = '<details class="g1-fine"><summary>한도·공제 수치 직접 조정 (증권과 다를 때)</summary><div class="fields">' +
+      '<div><label for="g1AdjInLimit">입원 1회 한도(원)</label><input id="g1AdjInLimit" inputmode="numeric" placeholder="' + (rule.inLimit || "") + '" value="' + (state.gen1Adj.inLimit != null ? state.gen1Adj.inLimit.toLocaleString("ko-KR") : "") + '"></div>' +
+      '<div><label for="g1AdjOutDeduct">통원 공제(원)</label><input id="g1AdjOutDeduct" inputmode="numeric" placeholder="' + (rule.outDeduct || "") + '" value="' + (state.gen1Adj.outDeduct != null ? state.gen1Adj.outDeduct.toLocaleString("ko-KR") : "") + '"></div>' +
+      '<div><label for="g1AdjOutLimit">통원 1일 한도(원)</label><input id="g1AdjOutLimit" inputmode="numeric" placeholder="' + (rule.outLimit || "") + '" value="' + (state.gen1Adj.outLimit != null ? state.gen1Adj.outLimit.toLocaleString("ko-KR") : "") + '"></div>' +
+      "</div></details>";
+
+    box.innerHTML =
+      '<div class="g1-head"><span class="g1-name">' + ins.name + " · " + ins.kind + ' <span style="font-weight:700;color:var(--muted);font-size:11.5px">' + ymTxt + "</span></span>" +
+      '<span class="g1-period">' + periodTxt + "</span></div>" +
+      '<dl class="g1-spec">' + rows.map(function(r){ return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }).join("") + "</dl>" +
+      '<p class="g1-note">' + e.note + "</p>" + warn + chips +
+      '<div class="g1-links">' + pdf + "</div>" + adjNote;
+    box.hidden = false;
+
+    // 상품 칩
+    $$(".g1-chip", box).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var idx = parseInt(btn.getAttribute("data-g1p"), 10);
+        var list = g1ProductsFor(insKey, state.gen1YM);
+        state.gen1Product = list[idx] || null;
+        renderGen1Match();
+      });
+    });
+    // 수치 조정
+    $$("#g1AdjInLimit, #g1AdjOutDeduct, #g1AdjOutLimit", box).forEach(function(inp){
+      inp.addEventListener("blur", function(){ inp.value = inp.value ? comma(inp.value) : ""; readGen1(); });
+      inp.addEventListener("change", function(){ readGen1(); });
+    });
+  }
+
   function updateGen1Hint(){
     var el = $("#gen1Hint");
     if (!el) return;
+    if (state.gen1Insurer && state.gen1Insurer !== "other") {
+      var r = gen1Rule();
+      if (r) {
+        el.innerHTML = "<b>" + r.insurer + "</b> " + (r.ym ? r.ym.replace("-", ".") + " 가입 · " : "") + r.label +
+          " 기준으로 계산합니다. 입원 " + r.inRate + "%, 통원 " + manwon(r.outDeduct) + " 공제 후 " + r.outRate + "%" +
+          (r.outLimit ? " · 1일 " + manwon(r.outLimit) : "") + ". 개별 상품의 한도·공제는 증권과 대조해 주세요.";
+        return;
+      }
+    }
+    if (state.gen1Insurer === "other" || !state.gen1Insurer) {
+      // 아래 유형 선택 기준 문구로 이어집니다.
+    }
     if (state.gen1Type === "life") {
       el.innerHTML = "생명보험으로 보고 <b>입원 80%</b>를 적용합니다. 통원은 공제 후 금액의 80%로 계산합니다.";
     } else if (state.gen1Type === "damage") {
@@ -975,54 +1235,150 @@
 
   function clampRate(v){ return (v >= 0 && v <= 100) ? v : 0; }
 
-  /* 1세대: 급여·비급여를 합산해 보상 — 손해보험 100% / 생명보험 80%, 통원은 고른 공제액 적용 */
+  /* ---------- 1세대 매칭 ---------- */
+  function g1EraFor(insKey, ym){
+    var ins = GEN1[insKey];
+    if (!ins) return null;
+    var eras = ins.eras, i;
+    if (!ym) return { era: eras[eras.length - 1], guessed: true };
+    for (i = 0; i < eras.length; i++) {
+      if ((!eras[i].from || ym >= eras[i].from) && (!eras[i].to || ym <= eras[i].to)) return { era: eras[i], guessed: false };
+    }
+    if (ym < eras[0].from) return { era: eras[0], guessed: false, out: "early" };
+    return { era: eras[eras.length - 1], guessed: false, out: "late" };
+  }
+
+  function g1ProductsFor(insKey, ym){
+    var list = GEN1[insKey] ? GEN1[insKey].products : [];
+    if (!ym) return [];
+    var hit = [];
+    list.forEach(function(p){
+      if (p[1].slice(0, 7) <= ym && p[2].slice(0, 7) >= ym) hit.push(p);
+    });
+    hit.sort(function(a, b){ return a[1] < b[1] ? 1 : -1; });
+    return hit;
+  }
+
+  function g1ProductNear(insKey, ym){
+    var list = GEN1[insKey] ? GEN1[insKey].products : [];
+    if (!ym || !list.length) return null;
+    var best = null, bestD = Infinity;
+    list.forEach(function(p){
+      var d = Math.min(Math.abs(ymToNum(p[1]) - ymToNum(ym)), Math.abs(ymToNum(p[2]) - ymToNum(ym)));
+      if (d < bestD) { bestD = d; best = p; }
+    });
+    return best;
+  }
+
+  function ymToNum(s){ return parseInt(String(s).slice(0, 4), 10) * 12 + parseInt(String(s).slice(5, 7), 10); }
+
+  function manwon(v){
+    if (!v) return "0원";
+    if (v >= 100000000) return (v / 100000000) + "억원";
+    if (v % 10000 === 0) return (v / 10000).toLocaleString("ko-KR") + "만원";
+    return Math.round(v).toLocaleString("ko-KR") + "원";
+  }
+
+  /* 화면·계산에 함께 쓰는 기준 객체 */
+  function gen1Rule(){
+    var insKey = state.gen1Insurer;
+    if (insKey && GEN1[insKey]) {
+      var mt = g1EraFor(insKey, state.gen1YM);
+      if (!mt) return null;
+      var e = mt.era, adj = state.gen1Adj || {};
+      var inLimit = (e.inLimit != null) ? e.inLimit : (adj.inLimit != null ? adj.inLimit : (e.inLimitDefault || null));
+      var outDeduct = (e.outDeduct != null) ? e.outDeduct : (adj.outDeduct != null ? adj.outDeduct : (e.outDeductDefault != null ? e.outDeductDefault : 0));
+      var outLimit = (e.outLimit != null) ? e.outLimit : (adj.outLimit != null ? adj.outLimit : (e.outLimitDefault || null));
+      return {
+        gen1: true, matched: true, insurerKey: insKey, insurer: GEN1[insKey].name, kind: GEN1[insKey].kind,
+        label: e.label, ym: state.gen1YM, guessed: mt.guessed, out: mt.out || null,
+        inRate: e.inRate, inLimit: inLimit, inLimitFromCert: (e.inLimit == null && (adj.inLimit == null)),
+        room: e.room, roomLimit: e.roomLimit,
+        outRate: e.outRate, outDeduct: outDeduct, outDeductFromCert: (e.outDeduct == null && adj.outDeduct == null),
+        outLimit: outLimit, outLimitFromCert: (e.outLimit == null && adj.outLimit == null),
+        outDays: e.outDays, outFreq: e.outFreq || null, inLimitNote: e.inLimitNote || null, drug: e.drug || null,
+        noNhisIn: e.noNhisIn, noNhisOut: e.noNhisOut
+      };
+    }
+    if (state.gen1Type === "unknown") return null;
+    var rate = (state.gen1Type === "life") ? 80 : 100;
+    return {
+      gen1: true, matched: false, insurer: "", kind: "",
+      label: (state.gen1Type === "life") ? "생명보험 80% 기준" : "손해보험 100% 기준",
+      typeLabel: (state.gen1Type === "life") ? "생명보험" : "손해보험",
+      inRate: rate, inLimit: null, room: null,
+      outRate: rate, outDeduct: state.gen1Deduct, outLimit: null, outDays: null, drug: null,
+      noNhisIn: null, noNhisOut: null
+    };
+  }
+
+  /* 1세대: 매칭된 약관 기준(지급률·공제·한도)으로 계산 */
   function computeGen1(){
     var covered = state.covered, uncovered = state.uncovered;
     var drug = (state.mode === "inpatient") ? 0 : state.drug;
-    var claim = covered + uncovered + drug;
-
-    if (state.gen1Type === "unknown") {
+    var claim = covered + uncovered + state.drug;
+    var rule = gen1Rule();
+    if (!rule) {
       return { unknown:true, rule:null, rows:[], notes:[], totalPay:0, totalSelf:0, totalClaim:claim };
     }
-
-    var rate = (state.gen1Type === "life") ? 80 : 100;
-    var typeLabel = (state.gen1Type === "life") ? "생명보험" : "손해보험";
     var rows = [], notes = [];
 
     if (state.mode === "inpatient") {
       var base = covered + uncovered;
       if (base > 0) {
-        var pay = Math.round(base * rate / 100);
+        var raw = Math.round(base * rule.inRate / 100);
+        var pay = (rule.inLimit && raw > rule.inLimit) ? rule.inLimit : raw;
         var self = base - pay;
         rows.push({
           name: "급여 + 비급여 (입원)", base: base, pay: pay, self: self,
-          formula: "보장대상 " + won(base) + " × 지급률 " + rate + "% = " + won(pay),
-          meta: typeLabel + " · 공제 없음 · 본인부담 " + won(self)
+          formula: "보장대상 " + won(base) + " × 지급률 " + rule.inRate + "% = " + won(raw) +
+                   (rule.inLimit && raw > rule.inLimit ? " → 1회 한도 " + won(rule.inLimit) + " 적용" : ""),
+          meta: (rule.insurer ? rule.insurer + " · " : "") + "본인부담 " + won(self)
         });
+        if (rule.inLimit && raw > rule.inLimit) notes.push("입원 1회 한도 " + won(rule.inLimit) + "을 넘어 한도까지만 계산했습니다.");
+        if (rule.room) notes.push("상급병실을 쓰면 기준병실과의 병실료 차액은 " + rule.room + "% 별도 보상입니다(영수증 입력 항목 아님" + (rule.roomLimit ? ", 1일 " + won(rule.roomLimit) + " 한도" : "") + ").");
+        if (rule.inRate < 100) notes.push("생명보험사 1세대 약관은 실제 부담 의료비의 " + rule.inRate + "%를 보상합니다(자기부담 " + (100 - rule.inRate) + "%).");
       }
     } else {
-      var base2 = covered + uncovered + drug;
-      var deduct = state.gen1Deduct;
-      if (base2 > 0) {
-        var after = Math.max(0, base2 - deduct);
-        var pay2 = Math.round(after * rate / 100);
-        var self2 = base2 - pay2;
+      var baseO = covered + uncovered;
+      var sep = rule.drug;
+      var mainBase = sep ? baseO : (baseO + drug);
+      if (mainBase > 0) {
+        var after = Math.max(0, mainBase - rule.outDeduct);
+        var rawO = Math.round(after * rule.outRate / 100);
+        var payO = (rule.outLimit && rawO > rule.outLimit) ? rule.outLimit : rawO;
+        var selfO = mainBase - payO;
         rows.push({
-          name: "급여 + 비급여 + 약제비 (통원)", base: base2, pay: pay2, self: self2,
-          formula: "보장대상 " + won(base2) + " − 공제 " + won(deduct) + " = " + won(after) +
-                   " × 지급률 " + rate + "% = " + won(pay2),
-          meta: typeLabel + " · 통원 공제 " + won(deduct) + " · 본인부담 " + won(self2)
+          name: sep ? "급여 + 비급여 (통원)" : "급여 + 비급여 + 약제비 (통원)",
+          base: mainBase, pay: payO, self: selfO,
+          formula: "보장대상 " + won(mainBase) + " − 공제 " + won(rule.outDeduct) + " = " + won(after) +
+                   " × 지급률 " + rule.outRate + "% = " + won(rawO) +
+                   (rule.outLimit && rawO > rule.outLimit ? " → 1일 한도 " + won(rule.outLimit) + " 적용" : ""),
+          meta: (rule.insurer ? rule.insurer + " · " : "") + "통원 공제 " + won(rule.outDeduct) + " · 본인부담 " + won(selfO)
         });
-        if (pay2 <= 0) notes.push("공제액보다 진료비가 적어 지급액이 없습니다.");
+        if (rule.outLimit && rawO > rule.outLimit) notes.push("통원 1일 한도 " + won(rule.outLimit) + "을 넘어 한도까지만 계산했습니다.");
+        if (payO <= 0) notes.push("공제액보다 진료비가 적어 지급액이 없습니다.");
+        if (rule.outFreq) notes.push("같은 질병·사고 기준 통원 한도는 " + rule.outFreq + "입니다.");
+      }
+      if (sep && drug > 0) {
+        var afterD = Math.max(0, drug - sep.deduct);
+        var rawD = Math.round(afterD * sep.rate / 100);
+        var payD = (sep.limit && rawD > sep.limit) ? sep.limit : rawD;
+        var selfD = drug - payD;
+        rows.push({
+          name: "처방조제비 (통원)", base: drug, pay: payD, self: selfD,
+          formula: "약제비 " + won(drug) + " − 공제 " + won(sep.deduct) + " = " + won(afterD) +
+                   " × 지급률 " + sep.rate + "% = " + won(rawD) +
+                   (sep.limit && rawD > sep.limit ? " → 1회 한도 " + won(sep.limit) + " 적용" : ""),
+          meta: "처방조제비는 통원 공제와 별도로 계산했습니다. 본인부담 " + won(selfD)
+        });
       }
     }
 
     var totalPay = 0, totalSelf = 0;
     rows.forEach(function(r){ totalPay += r.pay; totalSelf += r.self; });
     return {
-      unknown:false,
-      rule: { gen1:true, rate:rate, deduct:state.gen1Deduct, typeLabel:typeLabel },
-      rows: rows, notes: notes,
+      unknown:false, rule: rule, rows: rows, notes: notes,
       totalPay: totalPay, totalSelf: totalSelf, totalClaim: claim
     };
   }
@@ -1181,6 +1537,7 @@
         badges.push('<span class="badge warn">증권 확인 필요</span>');
       } else {
         if (useManual) badges.push('<span class="badge gold">내 약관 수치 기준</span>');
+        else if (res.rule && res.rule.matched) badges.push('<span class="badge ok">' + res.rule.insurer + " " + res.rule.label + '</span>');
         else badges.push('<span class="badge ok">' + (state.gen1Type === "life" ? "생명보험 80% 기준" : "손해보험 100% 기준") + '</span>');
         if (!rows.length) badges.push('<span class="badge warn">금액 미입력 · 예상액 미산출</span>');
         else if (hasExc) badges.push('<span class="badge warn">확인 필요 (약관·한도 별도 확인)</span>');
@@ -1210,7 +1567,10 @@
     if (isGen1) {
       if (res.unknown) line.push("보험사 유형 미확인");
       else if (useManual) line.push("내 약관 수치");
-      else {
+      else if (res.rule && res.rule.matched) {
+        line.push(res.rule.insurer + " " + res.rule.label);
+        if (res.rule.ym) line.push(res.rule.ym.replace("-", ".") + " 가입");
+      } else {
         line.push(state.gen1Type === "life" ? "생명보험 80%" : "손해보험 100%");
         if (state.mode !== "inpatient") line.push("통원 공제 " + won(state.gen1Deduct));
       }
@@ -1278,11 +1638,19 @@
       } else if (useManual) {
         crit.push("1세대 · 내 약관 수치 기준 (급여 " + res.rule.cRate + "% / 비급여 " + res.rule.uRate + "%)");
         crit.push("통원 최소공제: 급여 " + won(res.rule.cDeduct) + " · 비급여 " + won(res.rule.uDeduct) + " (입력값)");
+      } else if (res.rule.matched) {
+        crit.push("1세대 · " + res.rule.insurer + " " + res.rule.label + (res.rule.ym ? " (" + res.rule.ym.replace("-", ".") + " 가입)" : ""));
+        crit.push("입원: 급여 + 비급여 × " + res.rule.inRate + "%" + (res.rule.inLimit ? " · 1회 한도 " + won(res.rule.inLimit) : " · 한도는 증권 기재"));
+        crit.push("통원: (급여 + 비급여" + (res.rule.drug ? "" : " + 약제비") + " − 공제 " + won(res.rule.outDeduct) + ") × " + res.rule.outRate + "%" + (res.rule.outLimit ? " · 1일 한도 " + won(res.rule.outLimit) : " · 한도는 증권 기재"));
+        if (res.rule.drug) crit.push("처방조제비: (약제비 − 공제 " + won(res.rule.drug.deduct) + ") × " + res.rule.drug.rate + "% · 1회 한도 " + won(res.rule.drug.limit));
+        if (res.rule.room) crit.push("병실료 차액 " + res.rule.room + "%는 별도 보상 항목이라 이 계산에 포함하지 않았습니다.");
+        if (res.rule.noNhisIn || res.rule.noNhisOut) crit.push("국민건강보험을 적용받지 못한 경우 약관 기준(입원 " + (res.rule.noNhisIn || "-") + "% · 통원 " + (res.rule.noNhisOut || "-") + "%)이 적용됩니다.");
+        crit.push("가입 시기 구간은 보험사 약관 판매기간으로 나눈 값이고, 같은 시기라도 상품별 한도·공제는 다를 수 있습니다.");
       } else {
-        crit.push("1세대 · " + res.rule.typeLabel + " 유형 기준 (급여·비급여 합산, 지급률 " + res.rule.rate + "%)");
-        crit.push("입원: 급여 + 비급여 × " + res.rule.rate + "% (공제 없음)");
-        crit.push("통원: (급여 + 비급여 + 약제비 − 공제 " + won(res.rule.deduct) + ") × " + res.rule.rate + "%");
-        crit.push("1세대는 급여·비급여를 합산해 보상하는 구조로 단순화한 참고 계산입니다. 회사·가입시기별 약관에 따라 지급률·공제·한도가 다릅니다.");
+        crit.push("1세대 · " + res.rule.typeLabel + " 유형 기준 (급여·비급여 합산, 지급률 " + res.rule.inRate + "%)");
+        crit.push("입원: 급여 + 비급여 × " + res.rule.inRate + "% (공제 없음)");
+        crit.push("통원: (급여 + 비급여 + 약제비 − 공제 " + won(res.rule.outDeduct) + ") × " + res.rule.outRate + "%");
+        crit.push("보험사를 고르지 않아 유형 기준으로 단순화한 참고 계산입니다. 회사·가입시기별 약관에 따라 지급률·공제·한도가 다릅니다.");
       }
     } else if (state.gen === "4") {
       crit.push("4세대(2021.07~) 표준 약관 · 급여 입원 80% / 비급여 입원 70% 지급");
@@ -1306,7 +1674,7 @@
     crit.push("연간 보장한도·횟수 제한·자기부담 상한은 반영하지 않았습니다.");
     $("#criteria").innerHTML = crit.map(function(t){ return "<li>" + t + "</li>"; }).join("");
     $("#criteriaNote").textContent = isGen1
-      ? "1세대는 표준약관이 없어 보험사 유형과 입력한 공제액으로 계산한 참고값입니다. 실제 지급액은 가입 약관에 따라 달라집니다."
+      ? "1세대는 표준약관이 없어 보험사·가입시기로 찾은 약관 기준을 적용한 참고값입니다. 실제 지급액은 가입하신 상품의 약관·특약·한도에 따라 달라집니다."
       : "표준 약관을 기준으로 한 참고 계산이며, 실제 지급액은 가입하신 상품의 약관·특약·면책 사항에 따라 달라집니다.";
     $("#gen1NoticeCard").hidden = !isGen1;
     $("#calcDisclaimer").textContent = isGen1
@@ -1316,11 +1684,32 @@
     goStep(3);
   }
 
+  function resetG1Adj(){
+    state.gen1Adj = { inLimit:null, outDeduct:null, outLimit:null };
+    ["#g1AdjInLimit", "#g1AdjOutDeduct", "#g1AdjOutLimit"].forEach(function(sel){
+      var el = $(sel);
+      if (el) el.value = "";
+    });
+  }
+
   function readGen1(){
     var t = $('input[name="gen1Type"]:checked');
     if (t) state.gen1Type = t.value;
     var d = $('input[name="gen1Deduct"]:checked');
     state.gen1Deduct = d ? (digits(d.value) || 5000) : 5000;
+
+    var ins = $("#g1Insurer");
+    state.gen1Insurer = ins ? ins.value : "";
+    var y = $("#g1Year"), mo = $("#g1Month"), unk = $("#g1NoDate");
+    state.gen1NoDate = unk ? !!unk.checked : false;
+    state.gen1YM = (!state.gen1NoDate && y && mo && y.value && mo.value) ? (y.value + "-" + mo.value) : "";
+
+    var ai = $("#g1AdjInLimit"), ao = $("#g1AdjOutDeduct"), al = $("#g1AdjOutLimit");
+    state.gen1Adj = {
+      inLimit: (ai && ai.value.trim() !== "") ? digits(ai.value) : null,
+      outDeduct: (ao && ao.value.trim() !== "") ? digits(ao.value) : null,
+      outLimit: (al && al.value.trim() !== "") ? digits(al.value) : null
+    };
   }
 
   /* ---------- 폼 읽기 ---------- */
@@ -1670,7 +2059,36 @@
       r.addEventListener("change", function(){ updateDeductHint(); });
     });
 
-    // 1세대 보험사 유형·통원 공제
+  // 가입 연월 옵션
+    (function initG1Date(){
+      var y = $("#g1Year"), mo = $("#g1Month");
+      if (!y || !mo) return;
+      var html = '<option value="">연도 선택</option>';
+      for (var yy = 2009; yy >= 1999; yy--) html += '<option value="' + yy + '">' + yy + "년</option>";
+      y.innerHTML = html;
+      var mh = '<option value="">월 선택</option>';
+      for (var mm = 1; mm <= 12; mm++) mh += '<option value="' + (mm < 10 ? "0" + mm : mm) + '">' + mm + "월</option>";
+      mo.innerHTML = mh;
+    })();
+
+    // 1세대 보험사·가입시기 매칭
+    var g1Ins = $("#g1Insurer");
+    if (g1Ins) g1Ins.addEventListener("change", function(){
+      state.gen1Product = null;
+      resetG1Adj(); readGen1(); renderGen1Match(); updateGen1Hint();
+    });
+    ["#g1Year", "#g1Month"].forEach(function(sel){
+      var el = $(sel);
+      if (el) el.addEventListener("change", function(){
+        state.gen1Product = null;
+        resetG1Adj(); readGen1(); renderGen1Match(); updateGen1Hint();
+      });
+    });
+    var g1NoDate = $("#g1NoDate");
+    if (g1NoDate) g1NoDate.addEventListener("change", function(){
+      state.gen1Product = null;
+      readGen1(); renderGen1Match(); updateGen1Hint();
+    });
     $$('input[name="gen1Type"]').forEach(function(r){
       r.addEventListener("change", function(){ readGen1(); updateGen1Hint(); });
     });
