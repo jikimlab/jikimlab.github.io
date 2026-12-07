@@ -115,7 +115,7 @@ body{
 }
 .field__req{color:var(--req);font-style:normal;font-weight:800;margin-left:.6mm}
 .field__hint,.field-note{
-  margin:0 0 1.4mm;font-size:9.5pt;line-height:1.5;color:var(--muted);font-weight:600;
+  margin:0 0 1.2mm;font-size:10pt;line-height:1.45;color:var(--muted);font-weight:600;
 }
 .field-note{margin:1.2mm 0 0}
 
@@ -199,7 +199,7 @@ body{
 /* ---------- 안내문·문단 ---------- */
 .note{
   margin:1.5mm 0;padding:1.5mm 2.4mm;
-  font-size:9.8pt;line-height:1.58;color:#2f3835;
+  font-size:10.2pt;line-height:1.5;color:#2f3835;
   background:#F4F7F5;border-left:2.6px solid var(--green-soft);
   break-inside:avoid;
 }
