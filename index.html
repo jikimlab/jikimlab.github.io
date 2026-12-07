@@ -337,7 +337,7 @@ main section{scroll-margin-top:96px}
 .hero__sub strong{color:var(--green);font-weight:600}
 .hero__svc{
   margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;column-gap:11px;row-gap:2px;
-  font-size:clamp(12.5px,1.1vw,14px);font-weight:600;color:var(--gold-ink);letter-spacing:-0.01em;
+  font-size:clamp(15px,1.55vw,19px);font-weight:700;color:var(--gold-ink);letter-spacing:-0.01em;
 }
 .hero__svc span{white-space:nowrap}
 .hero__svc i{font-style:normal;color:rgba(212,170,79,.75);font-weight:400}
@@ -532,6 +532,8 @@ html.js .svc:not(.is-open) .svc__toggle{background:var(--tint);border-color:rgba
 }
 .svc__foot-note{font-size:12.5px;color:var(--muted)}
 .svc__foot-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.svc__summary{margin-top:10px;font-size:12.5px;font-weight:500;line-height:1.62;letter-spacing:-0.01em;color:var(--muted)}
+.svc__foot-safety{flex:1 0 100%;margin-top:2px;text-align:right}
 
 /* ---------- SERVICE 01 · 리포트 샘플 미리보기 ---------- */
 .svc__samples{
@@ -1330,6 +1332,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .svc__ico svg{width:24px;height:24px}
   .svc__num{font-size:58px;right:20px;top:8px}
   .svc__foot{flex-direction:column;align-items:stretch;gap:12px}
+  .svc__summary{font-size:13px}
+  .svc__foot-safety{text-align:left}
   .svc__foot-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .svc__foot-actions--2{grid-template-columns:repeat(2,minmax(0,1fr))}
   .svc__foot-actions .btn{padding:13px 5px;font-size:13px;gap:0}
@@ -1642,6 +1646,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
             <span class="svc__label">Service 01</span>
             <h3 class="svc__title">지문적성검사</h3>
             <p class="svc__hook">나를 알아가는 시간, 서로를 이해하는 시작.</p>
+            <p class="svc__summary">오픈 할인가 20만 원(후기 시 15만 원) · 채취 20~30분 + 해석 30분</p>
           </div>
           <div class="svc__aside">
             <span class="svc__ico" aria-hidden="true">
@@ -1740,6 +1745,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
               전화 예약
             </a>
           </div>
+          <span class="svc__foot-note svc__foot-safety">48p·36p 리포트 제공 · 출장/전화 상담</span>
         </div>
               </div><!-- /svc__drop -->
       </article>
@@ -1753,6 +1759,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
             <span class="svc__label">Service 02</span>
             <h3 class="svc__title">발달·양육 길잡이 상담</h3>
             <p class="svc__hook">기다려야 할지, 무엇을 해야 할지 고민된다면.</p>
+            <p class="svc__summary">3만 원 · 1시간 1:1 맞춤 · 방문/전화 선택</p>
           </div>
           <div class="svc__aside">
             <span class="svc__ico" aria-hidden="true">
@@ -1818,6 +1825,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
               전화 예약
             </a>
           </div>
+          <span class="svc__foot-note svc__foot-safety">발달검사·치료기관·지원제도 방향 함께 정리</span>
         </div>
               </div><!-- /svc__drop -->
       </article>
@@ -1831,6 +1839,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
             <span class="svc__label">Service 03</span>
             <h3 class="svc__title">보험상담</h3>
             <p class="svc__hook">소중한 일상을 위한 든든한 미래 준비.</p>
+            <p class="svc__summary">상담 비용 무료 · 기존 증권 점검부터 신규 상담까지</p>
           </div>
           <div class="svc__aside">
             <span class="svc__ico" aria-hidden="true">
@@ -1894,6 +1903,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
               전화 상담
             </a>
           </div>
+          <span class="svc__foot-note svc__foot-safety">가족력·기왕력 기반 맞춤 점검 · 대면/비대면 상담 가능</span>
         </div>
               </div><!-- /svc__drop -->
       </article>
@@ -4389,6 +4399,14 @@ var INSURANCE_FORM_URL = "https://jikimlab.com/forms/questionnaire-insurance.htm
     keys: { back: KEY_BACK, leave: KEY_LEAVE }
   };
 })();
+</script>
+<script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
+<script type="text/javascript">
+if(!wcs_add) var wcs_add = {};
+wcs_add["wa"] = "33719abb74246c";
+if(window.wcs) {
+  wcs_do();
+}
 </script>
 </body>
 </html>
