@@ -3,3 +3,4 @@ Allow: /
 Disallow: /tree28/
 Disallow: /Tree28/
 Disallow: /secret395/
+Sitemap: https://jikimlab.com/sitemap.xml
