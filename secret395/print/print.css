@@ -88,7 +88,13 @@ body{
 .meta__item .blank{flex:1 1 auto;width:auto}
 
 /* ---------- 문제 카드 ---------- */
-.card{margin:0 0 3.6mm;padding:0}
+.card{margin:0 0 3.0mm;padding:0}
+/* 동의·확인 카드는 한 쪽에 통째로 — 글줄이 많아 안쪽 여백을 조금 더 조밀하게 */
+.card--keep .def{margin-bottom:2.2mm}
+.card--keep .note{margin:1mm 0}
+.card--keep .defs li{padding:.9mm 0}
+/* 질문 + '따라 적는 칸'은 한 묶음으로 */
+.qgroup{margin:0;padding:0;break-inside:avoid}
 .card__head{
   display:flex;gap:3mm;align-items:flex-start;
   border-bottom:1.4px solid var(--green-soft);
@@ -107,11 +113,11 @@ body{
 .card__body{padding-left:8.6mm}
 
 /* ---------- 기본 칸 ---------- */
-.field{margin:0 0 2.6mm;break-inside:avoid}
+.field{margin:0 0 2.2mm;break-inside:avoid}
 .field:last-child{margin-bottom:1mm}
 .field__label{
   display:block;font-size:11pt;font-weight:800;color:#141C19;
-  margin:0 0 1mm;line-height:1.4;
+  margin:0 0 .8mm;line-height:1.4;
 }
 .field__req{color:var(--req);font-style:normal;font-weight:800;margin-left:.6mm}
 .field__hint,.field-note{
@@ -198,7 +204,7 @@ body{
 
 /* ---------- 안내문·문단 ---------- */
 .note{
-  margin:1.5mm 0;padding:1.5mm 2.4mm;
+  margin:1.1mm 0;padding:1.3mm 2.2mm;
   font-size:10.2pt;line-height:1.5;color:#2f3835;
   background:#F4F7F5;border-left:2.6px solid var(--green-soft);
   break-inside:avoid;
@@ -209,7 +215,7 @@ body{
 
 /* ---------- 하위 블록 ---------- */
 .subblock{
-  margin:3mm 0 3.5mm;padding:1mm 0 1mm 4mm;
+  margin:2.2mm 0 2.6mm;padding:1mm 0 1mm 4mm;
   border-left:2.6px solid var(--line-soft);
 }
 .subblock__t{
@@ -243,13 +249,13 @@ dl.kv > .note,dl.kv > p{margin:1.6mm 0 0;font-size:9.6pt}
 .kv__k{font-weight:800;font-size:10pt;color:#202926}
 .kv__v{font-size:10.5pt}
 
-.def{margin:0 0 3mm;break-inside:avoid}
+.def{margin:0 0 2.4mm;break-inside:avoid}
 .def__t{font-size:11pt;font-weight:800;color:var(--green);margin-bottom:.8mm}
 .def__d{margin:0;font-size:10.5pt;line-height:1.6}
 
 ul.defs{list-style:none;margin:1.2mm 0;padding:0}
 ul.defs li{
-  display:flex;gap:3mm;padding:1.2mm 0;
+  display:flex;gap:3mm;padding:1.0mm 0;
   border-bottom:1px dotted var(--line-soft);font-size:10.5pt;
 }
 ul.defs li:last-child{border-bottom:0}
@@ -323,7 +329,7 @@ ul.defs li:last-child{border-bottom:0}
 .runfoot{display:none}
 
 /* ---------- 인쇄 ---------- */
-@page{size:A4;margin:14mm 12mm}
+@page{size:A4;margin:12mm}
 @media print{
   html,body{background:#fff}
   body{font-size:11pt}
@@ -332,8 +338,15 @@ ul.defs li:last-child{border-bottom:0}
     width:auto;min-height:0;margin:0;padding:0;
     box-shadow:none;background:#fff;
   }
+  /* 동의·확인 카드는 통째로 한 쪽에, 나머지 카드는 문항 단위로만 끊긴다 */
   .card{break-inside:auto}
+  .card--keep{break-inside:avoid}
   .card__body > :first-child{break-before:avoid}
+  .card__head{break-after:avoid;break-inside:avoid}
+  /* 카드 안의 덩어리 단위 */
+  .row,.subblock,.para,ul.defs,ul.defs li,.kv__row,
+  .blank,.blank--ta,.sigboxes,.sigbox{break-inside:avoid}
+  .def__t,.subblock__t,.field__label{break-after:avoid}
   .signcard{break-inside:avoid}
   .runfoot{display:none}
 }
