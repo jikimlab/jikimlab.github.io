@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /tree28/
+Disallow: /Tree28/
+Disallow: /secret395/
