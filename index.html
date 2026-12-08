@@ -327,7 +327,7 @@ main section{scroll-margin-top:96px}
   font-size:clamp(31px,4vw,54px);
   line-height:1.3;letter-spacing:-0.055em;font-weight:800;color:var(--ink);
 }
-.hero h1 .line{display:block}
+.hero h1 .br-m{display:none}
 .hero h1 .accent{
   color:var(--green);white-space:nowrap;
   background:linear-gradient(180deg,transparent 68%,rgba(212,170,79,.36) 68%);
@@ -337,7 +337,7 @@ main section{scroll-margin-top:96px}
 .hero__sub strong{color:var(--green);font-weight:600}
 .hero__svc{
   margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;column-gap:11px;row-gap:2px;
-  font-size:clamp(15px,1.55vw,19px);font-weight:700;color:var(--gold-ink);letter-spacing:-0.01em;
+  font-size:clamp(19px,1.9vw,22.5px);font-weight:700;color:var(--gold-ink);letter-spacing:-0.01em;
 }
 .hero__svc span{white-space:nowrap}
 .hero__svc i{font-style:normal;color:rgba(212,170,79,.75);font-weight:400}
@@ -533,6 +533,9 @@ html.js .svc:not(.is-open) .svc__toggle{background:var(--tint);border-color:rgba
 .svc__foot-note{font-size:12.5px;color:var(--muted)}
 .svc__foot-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .svc__summary{margin-top:10px;font-size:12.5px;font-weight:500;line-height:1.62;letter-spacing:-0.01em;color:var(--muted)}
+/* 요약 줄은 접힌 상태에서만 노출 (펼치면 상세와 중복되므로 숨김) */
+.svc.is-open .svc__summary{display:none}
+@media (min-width:769px){.svc__summary{display:none}}
 .svc__foot-safety{flex:1 0 100%;margin-top:2px;text-align:right}
 
 /* ---------- SERVICE 01 · 리포트 샘플 미리보기 ---------- */
@@ -1309,8 +1312,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .hero{padding-top:64px}
   .hero__in{padding-top:30px;padding-bottom:48px;gap:34px}
   .hero h1{letter-spacing:-0.05em}
+  .hero h1 .br-d{display:none}
+  .hero h1 .br-m{display:inline}
   .hero h1 .accent{white-space:normal}
   .hero__bk{padding:13px 15px 12px}
+  .hero__svc{font-size:clamp(15.5px,4.5vw,19px);column-gap:7px}
   .hero__notice{margin-top:10px}
   .bkpick{grid-template-columns:1fr;gap:10px}
   .bkpick__desc{min-height:0}
@@ -1515,8 +1521,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <div class="hero__copy">
       <span class="hero__badge"><i></i><b>지킴컨설팅</b><em>JIKIM CONSULTING</em></span>
       <h1 id="hero-title">
-        <span class="line">당신의 소중함을</span>
-        <span class="line">지키는 곳, <span class="accent">지킴컨설팅</span></span>
+        당신의 소중함을<br class="br-m">
+        지키는 곳,<br class="br-d"> <span class="accent">지킴컨설팅</span>
       </h1>
       <p class="hero__sub">
         <span>나를 이해하는 순간부터</span>
