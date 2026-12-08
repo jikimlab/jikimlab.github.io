@@ -2423,7 +2423,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <div class="kg-ask__txt">
       <b class="kg-ask__t">아직 예약이 부담되세요?</b>
       <p class="kg-ask__p">궁금한 점만 먼저 물어보셔도 돼요. 예약은 안 하셔도 됩니다.<br>
-        지문적성검사 <b>샘플 리포트</b>와 상담 안내 자료도 카톡으로 받아보실 수 있어요.</p>
+        지문 샘플부터 보험 상담 안내까지, 필요한 자료는 카톡으로 받아보실 수 있어요.</p>
     </div>
   </div>
   <a class="kg-ask__btn" href="https://pf.kakao.com/_xelZxaX/chat" target="_blank" rel="noopener">
@@ -4643,6 +4643,9 @@ document.addEventListener('click', function (e) {
       if (!wrap.contains(all[i])) targets.push(all[i]);
     }
     if (card) targets.push(card);
+    /* 히어로 QUICK INDEX 카드 — 좁은 PC 폭에서 접기/펼치기 버튼이 말풍선 자리로 들어옵니다 */
+    var idx = document.querySelector('.index');
+    if (idx) targets.push(idx);
   }
 
   function boxes(pad) {
