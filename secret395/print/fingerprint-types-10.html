@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1E4D40">
+<meta name="robots" content="noindex,nofollow">
+<title>우리 아이 지문 성향 10가지 이야기 | 지킴컨설팅</title>
+<style>
+/* ============================================================
+   지킴컨설팅 · 지문 성향 자료 ① 10가지 이야기
+   A4 가로 297×210mm · 1장 인쇄용
+   ============================================================ */
+:root{
+  --green:#1E4D40; --green2:#2A6B58; --gold:#D4AA4F; --gold-d:#A9852F;
+  --cream:#F8F9F7; --ink:#14231E; --body:#4B5A52; --muted:#7E8B84; --line:#E1E7E3;
+  --font:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,-apple-system,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#E9EDEA; color:var(--body); font-family:var(--font);
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  word-break:keep-all; overflow-wrap:break-word; letter-spacing:-.012em;
+}
+img{display:block;max-width:100%}
+h1,h2,p{margin:0}
+
+/* ---------- 화면 전용 안내 바 ---------- */
+.bar{
+  position:sticky; top:0; z-index:10; background:rgba(255,255,255,.94);
+  border-bottom:1px solid rgba(212,170,79,.35); backdrop-filter:blur(10px);
+}
+.bar__in{
+  max-width:1100px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+  gap:14px; flex-wrap:wrap;
+}
+.bar__t{font-size:13px; font-weight:800; color:var(--green); letter-spacing:-.03em}
+.bar__s{font-size:11.5px; color:var(--muted); flex:1; min-width:180px}
+.bar__b{
+  appearance:none; border:0; cursor:pointer; font-family:inherit;
+  background:var(--green); color:#fff; font-size:12.5px; font-weight:800;
+  padding:9px 18px; border-radius:999px; letter-spacing:-.02em;
+  box-shadow:0 6px 16px -10px rgba(30,77,64,.8);
+}
+.bar__b:hover{background:var(--green2)}
+
+/* ---------- 용지 ---------- */
+.sheet{
+  position:relative; width:297mm; height:210mm; margin:10mm auto; background:#fff;
+  padding:7mm 8mm 5.6mm; display:flex; flex-direction:column; overflow:hidden;
+  box-shadow:0 14px 44px -26px rgba(9,32,26,.55);
+}
+.sheet::before{ /* 상단 딥그린 띠 */
+  content:""; position:absolute; inset:0 0 auto; height:2.6mm;
+  background:linear-gradient(90deg,var(--green) 0 62%,var(--gold) 62% 100%);
+}
+
+/* ---------- 머리말 ---------- */
+.hd{
+  flex:none; display:flex; align-items:center; gap:5mm;
+  padding:1.4mm 0 2.6mm; border-bottom:.35mm solid var(--line); position:relative;
+}
+.hd::after{content:""; position:absolute; left:0; bottom:-.35mm; width:30mm; height:.35mm; background:var(--gold)}
+.hd__brand{flex:none; width:40mm; display:flex; align-items:center; gap:2.4mm}
+.hd__logo{width:10.4mm; height:10.9mm; object-fit:contain; flex:none}
+.hd__bn b{display:block; font-size:11.5pt; font-weight:900; color:var(--green); letter-spacing:-.04em; line-height:1.2}
+.hd__bn span{display:block; font-size:5.2pt; font-weight:800; letter-spacing:.2em; color:var(--muted); margin-top:.7mm}
+.hd__c{flex:1; min-width:0; text-align:center}
+.hd__eb{
+  display:inline-flex; align-items:center; gap:2.2mm;
+  font-size:8.2pt; font-weight:800; color:var(--gold-d); letter-spacing:-.01em;
+}
+.hd__eb::before,.hd__eb::after{content:""; width:7mm; height:.25mm; background:rgba(212,170,79,.7)}
+.hd h1{
+  margin:1.2mm 0 0; font-size:21pt; line-height:1.18; letter-spacing:-.05em;
+  color:var(--green); font-weight:900;
+}
+.hd h1 em{font-style:normal; color:var(--gold-d)}
+.hd__r{flex:none; width:40mm; display:flex; justify-content:flex-end; align-items:center}
+/* 우측 상단 · 카카오톡 문의 QR */
+.qrbox{display:flex; flex-direction:column; align-items:center; gap:1.2mm}
+.qrbox__w{
+  width:18mm; height:18mm; background:#fff; overflow:hidden;
+  border:.25mm solid rgba(30,77,64,.2); border-radius:1.2mm;
+}
+.qrbox__w svg{display:block; width:100%; height:100%}
+.qrbox__t{
+  font-size:8.6pt; font-weight:900; color:var(--green);
+  letter-spacing:-.025em; line-height:1; white-space:nowrap;
+}
+.qrbox__t b{color:var(--gold-d); font-weight:900}
+
+/* ---------- 카드 2행 × 5열 ---------- */
+.cards{
+  flex:1; min-height:0; display:grid; gap:3mm;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  padding:3.4mm 0 3mm;
+}
+.c{
+  display:flex; flex-direction:column; min-height:0;
+  border:.35mm solid var(--tl); border-radius:2.6mm; background:#fff; overflow:hidden;
+  break-inside:avoid; page-break-inside:avoid;
+}
+.c__h{
+  flex:none; display:flex; align-items:center; gap:1.8mm;
+  padding:1.7mm 2.4mm; background:var(--tb); border-bottom:.3mm solid var(--tl);
+}
+.c__ic{width:6mm; height:6mm; flex:none; color:var(--tc)}
+.c__ic svg{width:100%; height:100%; display:block}
+.c__h h2{font-size:11.6pt; font-weight:900; color:var(--tc); letter-spacing:-.045em; line-height:1.2}
+.c__b{
+  flex:1; min-height:0; display:flex; flex-direction:column;
+  justify-content:space-between;
+  padding:2.4mm 2.6mm 0;
+}
+.lbl{
+  display:block; font-size:7.4pt; font-weight:900; color:var(--tc);
+  letter-spacing:-.01em; line-height:1.2;
+}
+.lbl::before{
+  content:""; display:inline-block; width:1.3mm; height:1.3mm; border-radius:.35mm;
+  background:var(--tc); margin-right:1.1mm; vertical-align:.15mm; opacity:.8;
+}
+.kw{margin-top:1.2mm; font-size:10.4pt; font-weight:800; color:var(--ink); line-height:1.46; letter-spacing:-.035em}
+.kw i{display:block; font-style:normal; position:relative; padding-left:2.8mm}
+.kw i::before{
+  content:""; position:absolute; left:.2mm; top:1.4mm; width:1.15mm; height:1.15mm;
+  border-radius:50%; background:var(--tc); opacity:.6;
+}
+.tx{margin-top:1.2mm; font-size:9.9pt; line-height:1.62; color:var(--body); font-weight:500; letter-spacing:-.02em}
+.blk--job{
+  margin:0 -2.6mm 0; background:var(--tb); border-top:.3mm solid var(--tl);
+  padding:2mm 2.6mm 2.2mm;
+}
+.blk--job .lbl{color:var(--tc)}
+.job{margin-top:1.1mm; font-size:9.6pt; line-height:1.56; color:var(--ink); font-weight:700; letter-spacing:-.03em}
+
+/* 성향별 파스텔 배색 */
+.c1{--tc:#2F7A50; --tb:#EEF7F1; --tl:#BFDCC9}
+.c2{--tc:#1F6E82; --tb:#EAF4F7; --tl:#B7DAE4}
+.c3{--tc:#4B4C9C; --tb:#EFEFF9; --tl:#C6C6E8}
+.c4{--tc:#B44A74; --tb:#FBEDF2; --tl:#EFC3D4}
+.c5{--tc:#3F63A8; --tb:#EDF2FA; --tl:#C2D2EC}
+.c6{--tc:#B9633A; --tb:#FBEFE9; --tl:#EBC9B8}
+.c7{--tc:#7E5F2C; --tb:#F8F2E7; --tl:#E0D0B4}
+.c8{--tc:#A93A46; --tb:#FBEDEE; --tl:#EDC3C7}
+.c9{--tc:#23795F; --tb:#EAF6F2; --tl:#B7DED2}
+.c10{--tc:#C36A2E; --tb:#FDF1E8; --tl:#F0CDB0}
+
+/* ---------- 꼬리말 (결과지 · 부모님께 드리는 용도라 크게) ---------- */
+.ft{
+  flex:none; display:flex; align-items:center; justify-content:center; flex-wrap:nowrap;
+  margin:0 -8mm -5.6mm; padding:2.7mm 8mm 3.2mm;
+  background:#F4F8F5; border-top:.35mm solid rgba(30,77,64,.22);
+  font-size:17pt; color:#22322B; font-weight:700; letter-spacing:-.035em;
+}
+.ft b{color:var(--green); font-weight:900; font-size:18.6pt; letter-spacing:-.05em}
+.ft .sep{margin:0 8mm; color:rgba(30,77,64,.34); font-weight:400; font-size:13.4pt}
+.ft .no{font-variant-numeric:tabular-nums; letter-spacing:.005em}
+.ft em{font-style:normal; color:var(--gold-d); font-weight:900}
+.ft .it{white-space:nowrap; display:inline-block}
+
+/* ---------- 인쇄 ---------- */
+@page{size:A4 landscape; margin:0}
+@media print{
+  html,body{background:#fff !important; width:297mm}
+  body{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .bar{display:none !important}
+  .sheet{
+    width:297mm; height:210mm; margin:0; box-shadow:none;
+    break-after:avoid; page-break-after:avoid;
+  }
+}
+@media screen and (max-width:1000px){
+  .sheet{margin:6px auto}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar__in">
+    <span class="bar__t">지킴컨설팅 · 지문 성향 10가지 이야기</span>
+    <span class="bar__s">A4 가로 1장 · 인쇄할 때 여백 ‘없음’, ‘배경 그래픽’ 켜기를 권합니다.</span>
+    <button class="bar__b" type="button" onclick="window.print()">인쇄하기</button>
+  </div>
+</div>
+
+<section class="sheet">
+
+  <header class="hd">
+    <div class="hd__brand">
+      <img class="hd__logo" src="data:image/png;base64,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" alt="지킴컨설팅 로고">
+      <div class="hd__bn"><b>지킴컨설팅</b><span>JIKIM CONSULTING</span></div>
+    </div>
+    <div class="hd__c">
+      <p class="hd__eb">내 손끝에 숨어있는 나의 성향 이야기</p>
+      <h1>우리 아이 지문 성향 <em>10가지</em> 이야기</h1>
+    </div>
+    <div class="hd__r">
+      <!-- 카톡 문의 QR · https://pf.kakao.com/_xelZxaX/chat -->
+      <div class="qrbox">
+        <div class="qrbox__w"><svg class="qr" viewBox="0 0 37 37" width="100%" height="100%" role="img" aria-label="카카오톡 채널 문의 QR 코드" shape-rendering="crispEdges"><rect width="37" height="37" fill="#FFFFFF"/><path d="M4 4h7v1h-7zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h4v1h-4zM17 5h1v1h-1zM21 5h1v1h-1zM23 5h2v1h-2zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM15 6h1v1h-1zM19 6h1v1h-1zM22 6h2v1h-2zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h1v1h-1zM16 7h2v1h-2zM22 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h3v1h-3zM18 9h2v1h-2zM21 9h4v1h-4zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM13 11h1v1h-1zM15 11h2v1h-2zM19 11h1v1h-1zM21 11h2v1h-2zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM20 12h2v1h-2zM23 12h2v1h-2zM28 12h1v1h-1zM31 12h1v1h-1zM5 13h4v1h-4zM16 13h2v1h-2zM19 13h1v1h-1zM25 13h2v1h-2zM29 13h1v1h-1zM32 13h1v1h-1zM4 14h1v1h-1zM6 14h2v1h-2zM10 14h2v1h-2zM14 14h3v1h-3zM18 14h1v1h-1zM20 14h1v1h-1zM26 14h2v1h-2zM30 14h3v1h-3zM4 15h2v1h-2zM7 15h1v1h-1zM11 15h1v1h-1zM17 15h5v1h-5zM23 15h2v1h-2zM27 15h2v1h-2zM31 15h1v1h-1zM5 16h3v1h-3zM9 16h2v1h-2zM12 16h1v1h-1zM14 16h2v1h-2zM18 16h1v1h-1zM23 16h4v1h-4zM29 16h1v1h-1zM31 16h2v1h-2zM7 17h1v1h-1zM9 17h1v1h-1zM11 17h2v1h-2zM14 17h3v1h-3zM18 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM24 17h3v1h-3zM29 17h1v1h-1zM32 17h1v1h-1zM5 18h1v1h-1zM10 18h1v1h-1zM12 18h2v1h-2zM17 18h1v1h-1zM21 18h2v1h-2zM29 18h1v1h-1zM31 18h2v1h-2zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM28 19h2v1h-2zM31 19h1v1h-1zM4 20h4v1h-4zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM20 20h2v1h-2zM23 20h4v1h-4zM29 20h1v1h-1zM31 20h2v1h-2zM5 21h1v1h-1zM9 21h1v1h-1zM11 21h2v1h-2zM15 21h3v1h-3zM20 21h1v1h-1zM22 21h1v1h-1zM24 21h4v1h-4zM29 21h2v1h-2zM32 21h1v1h-1zM4 22h1v1h-1zM7 22h1v1h-1zM9 22h3v1h-3zM15 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM26 22h1v1h-1zM31 22h2v1h-2zM5 23h2v1h-2zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h3v1h-3zM21 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM13 24h2v1h-2zM18 24h4v1h-4zM24 24h5v1h-5zM12 25h1v1h-1zM14 25h1v1h-1zM18 25h1v1h-1zM20 25h2v1h-2zM23 25h2v1h-2zM28 25h1v1h-1zM30 25h3v1h-3zM4 26h7v1h-7zM14 26h1v1h-1zM16 26h2v1h-2zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h2v1h-2zM4 27h1v1h-1zM10 27h1v1h-1zM14 27h2v1h-2zM21 27h2v1h-2zM24 27h1v1h-1zM28 27h2v1h-2zM31 27h2v1h-2zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM20 28h1v1h-1zM24 28h5v1h-5zM32 28h1v1h-1zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM13 29h1v1h-1zM17 29h1v1h-1zM20 29h1v1h-1zM22 29h3v1h-3zM27 29h2v1h-2zM30 29h3v1h-3zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h2v1h-2zM15 30h3v1h-3zM22 30h2v1h-2zM27 30h3v1h-3zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM16 31h3v1h-3zM20 31h2v1h-2zM23 31h2v1h-2zM26 31h2v1h-2zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h1v1h-1zM14 32h4v1h-4zM19 32h4v1h-4zM24 32h2v1h-2zM28 32h2v1h-2zM31 32h2v1h-2z" fill="#14231E"/></svg></div>
+        <div class="qrbox__t">카카오톡 채널 <b>문의</b></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="cards">
+
+    <!-- 1 안정형 -->
+    <article class="c c1">
+      <div class="c__h">
+        <span class="c__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 5.2 13.4h13.6z"/><path d="M12 13.4v5.8"/><path d="M8.6 19.8h6.8"/></svg></span>
+        <h2>안정형</h2>
+      </div>
+      <div class="c__b">
+        <div class="blk">
+          <span class="lbl">이런 친구예요</span>
+          <p class="kw"><i>성실, 책임감</i><i>꾸준함, 신뢰</i></p>
+        </div>
+        <div class="blk">
+          <span class="lbl">이렇게 공부해요</span>
+          <p class="tx">조용한 곳에서 집중하고, 반복해서 익히고, 계획표 만들어 정리해요</p>
+        </div>
+        <div class="blk blk--job">
+          <span class="lbl">어떤 어른이 될까</span>
+          <p class="job">공무원, 선생님<br>간호사, 행정직<br>약사, 경찰관</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2 연구형 -->
+    <article class="c c2">
+      <div class="c__h">
+        <span class="c__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 3h5.6"/><path d="M10.4 3v5.6L5.6 17a2.2 2.2 0 0 0 1.9 3.2h9A2.2 2.2 0 0 0 18.4 17L13.6 8.6V3"/><path d="M8 14.6h8"/></svg></span>
+        <h2>연구형</h2>
+      </div>
+      <div class="c__b">
+        <div class="blk">
+          <span class="lbl">이런 친구예요</span>
+          <p class="kw"><i>분석, 탐구</i><i>논리, 창의</i></p>
+        </div>
+        <div class="blk">
+          <span class="lbl">이렇게 공부해요</span>
+          <p class="tx">원리를 이해하고, 탐구하고 실험하고, 프로젝트를 만들어요</p>
+        </div>
+        <div class="blk blk--job">
+          <span class="lbl">어떤 어른이 될까</span>
+          <p class="job">의사, 교수<br>연구원, 개발자<br>데이터분석가, 회계사</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3 사고형 -->
+    <article class="c c3">
+      <div class="c__h">
+        <span class="c__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a5.8 5.8 0 0 0-3.4 10.5c.6.5 1 1.2 1 2h4.8c0-.8.4-1.5 1-2A5.8 5.8 0 0 0 12 3.2z"/><path d="M9.9 19.4h4.2"/><path d="M10.7 21.4h2.6"/></svg></span>
+        <h2>사고형</h2>
+      </div>
+      <div class="c__b">
+        <div class="blk">
+          <span class="lbl">이런 친구예요</span>
+          <p class="kw"><i>논리, 분석, 체계</i></p>
+        </div>
+        <div class="blk">
+          <span class="lbl">이렇게 공부해요</span>
+          <p class="tx">개념을 정리하고, 토론하고 글로 쓰고, 문제를 척척 풀어요</p>
+        </div>
+        <div class="blk blk--job">
+          <span class="lbl">어떤 어른이 될까</span>
+          <p class="job">변호사, 엔지니어<br>정책연구원, 컨설턴트<br>인공지능개발자</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4 감성형 -->
+    <article class="c c4">
+      <div class="c__h">
+        <span class="c__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.4c-1-.7-7.4-4.8-7.4-9.7A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.4 3.1c0 4.9-6.4 9-7.4 9.7z"/></svg></span>
+        <h2>감성형</h2>
+      </div>
+      <div class="c__b">
+        <div class="blk">
+          <span class="lbl">이런 친구예요</span>
+          <p class="kw"><i>공감, 표현, 친화력</i></p>
+        </div>
+        <div class="blk">
+          <span class="lbl">이렇게 공부해요</span>
+          <p class="tx">친구와 같이 공부하고, 칭찬 듣고, 발표하고, 직접 체험해요</p>
+        </div>
+        <div class="blk blk--job">
+          <span class="lbl">어떤 어른이 될까</span>
+          <p class="job">상담사, 선생님<br>간호사, 승무원<br>방송인, 사회복지사</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5 관찰형 -->
+    <article class="c c5">
+      <div class="c__h">
+        <span class="c__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 12S6.4 5.8 12 5.8 21.4 12 21.4 12 17.6 18.2 12 18.2 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="2.7"/></svg></span>
+        <h2>관찰형</h2>
+      </div>
+      <div class="c__b">
+        <div class="blk">
+          <span class="lbl">이런 친구예요</span>
+          <p class="kw"><i>호기심, 창의력</i><i>아이디어</i></p>
+        </div>
+        <div class="blk">
+          <span class="lbl">이렇게 공부해요</span>
+          <p class="tx">프로젝트를 만들고, 궁금한 걸 질문하고, 발표하고 토론해요</p>
+        </div>
+        <div class="blk blk--job">
+          <span class="lbl">어떤 어른이 될까</span>
+          <p class="job">디자이너, 건축가<br>영화감독, 발명가<br>기획자, 연구개발</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6 관계형 -->
+    <article class="c c6">
+      <div class="c__h">
+        <span class="c__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.2" cy="8" r="3.1"/><path d="M3.4 20.2c.5-3.3 2.9-5.4 5.8-5.4s5.3 2.1 5.8 5.4"/><path d="M15.6 5.4a3 3 0 0 1 0 5.6"/><path d="M17.2 14.9c2 .5 3.4 2.4 3.7 5.3"/></svg></span>
+        <h2>관계형</h2>
+      </div>
+      <div class="c__b">
+        <div class="blk">
+          <span class="lbl">이런 친구예요</span>
+          <p class="kw"><i>협력, 소통, 사회성</i></p>
+        </div>
+        <div class="blk">
+          <span class="lbl">이렇게 공부해요</span>
+          <p class="tx">스터디, 토론, 팀프로젝트로 함께 협업해요</p>
+        </div>
+        <div class="blk blk--job">
+          <span class="lbl">어떤 어른이 될까</span>
+          <p class="job">마케터, 인사담당<br>영업, 외교관<br>상담사, 선생님</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 7 현실형 -->
+    <article class="c c7">
+      <div class="c__h">
+        <span class="c__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.2 20.8 9.5l-2.3 2.3-6.3-6.3z"/><path d="M12.6 8.2 3.9 16.9a1.8 1.8 0 0 0 2.5 2.5l8.7-8.7"/><path d="M9.6 5.6 12.6 8.6"/></svg></span>
+        <h2>현실형</h2>
+      </div>
+      <div class="c__b">
+        <div class="blk">
+          <span class="lbl">이런 친구예요</span>
+          <p class="kw"><i>실행, 실용, 결과</i></p>
+        </div>
+        <div class="blk">
+          <span class="lbl">이렇게 공부해요</span>
+          <p class="tx">실습, 현장학습, 사례연구, 자격증 준비를 해요</p>
+        </div>
+        <div class="blk blk--job">
+          <span class="lbl">어떤 어른이 될까</span>
+          <p class="job">경영, 생산관리<br>창업, 금융, 유통<br>사업관리자</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 8 리더형 -->
+    <article class="c c8">
+      <div class="c__h">
+        <span class="c__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 8.2 7 12l5-6.6 5 6.6 3.6-3.8-1.9 10.4H5.3z"/><path d="M5.6 20.9h12.8"/></svg></span>
+        <h2>리더형</h2>
+      </div>
+      <div class="c__b">
+        <div class="blk">
+          <span class="lbl">이런 친구예요</span>
+          <p class="kw"><i>목표, 추진력, 리더십</i></p>
+        </div>
+        <div class="blk">
+          <span class="lbl">이렇게 공부해요</span>
+          <p class="tx">자기주도학습, 목표관리, 성취기록, 발표를 해요</p>
+        </div>
+        <div class="blk blk--job">
+          <span class="lbl">어떤 어른이 될까</span>
+          <p class="job">대표이사, 정치인<br>장교, 팀장<br>관리자, 스포츠지도자</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 9 완벽형 -->
+    <article class="c c9">
+      <div class="c__h">
+        <span class="c__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><path d="M8.2 12.4l2.7 2.7 5-5.4"/></svg></span>
+        <h2>완벽형</h2>
+      </div>
+      <div class="c__b">
+        <div class="blk">
+          <span class="lbl">이런 친구예요</span>
+          <p class="kw"><i>정확성, 책임감</i><i>꼼꼼함</i></p>
+        </div>
+        <div class="blk">
+          <span class="lbl">이렇게 공부해요</span>
+          <p class="tx">단계별 계획, 체크리스트, 오답노트, 반복학습</p>
+        </div>
+        <div class="blk blk--job">
+          <span class="lbl">어떤 어른이 될까</span>
+          <p class="job">회계사, 세무사<br>품질관리, 연구원<br>법률전문가, 설계사</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 10 열정형 -->
+    <article class="c c10">
+      <div class="c__h">
+        <span class="c__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2c3.5 0 6-2.3 6-5.6 0-4.6-6-12.4-6-12.4S6 11 6 15.6c0 3.3 2.5 5.6 6 5.6z"/><path d="M12 21.2c1.7 0 2.9-1.2 2.9-2.9 0-2.2-2.9-5.6-2.9-5.6s-2.9 3.4-2.9 5.6c0 1.7 1.2 2.9 2.9 2.9z"/></svg></span>
+        <h2>열정형</h2>
+      </div>
+      <div class="c__b">
+        <div class="blk">
+          <span class="lbl">이런 친구예요</span>
+          <p class="kw"><i>몰입, 도전, 에너지</i></p>
+        </div>
+        <div class="blk">
+          <span class="lbl">이렇게 공부해요</span>
+          <p class="tx">흥미 중심, 체험학습, 단계별 목표, 프로젝트</p>
+        </div>
+        <div class="blk blk--job">
+          <span class="lbl">어떤 어른이 될까</span>
+          <p class="job">창업가, 방송창작자<br>콘텐츠기획, 공연예술<br>스포츠선수, 이벤트기획</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <footer class="ft">
+    <b>지킴컨설팅</b><span class="sep">·</span><span class="it">홈페이지: <em>jikimlab.com</em></span><span class="sep">·</span><span class="it no">☎ 010-2195-9541</span>
+  </footer>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1E4D40">
+<meta name="robots" content="noindex,nofollow">
+<title>우리 아이 지문 성향 검사 기록지 (엄지 전용) | 지킴컨설팅</title>
+<style>
+/* ============================================================
+   지킴컨설팅 · 지문 성향 자료 ② 검사 기록지 (엄지 전용)
+   A4 가로 297×210mm · 1장 인쇄용 · 손글씨 기입
+   ============================================================ */
+:root{
+  --green:#1E4D40; --green2:#2A6B58; --gold:#D4AA4F; --gold-d:#A9852F;
+  --cream:#F8F9F7; --ink:#14231E; --body:#4B5A52; --muted:#7E8B84; --line:#E1E7E3;
+  --font:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,-apple-system,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#E9EDEA; color:var(--body); font-family:var(--font);
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  word-break:keep-all; overflow-wrap:break-word; letter-spacing:-.012em;
+}
+img{display:block;max-width:100%}
+h1,h2,p{margin:0}
+
+/* ---------- 화면 전용 안내 바 ---------- */
+.bar{
+  position:sticky; top:0; z-index:10; background:rgba(255,255,255,.94);
+  border-bottom:1px solid rgba(212,170,79,.35); backdrop-filter:blur(10px);
+}
+.bar__in{
+  max-width:1100px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+  gap:14px; flex-wrap:wrap;
+}
+.bar__t{font-size:13px; font-weight:800; color:var(--green); letter-spacing:-.03em}
+.bar__s{font-size:11.5px; color:var(--muted); flex:1; min-width:180px}
+.bar__b{
+  appearance:none; border:0; cursor:pointer; font-family:inherit;
+  background:var(--green); color:#fff; font-size:12.5px; font-weight:800;
+  padding:9px 18px; border-radius:999px; letter-spacing:-.02em;
+  box-shadow:0 6px 16px -10px rgba(30,77,64,.8);
+}
+.bar__b:hover{background:var(--green2)}
+
+/* ---------- 용지 ---------- */
+.sheet{
+  position:relative; width:297mm; height:210mm; margin:10mm auto; background:#fff;
+  padding:7mm 8mm 6mm; display:flex; flex-direction:column; overflow:hidden;
+  box-shadow:0 14px 44px -26px rgba(9,32,26,.55);
+}
+.sheet::before{
+  content:""; position:absolute; inset:0 0 auto; height:2.6mm;
+  background:linear-gradient(90deg,var(--green) 0 62%,var(--gold) 62% 100%);
+}
+
+/* ---------- 머리말 ---------- */
+.hd{
+  flex:none; display:flex; align-items:center; gap:5mm;
+  padding:1.4mm 0 2.6mm; border-bottom:.35mm solid var(--line); position:relative;
+}
+.hd::after{content:""; position:absolute; left:0; bottom:-.35mm; width:30mm; height:.35mm; background:var(--gold)}
+.hd__brand{flex:none; width:40mm; display:flex; align-items:center; gap:2.4mm}
+.hd__logo{width:10.4mm; height:10.9mm; object-fit:contain; flex:none}
+.hd__bn b{display:block; font-size:11.5pt; font-weight:900; color:var(--green); letter-spacing:-.04em; line-height:1.2}
+.hd__bn span{display:block; font-size:5.2pt; font-weight:800; letter-spacing:.2em; color:var(--muted); margin-top:.7mm}
+.hd__c{flex:1; min-width:0; text-align:center}
+.hd__eb{
+  display:inline-flex; align-items:center; gap:2.2mm;
+  font-size:8.2pt; font-weight:800; color:var(--gold-d); letter-spacing:-.01em;
+}
+.hd__eb::before,.hd__eb::after{content:""; width:7mm; height:.25mm; background:rgba(212,170,79,.7)}
+.hd h1{margin:1.2mm 0 0; font-size:21pt; line-height:1.18; letter-spacing:-.05em; color:var(--green); font-weight:900}
+.hd h1 em{font-style:normal; color:var(--gold-d)}
+.hd__r{flex:none; width:40mm; display:flex; justify-content:flex-end}
+.badge{
+  display:inline-flex; align-items:center; gap:1.6mm; white-space:nowrap;
+  padding:1.8mm 3mm; border-radius:99px; background:#FBF6EA;
+  border:.3mm solid rgba(212,170,79,.6); color:#8A6A1E;
+  font-size:7.6pt; font-weight:900; letter-spacing:-.02em;
+}
+.badge svg{width:3.4mm; height:3.4mm; flex:none}
+
+/* ---------- 인적사항 5칸 ---------- */
+.info{flex:none; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:3mm; padding:3.2mm 0 0}
+.fld{
+  background:#FBFCFB; border:.3mm solid #DCE4DF; border-radius:2.2mm;
+  padding:1.6mm 2.4mm 1.8mm; display:flex; flex-direction:column; gap:1mm;
+}
+.fld__l{display:flex; align-items:center; gap:1.4mm; font-size:7.2pt; font-weight:900; color:var(--green); letter-spacing:-.02em}
+.fld__l svg{width:3.6mm; height:3.6mm; flex:none; color:var(--gold-d)}
+.fld__w{height:10.6mm; border-bottom:.3mm solid #BFCEC6; border-radius:.4mm}
+
+/* ---------- 엄지 안내 ---------- */
+.note{
+  flex:none; display:flex; align-items:center; gap:2.6mm; margin-top:3.2mm;
+  padding:2.3mm 3.2mm; border-radius:2mm; background:#F1F7F3; border:.3mm solid #D5E6DB;
+}
+.note svg{width:6.4mm; height:6.4mm; flex:none; color:var(--green2)}
+.note p{font-size:8.6pt; line-height:1.3; color:var(--body); font-weight:600}
+.note b{color:var(--green); font-weight:900; font-size:9.2pt; letter-spacing:-.03em}
+
+/* ---------- 체크표 ---------- */
+.tbl{
+  width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0;
+  margin-top:2.8mm; background:#fff;
+}
+.tbl th,.tbl td{border:.3mm solid #D8E1DC; text-align:center; vertical-align:middle}
+.tbl thead th{border-bottom-width:.4mm; background:var(--tb,#F3F6F4)}
+.tbl th:first-child,.tbl td:first-child{border-left-width:.4mm}
+.tbl th:last-child,.tbl td:last-child{border-right-width:.4mm}
+.tbl thead th{height:12.6mm; padding:.8mm .4mm}
+.th-in{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.7mm}
+.th-in svg{width:5mm; height:5mm; color:var(--tc,#2A6B58)}
+.th-in b{font-size:9.2pt; font-weight:900; color:var(--tc,#1E4D40); letter-spacing:-.05em; line-height:1}
+.hcol{font-size:7pt; font-weight:900; color:var(--muted); letter-spacing:-.01em}
+.tbl tbody tr:first-child th,.tbl tbody tr:first-child td{border-top-width:.4mm}
+.tbl tbody th,.tbl tbody td{height:21mm}
+.rn{font-size:15pt; font-weight:900; color:var(--green); font-variant-numeric:tabular-nums; letter-spacing:-.02em; background:#F7FAF8}
+.fh{background:#F7FAF8; padding:0}
+.fh .fh-in{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.9mm}
+.fh svg{width:5mm; height:5mm; color:var(--green2)}
+.fh b{font-size:10.5pt; font-weight:900; color:var(--green2); letter-spacing:-.04em; line-height:1}
+.box{
+  display:block; width:12mm; height:12mm; margin:0 auto; border:.45mm solid var(--tc,#2A6B58);
+  border-radius:1.6mm; background:var(--tb,#F3F6F4);
+}
+
+/* 성향별 배색 — ① 10가지 이야기와 동일 */
+.t1{--tc:#2F7A50; --tb:#EEF7F1}
+.t2{--tc:#1F6E82; --tb:#EAF4F7}
+.t3{--tc:#4B4C9C; --tb:#EFEFF9}
+.t4{--tc:#B44A74; --tb:#FBEDF2}
+.t5{--tc:#3F63A8; --tb:#EDF2FA}
+.t6{--tc:#B9633A; --tb:#FBEFE9}
+.t7{--tc:#7E5F2C; --tb:#F8F2E7}
+.t8{--tc:#A93A46; --tb:#FBEDEE}
+.t9{--tc:#23795F; --tb:#EAF6F2}
+.t10{--tc:#C36A2E; --tb:#FDF1E8}
+
+/* ---------- 메모 ---------- */
+.memo{flex:1; min-height:0; display:flex; flex-direction:column; margin-top:3.6mm}
+.memo__h{flex:none; display:flex; align-items:center; gap:2mm}
+.memo__h svg{width:5mm; height:5mm; flex:none; color:var(--gold-d)}
+.memo__h b{font-size:9.8pt; font-weight:900; color:var(--green); letter-spacing:-.04em}
+.memo__h span{font-size:7.4pt; color:var(--muted); font-weight:600; margin-left:.6mm}
+.memo__g{flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr 1.12fr; gap:3mm; margin-top:2mm}
+.mp{
+  min-height:0; display:flex; flex-direction:column;
+  border:.3mm solid #DCE4DF; border-radius:2.2mm; padding:2.2mm 2.8mm 3.4mm; background:#fff;
+}
+.mp--sum{background:#FBFCFA; border-color:#D3E1D8}
+.mp__t{
+  flex:none; display:flex; align-items:center; justify-content:space-between; gap:2mm;
+  font-size:7.4pt; font-weight:900; color:var(--green2); letter-spacing:-.02em;
+  padding-bottom:1.2mm; border-bottom:.25mm solid #E4EBE7;
+}
+.mp__t i{font-style:normal; font-size:6.6pt; font-weight:700; color:var(--muted); letter-spacing:0}
+.ln{flex:1; min-height:0; display:grid; grid-auto-rows:minmax(0,1fr); margin-top:.8mm}
+.ln i{border-bottom:.22mm dashed #CBD6D0}
+
+/* ---------- 꼬리말 없음 (상담자 기록용 · 연락처 푸터 제거) ---------- */
+
+/* ---------- 인쇄 ---------- */
+@page{size:A4 landscape; margin:0}
+@media print{
+  html,body{background:#fff !important; width:297mm}
+  body{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .bar{display:none !important}
+  .sheet{width:297mm; height:210mm; margin:0; box-shadow:none; break-after:avoid; page-break-after:avoid}
+}
+@media screen and (max-width:1000px){
+  .sheet{margin:6px auto}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar__in">
+    <span class="bar__t">지킴컨설팅 · 지문 성향 검사 기록지 (엄지)</span>
+    <span class="bar__s">A4 가로 1장 · 인쇄할 때 여백 ‘없음’, ‘배경 그래픽’ 켜기를 권합니다.</span>
+    <button class="bar__b" type="button" onclick="window.print()">인쇄하기</button>
+  </div>
+</div>
+
+<section class="sheet">
+
+  <header class="hd">
+    <div class="hd__brand">
+      <img class="hd__logo" src="data:image/png;base64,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" alt="지킴컨설팅 로고">
+      <div class="hd__bn"><b>지킴컨설팅</b><span>JIKIM CONSULTING</span></div>
+    </div>
+    <div class="hd__c">
+      <p class="hd__eb">내 손끝에 숨은 나의 성향을 찾아보아요</p>
+      <h1>우리 아이 지문 성향 <em>검사 기록지</em></h1>
+    </div>
+    <div class="hd__r">
+      <span class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.2A2 2 0 0 1 6 3.2h9l5 5v12.6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14.6 3.4v5.2h5.2"/><path d="M8.4 13.4h7"/><path d="M8.4 17h4.6"/></svg>
+        나만의 특별한 기록
+      </span>
+    </div>
+  </header>
+
+  <div class="info">
+    <div class="fld">
+      <span class="fld__l">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20.4c.4-4 3.4-6.6 7.2-6.6s6.8 2.6 7.2 6.6"/></svg>
+        아이 이름
+      </span>
+      <div class="fld__w"></div>
+    </div>
+    <div class="fld">
+      <span class="fld__l">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 20.6h15.6"/><path d="M5.8 20.6v-5.4h12.4v5.4"/><path d="M5.8 15.2c1.1 1.1 2.1 1.1 3.1 0 1 1.1 2 1.1 3.1 0 1 1.1 2 1.1 3.1 0 1 1.1 2 1.1 3.1 0"/><path d="M12 10.4V7.6"/><path d="M12 6.1a.85.85 0 1 0 0-1.7.85.85 0 0 0 0 1.7z"/></svg>
+        아이 나이
+      </span>
+      <div class="fld__w"></div>
+    </div>
+    <div class="fld">
+      <span class="fld__l">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.6" cy="8" r="3.1"/><path d="M2.8 19.8c.4-3.3 2.8-5.4 5.8-5.4 1.6 0 3 .6 4 1.8"/><path d="M17.4 12.4c-1.4 1-2.2 2.2-2.2 3.6 0 1.4.9 2.6 2.2 3.6 1.3-1 2.2-2.2 2.2-3.6 0-1.4-.8-2.6-2.2-3.6z"/></svg>
+        부모 이름
+      </span>
+      <div class="fld__w"></div>
+    </div>
+    <div class="fld">
+      <span class="fld__l">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 3.4h2.2l1.5 4.2-2 1.6a12 12 0 0 0 5 5l1.6-2 4.2 1.5v2.2a2.6 2.6 0 0 1-2.8 2.6C10.6 17.8 6.2 13.4 5.6 6.2A2.6 2.6 0 0 1 8.2 3.4z"/></svg>
+        부모 연락처
+      </span>
+      <div class="fld__w"></div>
+    </div>
+    <div class="fld">
+      <span class="fld__l">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="5.2" width="17.2" height="15.4" rx="2"/><path d="M3.4 10h17.2"/><path d="M8 3.2v3.6"/><path d="M16 3.2v3.6"/></svg>
+        검사일
+      </span>
+      <div class="fld__w"></div>
+    </div>
+  </div>
+
+  <div class="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <path d="M12 3.4A8.6 8.6 0 0 0 3.4 12"/>
+      <path d="M12 6.6A5.4 5.4 0 0 0 6.6 12c0 2.2-.4 3.7-1.2 5.1"/>
+      <path d="M12 9.8A2.2 2.2 0 0 0 9.8 12c0 3.5-.5 5.3-1.6 7.2"/>
+      <path d="M12 3.4A8.6 8.6 0 0 1 20.6 12c0 2.6-.2 4.6-.8 6.4"/>
+      <path d="M12 6.6A5.4 5.4 0 0 1 17.4 12c0 1.4 0 2.6-.2 3.8"/>
+      <path d="M12 9.8A2.2 2.2 0 0 1 14.2 12c0 2.6 0 4.7-.4 6.6"/>
+    </svg>
+    <p><b>엄지 손가락 지문 체크!</b> — 1번(왼엄지)·6번(오엄지)에 어떤 성향이 있을까요?</p>
+  </div>
+
+  <table class="tbl">
+    <colgroup>
+      <col style="width:11mm">
+      <col style="width:22mm">
+      <col span="10">
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col"><span class="hcol">번호</span></th>
+        <th scope="col"><span class="hcol">손가락</span></th>
+        <th scope="col" class="t1"><span class="th-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 5.2 13.4h13.6z"/><path d="M12 13.4v5.8"/></svg><b>안정</b></span></th>
+        <th scope="col" class="t2"><span class="th-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.4 3v5.6L5.6 17a2.2 2.2 0 0 0 1.9 3.2h9A2.2 2.2 0 0 0 18.4 17L13.6 8.6V3"/><path d="M8 14.6h8"/></svg><b>연구</b></span></th>
+        <th scope="col" class="t3"><span class="th-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a5.8 5.8 0 0 0-3.4 10.5c.6.5 1 1.2 1 2h4.8c0-.8.4-1.5 1-2A5.8 5.8 0 0 0 12 3.2z"/><path d="M9.9 19.4h4.2"/><path d="M10.7 21.4h2.6"/></svg><b>사고</b></span></th>
+        <th scope="col" class="t4"><span class="th-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.4c-1-.7-7.4-4.8-7.4-9.7A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.4 3.1c0 4.9-6.4 9-7.4 9.7z"/></svg><b>감성</b></span></th>
+        <th scope="col" class="t5"><span class="th-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 12S6.4 5.8 12 5.8 21.4 12 21.4 12 17.6 18.2 12 18.2 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="2.7"/></svg><b>관찰</b></span></th>
+        <th scope="col" class="t6"><span class="th-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.2" cy="8" r="3.1"/><path d="M3.4 20.2c.5-3.3 2.9-5.4 5.8-5.4s5.3 2.1 5.8 5.4"/><path d="M15.6 5.4a3 3 0 0 1 0 5.6"/><path d="M17.2 14.9c2 .5 3.4 2.4 3.7 5.3"/></svg><b>관계</b></span></th>
+        <th scope="col" class="t7"><span class="th-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.2 20.8 9.5l-2.3 2.3-6.3-6.3z"/><path d="M12.6 8.2 3.9 16.9a1.8 1.8 0 0 0 2.5 2.5l8.7-8.7"/></svg><b>현실</b></span></th>
+        <th scope="col" class="t8"><span class="th-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 8.2 7 12l5-6.6 5 6.6 3.6-3.8-1.9 10.4H5.3z"/></svg><b>리더</b></span></th>
+        <th scope="col" class="t9"><span class="th-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><path d="M8.2 12.4l2.7 2.7 5-5.4"/></svg><b>완벽</b></span></th>
+        <th scope="col" class="t10"><span class="th-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2c3.5 0 6-2.3 6-5.6 0-4.6-6-12.4-6-12.4S6 11 6 15.6c0 3.3 2.5 5.6 6 5.6z"/></svg><b>열정</b></span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" class="rn">1</th>
+        <th scope="row" class="fh"><b>왼엄지</b></th>
+        <td class="t1"><span class="box"></span></td>
+        <td class="t2"><span class="box"></span></td>
+        <td class="t3"><span class="box"></span></td>
+        <td class="t4"><span class="box"></span></td>
+        <td class="t5"><span class="box"></span></td>
+        <td class="t6"><span class="box"></span></td>
+        <td class="t7"><span class="box"></span></td>
+        <td class="t8"><span class="box"></span></td>
+        <td class="t9"><span class="box"></span></td>
+        <td class="t10"><span class="box"></span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="rn">6</th>
+        <th scope="row" class="fh"><b>오엄지</b></th>
+        <td class="t1"><span class="box"></span></td>
+        <td class="t2"><span class="box"></span></td>
+        <td class="t3"><span class="box"></span></td>
+        <td class="t4"><span class="box"></span></td>
+        <td class="t5"><span class="box"></span></td>
+        <td class="t6"><span class="box"></span></td>
+        <td class="t7"><span class="box"></span></td>
+        <td class="t8"><span class="box"></span></td>
+        <td class="t9"><span class="box"></span></td>
+        <td class="t10"><span class="box"></span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="memo">
+    <div class="memo__h">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.6 3.6a2 2 0 0 1 2.8 2.8L7.4 18.4l-3.8 1 1-3.8z"/><path d="M14.6 5.6 17.4 8.4"/></svg>
+      <b>1번 왼엄지 · 6번 오엄지 특징 및 상담 메모</b>
+      <span>검사 후 상담 내용을 자유롭게 적어 주세요</span>
+    </div>
+    <div class="memo__g">
+      <div class="mp">
+        <div class="mp__t">1번 · 왼엄지 <i>특징 메모</i></div>
+        <div class="ln"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="mp">
+        <div class="mp__t">6번 · 오엄지 <i>특징 메모</i></div>
+        <div class="ln"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="mp mp--sum">
+        <div class="mp__t">종합 소견 <i>상담 방향</i></div>
+        <div class="ln"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+</body>
+</html>
