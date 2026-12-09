@@ -747,7 +747,6 @@ html.js .svc:not(.is-open) .svc__toggle{background:var(--tint);border-color:rgba
 }
 .rvtest[hidden]{display:none}
 .rvtest__dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
-.rvtest__clear{margin-left:auto;appearance:none;border:0;background:none;padding:2px 0;font:inherit;font-size:12px;color:var(--gold-ink);text-decoration:underline;cursor:pointer}
 .rvlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .rvlist[hidden]{display:none}
 .rvcard{
@@ -1591,6 +1590,164 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .kg-float,.kg-fab,.kg-ask__btn{transition:none}
   .kg-fab:hover,.kg-ask__btn:hover{transform:none}
 }
+
+/* ==========================================================================
+   2026.12 업그레이드 — 구미코 이벤트 배너 · 예약 변경/환불 안내 · 카톡 문의
+   ========================================================================== */
+
+/* ---------- 12.12~13 구미코 윈터스토리 배너 ---------- */
+.evt{position:relative;z-index:3;max-width:var(--wrap);margin:clamp(12px,1.8vw,18px) auto 0;padding-inline:var(--pad)}
+.evt[hidden]{display:none!important}
+.evt__in{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;gap:clamp(14px,2.4vw,28px);
+  padding:clamp(16px,2.1vw,22px) clamp(46px,4.6vw,58px) clamp(16px,2.1vw,22px) clamp(18px,2.4vw,26px);
+  border:1px solid rgba(212,170,79,.55);border-radius:18px;
+  background:
+    radial-gradient(120% 170% at 100% 0%,rgba(212,170,79,.28) 0%,rgba(212,170,79,0) 60%),
+    linear-gradient(118deg,#22574A 0%,#1B4A3D 52%,#143A31 100%);
+  box-shadow:0 24px 46px -34px rgba(20,58,49,.9);
+  color:#F4F1E6;
+}
+.evt__in::before{
+  content:"";position:absolute;right:-92px;top:-124px;width:300px;height:300px;
+  border:1px solid rgba(212,170,79,.22);border-radius:50%;pointer-events:none;
+}
+.evt__main{position:relative;z-index:2;min-width:0;flex:1 1 auto}
+.evt__badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 11px;border-radius:999px;
+  border:1px solid rgba(212,170,79,.6);background:rgba(212,170,79,.14);
+  font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--gold-soft);text-transform:uppercase;
+}
+.evt__badge i{width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none}
+.evt__title{
+  margin-top:9px;font-size:clamp(16px,1.85vw,21px);font-weight:700;line-height:1.4;
+  letter-spacing:-0.035em;color:#fff;
+}
+.evt__title b{color:var(--gold-soft);font-weight:800;white-space:nowrap}
+.evt__benefits{margin-top:9px}
+.evt__lead{display:block;font-size:12.3px;font-weight:600;color:rgba(244,241,230,.82);letter-spacing:-0.01em}
+.evt__benefits ul{margin-top:6px;display:grid;gap:3px}
+.evt__benefits li{
+  display:flex;gap:7px;align-items:flex-start;
+  font-size:12.8px;line-height:1.6;color:#EDEADA;letter-spacing:-0.015em;
+}
+.evt__benefits li b{color:var(--gold);font-weight:700;flex:none;line-height:1.6}
+.evt__note{margin-top:8px;font-size:11.6px;line-height:1.6;color:rgba(244,241,230,.7);letter-spacing:-0.01em}
+.evt__side{position:relative;z-index:2;flex:none;display:flex;align-items:center}
+.evt__cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 24px;border-radius:999px;white-space:nowrap;
+  background:linear-gradient(180deg,#F7E9C4,#E6C675);color:#3A2C10;
+  font-size:14px;font-weight:800;letter-spacing:-0.02em;
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 16px 30px -20px rgba(0,0,0,.65);
+  transition:transform .3s var(--ease),box-shadow .3s,filter .3s;
+}
+.evt__cta:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 22px 34px -20px rgba(0,0,0,.6)}
+.evt__cta svg{width:15px;height:15px;flex:none}
+.evt__x{
+  position:absolute;top:5px;right:5px;z-index:3;
+  width:34px;height:34px;display:grid;place-items:center;
+  border:0;border-radius:50%;background:transparent;color:rgba(244,241,230,.72);
+  cursor:pointer;padding:0;line-height:1;
+}
+.evt__x:hover{background:rgba(255,255,255,.12);color:#fff}
+.evt__x:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+.evt__x svg{width:13px;height:13px}
+
+@media (max-width:760px){
+  .evt{margin-top:10px}
+  .evt__in{
+    flex-direction:column;align-items:stretch;gap:10px;
+    padding:13px 15px 14px;border-radius:16px;
+  }
+  .evt__main{padding-right:22px}
+  .evt__badge{padding:3px 9px;font-size:9.5px;letter-spacing:.15em}
+  .evt__title{margin-top:7px;font-size:15.6px;line-height:1.36}
+  .evt__title b{display:block;margin-bottom:1px}
+  .evt__benefits{margin-top:6px}
+  .evt__lead{font-size:11.4px}
+  .evt__benefits ul{margin-top:4px;gap:1px}
+  .evt__benefits li{font-size:11.9px;line-height:1.55}
+  .evt__note{margin-top:5px;font-size:10.9px;line-height:1.5}
+  .evt__side{width:100%}
+  .evt__cta{width:100%;padding:12px 16px;font-size:13.2px}
+}
+
+/* ---------- 예약 변경·취소 및 환불 안내 ---------- */
+.refund{
+  max-width:920px;margin:clamp(26px,3.4vw,40px) auto 0;
+  background:#fff;border:1px solid var(--bd-gold);border-radius:18px;
+  overflow:hidden;scroll-margin-top:96px;
+  transition:border-color .3s,box-shadow .3s;
+}
+.refund[open]{box-shadow:var(--shadow-1)}
+.refund__sum{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:clamp(16px,2.2vw,20px) clamp(18px,3vw,26px);
+  cursor:pointer;list-style:none;
+  background:linear-gradient(180deg,#FDFBF5,#F8F3E5);
+  border-bottom:1px solid transparent;
+}
+.refund[open] .refund__sum{border-bottom-color:var(--bd-gold-soft)}
+.refund__sum::-webkit-details-marker{display:none}
+.refund__sum-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.refund__eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--gold-ink);text-transform:uppercase}
+.refund__sum b{font-size:clamp(15px,1.7vw,17px);font-weight:800;color:var(--green-deep);letter-spacing:-0.035em;line-height:1.4}
+.refund__chev{
+  flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;
+  border:1px solid var(--bd-gold);background:#fff;color:var(--gold-ink);
+  transition:transform .3s var(--ease);
+}
+.refund__chev svg{width:13px;height:13px}
+.refund[open] .refund__chev{transform:rotate(180deg)}
+.refund__body{padding:clamp(18px,2.6vw,26px) clamp(18px,3vw,26px) clamp(20px,3vw,28px)}
+.refund__sec + .refund__sec{margin-top:20px}
+.refund__h{font-size:14.5px;font-weight:800;color:var(--green);letter-spacing:-0.03em}
+.refund__p{margin-top:7px;font-size:13.6px;line-height:1.85;color:var(--body);letter-spacing:-0.01em}
+.refund__list{margin-top:7px;display:grid;gap:3px}
+.refund__list li{
+  position:relative;padding-left:11px;
+  font-size:13.6px;line-height:1.8;color:var(--body);letter-spacing:-0.01em;
+}
+.refund__list li::before{content:"";position:absolute;left:0;top:.82em;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.refund__tiers{margin-top:10px;display:grid;gap:8px}
+@media (min-width:820px){.refund__tiers{grid-template-columns:1fr 1fr;gap:10px}}
+.refund__tier{padding:12px 14px;border-radius:12px;background:var(--paper-2);border:1px solid rgba(30,77,64,.09)}
+.refund__tier-h{font-size:13.4px;font-weight:800;color:var(--green-deep);letter-spacing:-0.02em;line-height:1.6}
+.refund__tier .refund__list{margin-top:4px}
+.refund__tier .refund__list li{font-size:13.2px;line-height:1.72}
+
+@media (max-width:600px){
+  .refund{border-radius:16px}
+  .refund__sum b{font-size:15px}
+  .refund__h{font-size:14px}
+  .refund__p,.refund__list li{font-size:13px;line-height:1.82}
+  .refund__tier-h{font-size:12.8px}
+  .refund__tier .refund__list li{font-size:12.6px}
+}
+
+/* ---------- FAQ → 환불 안내 링크 ---------- */
+.q__a p.q__more{
+  margin-top:11px;padding-top:9px;border-top:1px dashed rgba(212,170,79,.42);
+  font-size:12.8px;line-height:1.7;color:var(--muted);
+}
+.q__more a{color:var(--gold-ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.q__more a:hover{color:var(--green)}
+
+/* ---------- SERVICE 01 · 카톡 문의 버튼 ---------- */
+.svc__kakao{
+  display:flex;justify-content:flex-end;
+  margin:0 clamp(24px,4vw,44px) clamp(20px,2.8vw,26px);
+}
+.svc__kakao-btn{font-size:13.8px;padding:12px 20px}
+@media (max-width:600px){
+  .svc__kakao{justify-content:stretch}
+  .svc__kakao-btn{width:100%;font-size:13.2px;padding:13px 14px;white-space:normal;line-height:1.35;text-align:center}
+}
+
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WN0BKRMMLM"></script>
@@ -1658,6 +1815,34 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 <!-- ============ 02 · hero ============ -->
 <section class="hero" aria-labelledby="hero-title">
+  <!-- ===== 12.12~13 구미코 윈터스토리 이벤트 배너 ===== -->
+  <div class="evt" id="evtBanner">
+    <div class="evt__in" role="region" aria-label="12.12~13 구미코 윈터스토리 부스 참여 이벤트">
+      <div class="evt__main">
+        <span class="evt__badge"><i aria-hidden="true"></i>Event</span>
+        <p class="evt__title"><b>12.12(토)~13(일)</b> 구미코 윈터스토리 부스 참여</p>
+        <div class="evt__benefits">
+          <span class="evt__lead">행사기간 내 정식 지문적성검사 예약 시</span>
+          <ul>
+            <li><b>①</b><span>오픈할인가 25,000원 추가 할인</span></li>
+            <li><b>②</b><span>후기 50,000원 페이백</span></li>
+            <li><b>③</b><span>1차 상담 시 리유저블컵 증정 · 현장 5,000원 체험(1층 홍보관 눈꽃마켓)</span></li>
+          </ul>
+        </div>
+        <p class="evt__note">※ 12.12~13은 현장 참여로, 정식 예약은 평일 상담 날짜로 선택해 주세요.</p>
+      </div>
+      <div class="evt__side">
+        <a class="evt__cta" href="https://m.place.naver.com/place/2004809952/ticket?entry=pll&amp;bk_query=%EC%A7%80%ED%82%B4%EC%BB%A8%EC%84%A4%ED%8C%85" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10.5 13.5"/></svg>
+          네이버 예약하기
+        </a>
+      </div>
+      <button class="evt__x" type="button" id="evtClose" aria-label="이벤트 배너 닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+  </div>
+
   <div class="hero__in">
     <div class="hero__copy">
       <span class="hero__badge"><i></i><b>지킴컨설팅</b><em>JIKIM CONSULTING</em></span>
@@ -1882,6 +2067,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
               <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>
             </button>
           </div>
+        </div>
+
+        <div class="svc__kakao">
+          <a class="btn btn--kakao svc__kakao-btn" href="https://pf.kakao.com/_xelZxaX/chat" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2c-4.4 0-8 2.9-8 6.4 0 2.3 1.4 4.3 3.6 5.4l-.9 3.3 3.6-2.1c.6.1 1.1.1 1.7.1 4.4 0 8-2.9 8-6.4s-3.6-6.7-8-6.7Z"/></svg>
+            예약 전 카톡으로 먼저 물어보기
+          </a>
         </div>
 
         <div class="svc__foot">
@@ -2214,7 +2406,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <div class="rvtest" id="rvTestNote" hidden>
       <span class="rvtest__dot" aria-hidden="true"></span>
       <span>테스트 모드입니다. 지금 남긴 후기는 이 기기에서만 미리보기로 보입니다.</span>
-      <button class="rvtest__clear" type="button" id="rvTestClear">미리보기 지우기</button>
     </div>
 
     <div class="tabs reveal" role="tablist" aria-label="고객 후기 구분">
@@ -2346,7 +2537,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
         </details>
         <details class="q">
           <summary><b>Q12</b><span>예약과 결제는 어떻게 하나요?</span></summary>
-          <div class="q__a"><p>지문·발달 상담은 네이버 예약이나 전화로, 보험상담은 홈페이지 <strong>상담별 예약</strong>의 실시간 일정표에서 원하는 날짜·시간을 골라 신청하실 수 있습니다. 네이버 예약으로도 예약하실 수 있고, 결제는 카드(구미사랑상품권·카카오페이·네이버페이·토스페이·제로페이)와 현금 계좌이체(현금영수증 발급)로 하실 수 있습니다.</p></div>
+          <div class="q__a"><p>지문·발달 상담은 네이버 예약이나 전화로, 보험상담은 홈페이지 <strong>상담별 예약</strong>의 실시간 일정표에서 원하는 날짜·시간을 골라 신청하실 수 있습니다. 네이버 예약으로도 예약하실 수 있고, 결제는 카드(구미사랑상품권·카카오페이·네이버페이·토스페이·제로페이)와 현금 계좌이체(현금영수증 발급)로 하실 수 있습니다.</p><p class="q__more">예약 변경·취소 및 환불 기준은 아래 예약 섹션의 <a href="#refund-policy">'예약 변경·취소 및 환불 안내'</a>에서 확인하실 수 있습니다.</p></div>
         </details>
       </div>
     </div>
@@ -2451,7 +2642,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <div class="rvtest" id="bkTestNote" hidden>
       <span class="rvtest__dot" aria-hidden="true"></span>
       <span>테스트 모드입니다. 지금 신청한 예약은 이 기기에서만 마감으로 표시됩니다.</span>
-      <button class="rvtest__clear" type="button" id="bkTestClear">테스트 예약 지우기</button>
     </div>
 
     <div class="bk reveal">
@@ -2491,6 +2681,90 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
       </button>
     </div>
     </div>
+    <!-- ===== 예약 변경·취소 및 환불 안내 ===== -->
+    <details class="refund reveal" id="refund-policy" open>
+      <summary class="refund__sum">
+        <span class="refund__sum-txt">
+          <span class="refund__eyebrow">Booking Policy</span>
+          <b>지킴컨설팅 예약 변경·취소 및 환불 안내</b>
+        </span>
+        <span class="refund__chev" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg>
+        </span>
+      </summary>
+
+      <div class="refund__body">
+        <section class="refund__sec">
+          <h3 class="refund__h">1. 예약금</h3>
+          <ul class="refund__list">
+            <li>지문적성검사: 50,000원</li>
+            <li>발달·양육 길잡이 상담: 10,000원</li>
+          </ul>
+          <p class="refund__p">예약금은 전체 이용료에 포함되며, 이용 당일 잔금 결제 시 차감됩니다.</p>
+        </section>
+
+        <section class="refund__sec">
+          <h3 class="refund__h">2. 예약 변경</h3>
+          <ul class="refund__list">
+            <li>지문적성검사: 보호자와 아이가 모두 검사를 예약한 경우에 한해, 아이의 건강이나 컨디션 등 아이의 사정으로 일정 변경이 필요하면 당일에도 예약 시간 전에 연락해 1회 변경하실 수 있습니다.</li>
+            <li>발달·양육 길잡이 상담: 예약일 2일 전까지 1회 변경하실 수 있습니다.</li>
+            <li>일정 변경 후 취소하는 경우, 변경된 예약일을 기준으로 환불 금액을 계산합니다.</li>
+          </ul>
+        </section>
+
+        <section class="refund__sec">
+          <h3 class="refund__h">3. 취소 및 환불</h3>
+          <p class="refund__p">아래 비율은 전체 이용료가 아닌 실제 납부하신 예약금에 적용됩니다. 취소일은 달력 날짜를 기준으로 계산합니다. 예를 들어 금요일 예약이라면 화요일이 3일 전입니다.</p>
+
+          <div class="refund__tiers">
+            <div class="refund__tier">
+              <p class="refund__tier-h">예약일 3일 전까지: 공제 0% / 환불 100%</p>
+              <ul class="refund__list">
+                <li>지문적성검사: 공제 0원 / 환불 50,000원</li>
+                <li>발달·양육 길잡이 상담: 공제 0원 / 환불 10,000원</li>
+              </ul>
+            </div>
+
+            <div class="refund__tier">
+              <p class="refund__tier-h">예약일 2~1일 전: 공제 30% / 환불 70%</p>
+              <ul class="refund__list">
+                <li>지문적성검사: 공제 15,000원 / 환불 35,000원</li>
+                <li>발달·양육 길잡이 상담: 공제 3,000원 / 환불 7,000원</li>
+              </ul>
+            </div>
+
+            <div class="refund__tier">
+              <p class="refund__tier-h">예약 당일, 예약 시간 전 취소: 공제 40% / 환불 60%</p>
+              <ul class="refund__list">
+                <li>지문적성검사: 공제 20,000원 / 환불 30,000원</li>
+                <li>발달·양육 길잡이 상담: 공제 4,000원 / 환불 6,000원</li>
+              </ul>
+            </div>
+
+            <div class="refund__tier">
+              <p class="refund__tier-h">노쇼(예약 시간 전까지 연락 없이 미방문): 공제 60% / 환불 40%</p>
+              <ul class="refund__list">
+                <li>지문적성검사: 공제 30,000원 / 환불 20,000원</li>
+                <li>발달·양육 길잡이 상담: 공제 6,000원 / 환불 4,000원</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="refund__p">노쇼 후 기존 예약금은 새 예약으로 이월되지 않습니다. 재예약을 원하시면 해당 서비스의 예약금(지문적성검사 50,000원, 발달·양육 길잡이 상담 10,000원)을 새로 입금해 주세요.</p>
+        </section>
+
+        <section class="refund__sec">
+          <h3 class="refund__h">4. 검사 진행 후 취소</h3>
+          <p class="refund__p">지문적성검사는 지문 채취부터 결과 분석 및 해석 상담까지 하나의 서비스로 제공되며, 결과지만 별도로 제공하지 않습니다. 해석 상담을 위해 방문하기 어려우시면 전화로 진행하실 수 있습니다. 검사 또는 상담이 시작된 후 취소하는 경우에는 실제 진행된 내용과 관계 법령에 따라 환불 금액을 산정합니다.</p>
+        </section>
+
+        <section class="refund__sec">
+          <h3 class="refund__h">5. 예외 안내</h3>
+          <p class="refund__p">지킴컨설팅 사정으로 예약이 취소되는 경우, 예약금은 전액 환불해 드립니다. 고객님께 책임이 없는 불가피한 사정이 있는 경우에는 상황을 확인한 후 공제 금액을 줄이거나 면제할 수 있습니다.</p>
+        </section>
+      </div>
+    </details>
+
   </div>
 </section>
 
@@ -2988,7 +3262,6 @@ var INSURANCE_FORM_URL = "https://jikimlab.com/forms/questionnaire-insurance.htm
   var starsBox = document.getElementById("rvStars");
   var starLabels = [].slice.call(starsBox.querySelectorAll("label"));
   var testNote = document.getElementById("rvTestNote");
-  var testClear = document.getElementById("rvTestClear");
   var lists = {}, empties = {};
   KEYS.forEach(function(k){
     lists[k] = document.getElementById("rvlist-" + k);
@@ -3351,10 +3624,6 @@ var INSURANCE_FORM_URL = "https://jikimlab.com/forms/questionnaire-insurance.htm
     var input = document.getElementById(label.getAttribute("for"));
     if (input) { input.checked = true; setRating(parseInt(input.value, 10) || 0); }
   });
-  if (testClear) testClear.addEventListener("click", function(){
-    writeTest([]);
-    render([]);
-  });
 
   resetForm();
   updateCount();
@@ -3420,7 +3689,6 @@ var INSURANCE_FORM_URL = "https://jikimlab.com/forms/questionnaire-insurance.htm
   var slotsBox = document.getElementById("bkSlots");
   var refreshBtn = document.getElementById("bkRefresh");
   var testNote = document.getElementById("bkTestNote");
-  var testClear = document.getElementById("bkTestClear");
 
   var modal = document.getElementById("bkModal");
   var panel = modal ? modal.querySelector(".bkmodal__panel") : null;
@@ -4027,10 +4295,6 @@ var INSURANCE_FORM_URL = "https://jikimlab.com/forms/questionnaire-insurance.htm
   var doneClose = document.getElementById("bkDoneClose");
   if (doneClose) doneClose.addEventListener("click", function(){
     closeModal();
-  });
-  if (testClear) testClear.addEventListener("click", function(){
-    writeTests([]);
-    doneAndRefresh();
   });
 
   rebuildBusy();
@@ -4647,6 +4911,9 @@ document.addEventListener('click', function (e) {
       if (!wrap.contains(all[i])) targets.push(all[i]);
     }
     if (card) targets.push(card);
+    /* 예약 변경·취소 및 환불 안내 카드 — 하단까지 길게 이어져 말풍선·플로팅 버튼 자리와 겹칩니다 */
+    var policyCard = document.getElementById('refund-policy');
+    if (policyCard) targets.push(policyCard);
     /* 히어로 QUICK INDEX 카드 — 좁은 PC 폭에서 접기/펼치기 버튼이 말풍선 자리로 들어옵니다 */
     var idx = document.querySelector('.index');
     if (idx) targets.push(idx);
@@ -4711,6 +4978,44 @@ document.addEventListener('click', function (e) {
   window.addEventListener('load', function () { collect(); queue(); });
   if (x) x.addEventListener('click', queue);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+})();
+</script>
+<script>
+/* 2026.12 업그레이드 — 이벤트 배너 자동 종료·닫기, 환불 안내 앵커 */
+(function(){
+  "use strict";
+
+  /* ---------- 12.12~13 구미코 배너 ---------- */
+  var bar = document.getElementById("evtBanner");
+  if (bar) {
+    var END = new Date("2026-12-14T00:00:00+09:00").getTime();
+    var KEY = "jikim_evt_winter2026_closed_v1";
+    var dismissed = false;
+    try { dismissed = window.localStorage.getItem(KEY) === "1"; } catch (e) { dismissed = false; }
+    var hideBar = function(){
+      bar.setAttribute("hidden", "");
+      bar.style.display = "none";
+    };
+    if (Date.now() >= END || dismissed) {
+      hideBar();
+    } else {
+      var closeBtn = document.getElementById("evtClose");
+      if (closeBtn) closeBtn.addEventListener("click", function(){
+        hideBar();
+        try { window.localStorage.setItem(KEY, "1"); } catch (e) {}
+      });
+    }
+  }
+
+  /* ---------- 환불 안내 : #refund-policy 로 들어오면 펼침 ---------- */
+  var policy = document.getElementById("refund-policy");
+  function openPolicy(){
+    if (!policy || location.hash !== "#refund-policy") return;
+    if (!policy.open) policy.open = true;
+  }
+  openPolicy();
+  window.addEventListener("hashchange", openPolicy);
+  window.addEventListener("load", openPolicy);
 })();
 </script>
 </body>
