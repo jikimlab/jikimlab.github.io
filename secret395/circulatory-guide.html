@@ -1851,5 +1851,17 @@ h2.t .hl{color:var(--gold-ink)}
   }
 })();
 </script>
+<script>
+(function(){
+  var deck = document.querySelector('.deck') || document.body;
+  function fit(){
+    var s = Math.min(1, document.documentElement.clientWidth / 1280);
+    deck.style.zoom = s;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+})();
+</script>
 </body>
 </html>
