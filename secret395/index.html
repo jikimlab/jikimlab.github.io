@@ -228,7 +228,7 @@
       <span class="mark" aria-hidden="true"></span>
       <span class="txt"><b>지킴컨설팅</b><small>JIKIM CONSULTING</small></span>
     </a>
-    <span class="top-note">자료 허브 · 상담자료·도구 19종</span>
+    <span class="top-note">자료 허브 · 상담자료·도구 25종</span>
   </div>
 </header>
 
@@ -272,7 +272,7 @@
 </div>
 
 <noscript>
-  <div class="wrap" style="padding:16px 0;color:#7d4f1d;font-size:13px">자료 목록을 보려면 브라우저에서 자바스크립트를 켜 주세요. 자료 주소는 아래와 같습니다.<br>https://jikimlab.com/secret395/silson-guide.html · cerebrovascular-guide.html · cardiovascular-guide.html · circulatory-guide.html · cancer-guide.html · dementia-guide.html · silson-calculator.html · customer-reference.html · proposal-content-studio.html · coverage-report.html · short-pay-whole-life-guide.html · term-life-guide.html · annuity-guide.html<br>공란 인쇄 양식: print/print-fingerprint.html · print/print-insurance-v1.html · print/print-insurance-v2.html · print/print-parenting.html<br>지문 성향 인쇄 자료: print/fingerprint-types-10.html · print/fingerprint-record-thumb.html</div>
+  <div class="wrap" style="padding:16px 0;color:#7d4f1d;font-size:13px">자료 목록을 보려면 브라우저에서 자바스크립트를 켜 주세요. 자료 주소는 아래와 같습니다.<br>https://jikimlab.com/secret395/silson-guide.html · cerebrovascular-guide.html · cardiovascular-guide.html · circulatory-guide.html · cancer-guide.html · dementia-guide.html · silson-calculator.html · customer-reference.html · proposal-content-studio.html · coverage-report.html · short-pay-whole-life-guide.html · term-life-guide.html · annuity-guide.html<br>공란 인쇄 양식: print/print-fingerprint.html · print/print-insurance-v1.html · print/print-insurance-v2.html · print/print-insurance-new.html · print/print-parenting.html<br>지문 성향 인쇄 자료: print/fingerprint-types-10.html · print/fingerprint-record-thumb.html<br>전자 사전질문지: https://jikimlab.com/forms/questionnaire-fingerprint.html · questionnaire-parenting.html · questionnaire-insurance.html · questionnaire-insurance-v2.html · questionnaire-insurance-new.html</div>
 </noscript>
 
 <script>
@@ -369,7 +369,7 @@
     {
       no: "Section 04",
       title: "공란 인쇄 양식",
-      count: "4종",
+      count: "5종",
       desc: "상담 자리에 들고 가는 빈 양식입니다. 손으로 적는 편이 편한 고객께 A4 세로로 인쇄해 드리고, 작성한 뒤에는 전자 양식으로 옮겨 받으세요.",
       items: [
         { no: "14", name: "지문적성검사 공란 양식", tag: "손작성 인쇄",
@@ -387,7 +387,12 @@
           points: ["12단계 심화", "제3자 제공 동의", "카톡 발송 대응"],
           openLabel: "인쇄용 열기",
           url: "https://jikimlab.com/secret395/print/print-insurance-v2.html" },
-        { no: "17", name: "발달·양육 상담 공란 양식", tag: "손작성 인쇄",
+        { no: "17", name: "보험상담 공란 양식 (신규 가입용)", tag: "손작성 인쇄",
+          desc: "가입하고자 하는 보험과 건강·치료 이력, 궁금한 점을 적는 신규 가입 전용 질문지 · A4 세로 인쇄",
+          points: ["가입 희망 보험 9종", "태아보험 정보", "건강·치료 이력"],
+          openLabel: "인쇄용 열기",
+          url: "https://jikimlab.com/secret395/print/print-insurance-new.html" },
+        { no: "18", name: "발달·양육 상담 공란 양식", tag: "손작성 인쇄",
           desc: "아이의 발달 과정과 지원제도까지 적는 질문지 · A4 세로 인쇄",
           points: ["아동·보호자 정보", "발달·검진 이력", "지원제도"],
           openLabel: "인쇄용 열기",
@@ -400,16 +405,44 @@
       count: "2종",
       desc: "아이의 지문 성향을 설명하고 기록하는 A4 가로 인쇄물입니다. 결과지는 한 장을 그대로 건네 드리고, 기록지는 검사 자리에서 1번·6번 엄지만 찍어 적습니다.",
       items: [
-        { no: "18", name: "우리 아이 지문 성향 10가지 이야기 (결과지)", tag: "결과지 인쇄",
+        { no: "19", name: "우리 아이 지문 성향 10가지 이야기 (결과지)", tag: "결과지 인쇄",
           desc: "성향 10가지를 한 장에 담은 결과지 · A4 가로 · 카톡 QR",
           points: ["성향 10가지", "카톡 QR", "큰 하단 연락처"],
           openLabel: "결과지 열기",
           url: BASE + "print/fingerprint-types-10.html" },
-        { no: "19", name: "우리 아이 지문 성향 검사 기록지 (엄지 전용)", tag: "기록지 인쇄",
+        { no: "20", name: "우리 아이 지문 성향 검사 기록지 (엄지 전용)", tag: "기록지 인쇄",
           desc: "1번·6번 엄지와 메모란만 적는 기록지 · A4 가로 인쇄",
           points: ["1번·6번 엄지", "메모란", "손글씨 기입"],
           openLabel: "기록지 열기",
           url: BASE + "print/fingerprint-record-thumb.html" }
+      ]
+    },
+    {
+      no: "Section 06",
+      title: "전자 사전질문지",
+      count: "5종",
+      desc: "고객이 휴대폰에서 바로 작성하고 손가락으로 서명해 제출하는 전자 질문지입니다. 링크를 복사해 카카오톡으로 보내 드리세요.",
+      items: [
+        { no: "21", name: "지문적성검사 사전질문지", tag: "전자 양식",
+          desc: "검사 대상자와 보호자 정보, 신청 이유·궁금한 점을 적는 지문적성검사 질문지",
+          points: ["대상자·보호자 정보", "신청 이유·궁금한 점", "동의 3종"],
+          url: "https://jikimlab.com/forms/questionnaire-fingerprint.html" },
+        { no: "22", name: "발달·양육 상담 사전질문지", tag: "전자 양식",
+          desc: "아이의 발달 과정과 검진·지원제도를 적는 발달·양육 상담 질문지",
+          points: ["아동·보호자 정보", "발달·검진 이력", "지원제도"],
+          url: "https://jikimlab.com/forms/questionnaire-parenting.html" },
+        { no: "23", name: "보험상담 사전질문지 (기본)", tag: "전자 양식",
+          desc: "고객 기본정보와 기존 보험·건강 이력을 적는 기본 질문지",
+          points: ["고객 기본정보", "기존 보험 확인", "건강·치료 이력"],
+          url: "https://jikimlab.com/forms/questionnaire-insurance.html" },
+        { no: "24", name: "보험상담 사전질문지 (심화)", tag: "전자 양식",
+          desc: "카톡 단독 발송용 12단계 심화 질문지",
+          points: ["12단계 심화", "제3자 제공 동의", "카톡 발송 대응"],
+          url: "https://jikimlab.com/forms/questionnaire-insurance-v2.html" },
+        { no: "25", name: "보험상담 사전질문지 (신규 가입용)", tag: "전자 양식",
+          desc: "가입하고자 하는 보험과 건강·치료 이력, 궁금한 점을 적는 신규 가입 전용 질문지",
+          points: ["가입 희망 보험 9종", "태아보험 정보", "건강·치료 이력"],
+          url: "https://jikimlab.com/forms/questionnaire-insurance-new.html" }
       ]
     }
   ];
