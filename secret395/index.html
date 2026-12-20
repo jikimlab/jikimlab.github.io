@@ -127,7 +127,7 @@
   .btn.ghost{background:#fff;color:var(--green);border-color:var(--bd-gold)}
   .btn.ghost:hover{border-color:var(--gold);background:var(--gold-tint);transform:translateY(-2px)}
   .btn .arw{width:11px;height:11px;flex:none;opacity:.8}
-  .btn.is-copied{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 14px 24px -20px rgba(30,77,64,.9)}
+  .btn.is-copied,.btn.is-copied:hover{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 14px 24px -20px rgba(30,77,64,.9)}
 
   /* sections */
   .sec{margin-top:46px}
@@ -228,7 +228,7 @@
       <span class="mark" aria-hidden="true"></span>
       <span class="txt"><b>지킴컨설팅</b><small>JIKIM CONSULTING</small></span>
     </a>
-    <span class="top-note">자료 허브 · 상담자료·도구 25종</span>
+    <span class="top-note">자료 허브 · 상담자료·도구 25종 · 보험금 청구</span>
   </div>
 </header>
 
@@ -250,6 +250,21 @@
           <svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <button class="btn ghost copy-btn" type="button" data-copy="https://jikimlab.com/" data-name="메인 홈페이지" aria-label="메인 홈페이지 링크 복사">링크 복사</button>
+      </div>
+    </div>
+
+    <div class="home-band" style="margin-top:14px;background:linear-gradient(180deg,#F6FAF7,#F1F6F3);border-color:var(--bd-gold-soft)">
+      <div class="home-txt">
+        <span class="home-k">Claim Desk</span>
+        <b>보험금 청구 접수 · 검토</b>
+        <span class="home-url">고객 접수 https://jikimlab.com/forms/claim-request.html · 검토 화면(잠금 0905)</span>
+      </div>
+      <div class="home-actions">
+        <a class="btn primary" href="claim-review.html" target="_blank" rel="noopener" data-open="보험금 청구 검토 화면">
+          보험금 청구 검토 화면
+          <svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="btn ghost copy-btn" type="button" data-copy="https://jikimlab.com/forms/claim-request.html" data-name="보험금 청구 접수 (고객용)" aria-label="고객용 보험금 청구 접수 링크 복사">고객용 접수 링크 복사</button>
       </div>
     </div>
   </section>

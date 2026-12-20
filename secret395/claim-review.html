@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1E4D40">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex,nofollow">
+<title>보험금 청구 접수·검토 | 지킴컨설팅</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="claim-style.css">
+<style>
+  body { background-image: linear-gradient(180deg, #EEF3EF 0, #F8F9F7 280px, #F8F9F7 100%); }
+  .rv { max-width: 1320px; margin: 0 auto; padding: 20px 24px 60px; }
+  .rv__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: 8px 2px 18px; }
+  .rv__kicker { font-size: 10.5px; font-weight: 800; letter-spacing: .22em; color: var(--gold-ink); text-transform: uppercase; }
+  .rv__title { margin-top: 7px; font-size: clamp(22px, 3.2vw, 28px); color: var(--green-deep); letter-spacing: -.045em; }
+  .rv__lead { margin-top: 7px; font-size: 13px; color: var(--body); max-width: 56em; line-height: 1.65; }
+  .rv__stats { display: flex; gap: 8px; flex-wrap: wrap; }
+  .stat { background: #fff; border: 1px solid var(--bd-gold-soft); border-radius: 14px; padding: 9px 14px; min-width: 108px; box-shadow: var(--shadow); }
+  .stat b { display: block; font-size: 20px; font-weight: 800; color: var(--green); line-height: 1.2; letter-spacing: -.02em; }
+  .stat span { display: block; font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+  .stat--gold b { color: var(--gold-ink); }
+
+  .rv__layout { display: grid; grid-template-columns: 318px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .rv__side { position: sticky; top: 74px; min-width: 0; }
+  .side-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px 8px; }
+  .side-head h2 { font-size: 14px; color: var(--green-deep); font-weight: 800; }
+  .side-head span { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .side-filter { display: flex; gap: 5px; margin-bottom: 8px; }
+  .side-filter button { flex: 1; height: 32px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 12px; font-weight: 700; color: var(--body); }
+  .side-filter button.is-on { background: var(--green); border-color: var(--green); color: #fff; }
+  .case-list { display: grid; gap: 8px; max-height: calc(100vh - 190px); overflow: auto; padding: 2px 2px 8px; }
+  .case-item {
+    width: 100%; text-align: left; background: #fff; border: 1px solid var(--bd-gold-soft); border-radius: 14px; padding: 12px 13px 11px;
+    box-shadow: 0 10px 24px -26px rgba(30, 77, 64, .55); position: relative; overflow: hidden; transition: border-color .16s, box-shadow .16s, transform .12s;
+  }
+  .case-item:hover { border-color: var(--bd-gold); transform: translateY(-1px); }
+  .case-item.is-active { border-color: var(--green); box-shadow: 0 0 0 2px rgba(30, 77, 64, .10), var(--shadow-lift); }
+  .case-item.is-active::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--gold), var(--green)); }
+  .case-item__top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .case-item__name { font-size: 15.5px; font-weight: 800; color: var(--ink); letter-spacing: -.03em; }
+  .badge { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 2px 7px; line-height: 1.5; white-space: nowrap; }
+  .badge--demo { color: var(--gold-ink); background: var(--gold-tint); border: 1px solid var(--bd-gold); }
+  .badge--new { color: var(--green); background: var(--tint); border: 1px solid var(--bd-gold-soft); }
+  .badge--ok { color: var(--ok); background: var(--ok-bg); border: 1px solid rgba(31, 122, 92, .25); }
+  .badge--warn { color: var(--warn); background: var(--warn-bg); border: 1px solid rgba(212, 170, 79, .55); }
+  .badge--gray { color: var(--muted); background: #F3F5F4; border: 1px solid var(--line); }
+  .case-item__meta { margin-top: 4px; font-size: 12px; color: var(--body); line-height: 1.5; }
+  .case-item__meta b { color: var(--green); font-weight: 700; }
+  .case-item__foot { margin-top: 5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); }
+
+  .rv__main { min-width: 0; }
+  .empty-main { background: #fff; border: 1px dashed var(--bd-gold); border-radius: 18px; padding: 48px 20px; text-align: center; color: var(--muted); font-size: 13.5px; }
+
+  .case-head { background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF5 100%); border: 1px solid var(--bd-gold-soft); border-radius: 18px; padding: 18px 18px 16px; box-shadow: var(--shadow); }
+  .case-head__meta { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .case-head__id { font-weight: 800; color: var(--gold-ink); letter-spacing: .02em; }
+  .case-head__main { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .case-head__name { font-size: clamp(21px, 2.6vw, 26px); color: var(--green-deep); letter-spacing: -.045em; line-height: 1.25; }
+  .case-head__name small { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 8px; letter-spacing: -.02em; }
+  .case-head__chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: var(--green-deep); background: #fff; border: 1px solid var(--bd-gold-soft); border-radius: 999px; padding: 4px 10px; line-height: 1.5; }
+  .pill--ins { background: var(--tint); border-color: var(--bd-gold); }
+  .pill--type { background: var(--gold-tint); border-color: var(--bd-gold); color: var(--gold-ink); }
+  .case-head__actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .case-head__quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .quick { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; min-width: 0; }
+  .quick span { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+  .quick b { display: block; font-size: 13px; font-weight: 800; color: var(--ink); margin-top: 1px; overflow-wrap: anywhere; }
+
+  .rv-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 14px; margin-top: 14px; align-items: start; }
+  .rv-col { display: grid; gap: 14px; min-width: 0; }
+  .rv-col .card + .card { margin-top: 0; }
+  .rv__main > .card { margin-top: 14px; }
+  .rv-col .card__head, .rv__main > .card .card__head { margin-bottom: 12px; }
+  .rv-col .card__title, .rv__main > .card .card__title { font-size: 15.5px; }
+
+  .kvs { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 7px 10px; font-size: 13px; line-height: 1.55; }
+  .kvs dt { color: var(--muted); font-weight: 700; }
+  .kvs dd { margin: 0; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+  .kvs dd small { display: block; font-weight: 500; color: var(--muted); font-size: 11.5px; margin-top: 1px; }
+  .acct-num { font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+  .sig-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(30, 77, 64, .14); }
+  .sig-row__img { flex: 1; min-width: 0; height: 84px; border: 1px dashed var(--bd-gold); border-radius: 12px; background: #fff; display: grid; place-items: center; padding: 6px; }
+  .sig-row__img img { max-height: 100%; max-width: 100%; object-fit: contain; }
+  .sig-row__meta { flex: none; font-size: 11.5px; color: var(--muted); line-height: 1.6; text-align: right; max-width: 42%; }
+  .sig-row__meta b { display: block; color: var(--green); font-size: 12.5px; }
+
+  /* 첨부 서류 트레이 */
+  .att-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 10px; }
+  .att-card { border: 1px solid var(--line); border-radius: 13px; overflow: hidden; background: #fff; text-align: left; padding: 0; display: flex; flex-direction: column; min-width: 0; transition: border-color .16s, box-shadow .16s, transform .12s; }
+  .att-card:hover { border-color: var(--gold); transform: translateY(-1px); box-shadow: var(--shadow); }
+  .att-card__img { width: 100%; aspect-ratio: 3 / 4; background: #F1F4F2; overflow: hidden; display: grid; place-items: center; }
+  .att-card__img img { width: 100%; height: 100%; object-fit: cover; }
+  .att-card__img svg { width: 36px; height: 36px; color: var(--green); }
+  .att-card__body { padding: 8px 9px 9px; min-width: 0; }
+  .att-card__name { font-size: 12px; font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .att-card__meta { margin-top: 2px; font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .att-card__meta b { color: var(--green); }
+  .att-card__zoom { position: absolute; }
+  .att-card { position: relative; }
+  .att-card__zoomhint { position: absolute; right: 7px; top: 7px; background: rgba(13, 43, 35, .72); color: #fff; font-size: 10px; font-weight: 700; border-radius: 999px; padding: 2px 7px; }
+  .att-empty { font-size: 12.5px; color: var(--muted); padding: 14px; border: 1px dashed var(--bd-gold-soft); border-radius: 12px; text-align: center; }
+
+  /* 체크리스트 */
+  .chk-item { display: flex; gap: 9px; align-items: flex-start; padding: 8px 0; border-bottom: 1px dashed rgba(30, 77, 64, .12); }
+  .chk-item:last-child { border-bottom: 0; }
+  .chk-item__box { flex: none; width: 19px; height: 19px; margin-top: 2px; border: 1.5px solid #C6D0C9; border-radius: 6px; background: #fff; position: relative; cursor: pointer; }
+  .chk-item__box input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chk-item__box::after { content: ""; position: absolute; left: 50%; top: 46%; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: translate(-50%, -50%) rotate(45deg) scale(.4); opacity: 0; }
+  .chk-item__box:has(input:checked) { background: var(--green); border-color: var(--green); }
+  .chk-item__box:has(input:checked)::after { opacity: 1; transform: translate(-50%, -50%) rotate(45deg) scale(1); }
+  .chk-item__box.is-auto { background: var(--tint); border-color: var(--bd-gold); }
+  .chk-item__body { flex: 1; min-width: 0; }
+  .chk-item__label { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.45; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .chk-item__hint { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-top: 1px; }
+  .chk-summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .chk-summary b { color: var(--green); }
+  .chk-summary b.is-miss { color: var(--danger); }
+
+  /* 팩스 카드 */
+  .fax-item { border: 1px solid var(--line); border-radius: 13px; padding: 12px 12px 11px; background: #fff; }
+  .fax-item + .fax-item { margin-top: 9px; }
+  .fax-item__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .fax-item__name { font-size: 14px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+  .fax-item__kind { font-size: 10.5px; font-weight: 700; color: var(--muted); margin-left: 4px; }
+  .fax-nums { margin-top: 8px; display: grid; gap: 6px; }
+  .fax-num { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--tint); border: 1px solid var(--bd-gold-soft); border-radius: 10px; padding: 7px 8px 7px 11px; }
+  .fax-num__label { flex: none; font-size: 11px; font-weight: 700; color: var(--muted); min-width: 64px; }
+  .fax-num__val { flex: 1; min-width: 0; font-size: 15.5px; font-weight: 800; color: var(--green-deep); font-variant-numeric: tabular-nums; letter-spacing: -.01em; white-space: nowrap; }
+  @media (max-width: 420px) { .fax-num__label { min-width: 0; flex-basis: 100%; } .fax-num__val { font-size: 16px; } }
+  .fax-copy { flex: none; }
+  .fax-item__note { margin-top: 7px; font-size: 11.5px; color: var(--body); line-height: 1.6; }
+  .fax-item__note b { color: var(--green); }
+  .fax-item__src { margin-top: 5px; font-size: 10.5px; color: var(--muted); line-height: 1.55; }
+  .fax-item__src a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+  .fax-verify { margin-top: 8px; padding: 9px 10px; border-radius: 10px; background: var(--warn-bg); border: 1px dashed rgba(212, 170, 79, .7); font-size: 12px; line-height: 1.6; color: #6B4E12; }
+  .fax-verify b { display: block; color: #8A5A0B; font-size: 12.5px; }
+  .fax-verify .hotline { display: inline-flex; align-items: center; gap: 5px; margin-top: 5px; font-weight: 800; color: var(--green-deep); }
+  .fax-howto { margin: 10px 0 0; padding: 10px 11px; border-radius: 11px; background: var(--gold-tint); border: 1px solid var(--bd-gold-soft); font-size: 11.5px; color: var(--body); line-height: 1.65; }
+  .fax-howto b { color: var(--green-deep); }
+
+  /* PDF 합본 카드 */
+  .pdf-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .mode-switch { display: inline-grid; grid-template-columns: 1fr 1fr; background: var(--tint); border: 1px solid var(--bd-gold-soft); border-radius: 12px; padding: 3px; gap: 3px; }
+  .mode-switch label { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 7px 14px; border-radius: 9px; font-size: 12.5px; font-weight: 800; color: var(--body); cursor: pointer; line-height: 1.3; text-align: center; }
+  .mode-switch label small { font-size: 10px; font-weight: 600; color: var(--muted); }
+  .mode-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .mode-switch label:has(input:checked) { background: #fff; color: var(--green-deep); box-shadow: 0 4px 12px -8px rgba(30, 77, 64, .6), inset 0 0 0 1px var(--bd-gold); }
+  .mode-switch label:has(input:checked) small { color: var(--gold-ink); }
+  .pdf-est { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding: 11px 13px; border-radius: 12px; background: var(--tint); border: 1px solid var(--bd-gold-soft); }
+  .pdf-est__main { font-size: 15px; font-weight: 800; color: var(--green-deep); letter-spacing: -.02em; }
+  .pdf-est__main span { color: var(--gold-ink); }
+  .pdf-est__note { font-size: 11.5px; color: var(--muted); flex: 1; min-width: 140px; }
+  .pdf-ins { margin-top: 10px; border: 1px solid var(--line); border-radius: 13px; padding: 12px; background: #fff; }
+  .pdf-ins__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .pdf-ins__name { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .pdf-ins__name small { font-size: 11px; font-weight: 700; color: var(--gold-ink); margin-left: 4px; }
+  .pdf-ins__sub { font-size: 11.5px; color: var(--muted); line-height: 1.55; margin-top: 2px; }
+  .pdf-ins__actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .pdf-ins__est { font-size: 11.5px; font-weight: 700; color: var(--green); white-space: nowrap; }
+  .upload-slot { margin-top: 9px; padding: 10px 11px; border: 1px dashed var(--bd-gold); border-radius: 11px; background: var(--gold-tint); font-size: 12px; color: var(--body); line-height: 1.6; }
+  .upload-slot label.slot-btn { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: #fff; border: 1px solid var(--bd-gold); color: var(--green); font-weight: 800; font-size: 12px; cursor: pointer; }
+  .upload-slot input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .upload-slot__file { margin-top: 6px; font-weight: 700; color: var(--green-deep); font-size: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pdf-foot { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .pdf-note { font-size: 11px; color: var(--muted); line-height: 1.6; }
+  .gen-log { margin-top: 8px; font-size: 11.5px; color: var(--muted); min-height: 0; }
+
+  /* 좌표 프리뷰 모달 */
+  .coord-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 14px; }
+  .coord-stage { position: relative; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  .coord-stage img { width: 100%; height: auto; display: block; }
+  .coord-mk { position: absolute; border: 1.6px solid rgba(30, 77, 64, .85); background: rgba(212, 170, 79, .28); border-radius: 3px; }
+  .coord-mk--sig { border-color: rgba(178, 58, 40, .9); background: rgba(178, 58, 40, .18); }
+  .coord-mk--tick { border: 0; background: none; }
+  .coord-mk--tick::before { content: "✓"; position: absolute; left: -1px; top: -6px; font-size: 10px; font-weight: 900; color: #1B4FB0; }
+  .coord-mk--tick::after { content: ""; position: absolute; inset: 0; background: rgba(27, 79, 176, .16); border-radius: 2px; }
+  .coord-mk span { position: absolute; left: -1px; top: -13px; font-size: 8.5px; font-weight: 800; line-height: 1; color: #fff; background: var(--green); border-radius: 3px; padding: 1px 3px; white-space: nowrap; }
+  .coord-mk--sig span { background: var(--danger); }
+  .coord-mk--tick span { display: none; }
+  .coord-list { font-size: 11.5px; line-height: 1.5; max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+  .coord-list table { width: 100%; border-collapse: collapse; }
+  .coord-list th, .coord-list td { text-align: left; padding: 5px 7px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .coord-list thead th { position: sticky; top: 0; background: var(--tint); color: var(--green); font-size: 10.5px; }
+  .coord-list td:first-child { color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .coord-list td:last-child { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+  .coord-meta { margin-top: 10px; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+  @media (max-width: 720px) { .coord-wrap { grid-template-columns: 1fr; } }
+
+  /* 라이트박스 */
+  .lb-stage { position: relative; display: flex; align-items: center; justify-content: center; }
+  .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35); background: rgba(13, 43, 35, .55); color: #fff; font-size: 18px; display: grid; place-items: center; }
+  .lb-nav--prev { left: 6px; } .lb-nav--next { right: 6px; }
+  .lb-nav:hover { background: rgba(13, 43, 35, .85); }
+
+  /* 원격(구글 시트) 상태 바 */
+  .side-remote { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; padding: 6px 7px 6px 11px; background: #fff; border: 1px solid var(--bd-gold-soft); border-radius: 12px; font-size: 11.5px; font-weight: 700; color: var(--body); box-shadow: 0 8px 20px -24px rgba(30, 77, 64, .5); }
+  .remote-dot { width: 8px; height: 8px; border-radius: 50%; background: #C6D0C9; flex: none; }
+  .remote-dot.is-ok { background: var(--ok); }
+  .remote-dot.is-fail { background: var(--gold-2); }
+  .remote-dot.is-loading { background: var(--green-2); animation: remotePulse 1s ease-in-out infinite; }
+  @keyframes remotePulse { 50% { opacity: .3; } }
+  .remote-text { flex: 1; min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
+  .remote-refresh { flex: none; height: 28px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--bd-gold); background: var(--gold-tint); color: var(--gold-ink); font-size: 11.5px; font-weight: 800; }
+  .remote-refresh:hover { background: #fff; }
+  .remote-refresh[disabled] { opacity: .55; cursor: default; }
+  .topbar__lock { cursor: pointer; }
+  .topbar__lock:hover { background: var(--gold-tint); }
+  .badge--remote { color: #1B4FB0; background: #EEF3FF; border: 1px solid rgba(27, 79, 176, .25); }
+
+  /* 잠금 화면 (4자리 코드 0905) */
+  #app[hidden], .lock[hidden] { display: none !important; }
+  .lock { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: radial-gradient(1100px 560px at 50% -8%, #2A6B58 0%, #1E4D40 46%, #0D2B23 100%); }
+  .lock__card { width: 100%; max-width: 392px; background: #fff; border: 1px solid var(--bd-gold); border-radius: 22px; padding: 30px 24px 22px; text-align: center; box-shadow: 0 34px 70px -30px rgba(0, 0, 0, .6); }
+  .lock__mark { width: 52px; height: 48px; border-radius: 14px; margin: 0 auto 14px; display: grid; place-items: center; background: var(--green); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: .06em; box-shadow: 0 16px 30px -18px rgba(30, 77, 64, .9); }
+  .lock__kicker { font-size: 10px; font-weight: 800; letter-spacing: .24em; color: var(--gold-ink); text-transform: uppercase; }
+  .lock__title { margin-top: 6px; font-size: 23px; color: var(--green-deep); letter-spacing: -.04em; }
+  .lock__desc { margin-top: 8px; font-size: 13px; color: var(--body); line-height: 1.65; }
+  .lock__form { display: grid; gap: 10px; margin-top: 18px; }
+  .lock__code { width: 100%; height: 58px; text-align: center; font-size: 28px; font-weight: 800; letter-spacing: .5em; text-indent: .5em; border-radius: 14px; border: 1.5px solid var(--bd-gold); background: var(--gold-tint); color: var(--green-deep); font-variant-numeric: tabular-nums; }
+  .lock__code::placeholder { color: #C7B27C; letter-spacing: .35em; }
+  .lock__code:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 4px rgba(30, 77, 64, .12); background: #fff; }
+  .lock__msg { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--danger); }
+  .lock__foot { margin-top: 14px; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+  .lock__card.is-shake { animation: lockShake .36s ease; }
+  @keyframes lockShake { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-6px); } 40%, 60% { transform: translateX(6px); } }
+
+  @media (max-width: 1080px) {
+    .rv__layout { grid-template-columns: minmax(0, 1fr); }
+    .rv__side { position: static; min-width: 0; }
+    .case-list { grid-auto-flow: column; grid-auto-columns: 260px; max-height: none; overflow-x: auto; overflow-y: hidden; padding-bottom: 6px; width: 100%; }
+    .rv-grid { grid-template-columns: minmax(0, 1fr); }
+    .case-head__quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .rv { padding: 14px 14px 46px; }
+    .topbar--wide .topbar__in { padding: 0 14px; }
+    .rv__head { padding-top: 2px; }
+    .case-head { padding: 15px 14px 13px; }
+    .card { padding: 15px 13px; }
+    .kvs { grid-template-columns: 76px minmax(0, 1fr); font-size: 12.5px; }
+    .att-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pdf-top { flex-direction: column; align-items: stretch; }
+    .mode-switch label { padding: 7px 8px; }
+    .sig-row { flex-direction: column; align-items: stretch; }
+    .sig-row__meta { text-align: left; max-width: none; }
+    .topbar__link { padding: 5px 8px; font-size: 11px; }
+    .topbar__tag { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="app" hidden>
+<header class="topbar topbar--wide">
+  <div class="topbar__in">
+    <a class="brand" href="claim-review.html">
+      <span class="brand__mark" aria-hidden="true">JIKIM</span>
+      <span class="brand__txt"><span class="brand__ko">지킴컨설팅</span><span class="brand__en">JIKIM CONSULTING · CLAIM DESK</span></span>
+    </a>
+    <div class="topbar__right">
+      <span class="topbar__tag">지아님 검토 화면</span>
+      <a class="topbar__link" id="link-request" href="claim-request.html">고객 접수 화면 ↗</a>
+      <button type="button" class="topbar__link topbar__lock" id="btn-lock">잠금</button>
+    </div>
+  </div>
+</header>
+
+<main class="rv">
+  <div class="rv__head">
+    <div>
+      <div class="rv__kicker">JIKIM CLAIM DESK · REVIEW</div>
+      <h1 class="rv__title">보험금 청구 접수·검토</h1>
+      <p class="rv__lead">고객이 접수한 내용을 확인하고, 서류 누락을 점검한 뒤, <b>보험사 공식 청구서 양식에 입력 내용과 서명을 자동 기입</b>하거나 공식 양식 전체와 첨부 서류를 합본해 PDF로 내려받아 팩스로 접수합니다.</p>
+    </div>
+    <div class="rv__stats" id="rv-stats"></div>
+  </div>
+
+  <div class="rv__layout">
+    <aside class="rv__side" aria-label="접수 건 목록">
+      <div class="side-head"><h2>접수 건 목록</h2><span id="list-count"></span></div>
+      <div class="side-remote" id="side-remote">
+        <span class="remote-dot" id="remote-dot"></span>
+        <span class="remote-text" id="remote-status">원격 목록 불러오기 전</span>
+        <button type="button" class="remote-refresh" id="btn-refresh">새로고침</button>
+      </div>
+      <div class="side-filter" id="list-filter" role="tablist">
+        <button type="button" data-filter="all" class="is-on">전체</button>
+        <button type="button" data-filter="request">고객 접수</button>
+        <button type="button" data-filter="demo">데모</button>
+      </div>
+      <div class="case-list" id="case-list"></div>
+    </aside>
+    <section class="rv__main" id="rv-main" aria-live="polite"></section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 라이트박스 -->
+<div class="modal" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <div class="modal__back" data-close></div>
+  <div class="modal__win" style="max-width:900px">
+    <div class="modal__head"><span class="modal__title" id="lb-title">첨부 서류</span><button type="button" class="modal__x" data-close aria-label="닫기">✕</button></div>
+    <div class="modal__body modal__body--dark" id="lb-body"></div>
+    <div class="modal__foot"><span id="lb-meta"></span><span id="lb-count"></span></div>
+  </div>
+</div>
+
+<!-- 좌표 매핑 프리뷰 -->
+<div class="modal" id="coord-modal" hidden role="dialog" aria-modal="true" aria-labelledby="coord-title">
+  <div class="modal__back" data-close></div>
+  <div class="modal__win" style="max-width:1020px">
+    <div class="modal__head"><span class="modal__title" id="coord-title">좌표 매핑 프리뷰</span><button type="button" class="modal__x" data-close aria-label="닫기">✕</button></div>
+    <div class="modal__body" id="coord-body"></div>
+    <div class="modal__foot"><span id="coord-foot"></span></div>
+  </div>
+</div>
+</div><!-- /#app -->
+
+<!-- 잠금 화면 (4자리 코드) -->
+<div class="lock" id="lock-screen" hidden>
+  <div class="lock__card" id="lock-card">
+    <div class="lock__mark" aria-hidden="true">JIKIM</div>
+    <div class="lock__kicker">JIKIM CLAIM DESK · REVIEW</div>
+    <h1 class="lock__title">보험금 청구 검토</h1>
+    <p class="lock__desc">지아님 전용 검토 화면입니다.<br>4자리 잠금 코드를 입력해 주세요.</p>
+    <form class="lock__form" id="lock-form" autocomplete="off" novalidate>
+      <input class="lock__code" id="lock-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off" aria-label="4자리 잠금 코드">
+      <button type="submit" class="btn btn--primary btn--lg" id="lock-btn">잠금 해제</button>
+    </form>
+    <p class="lock__msg" id="lock-msg" role="alert" hidden></p>
+    <p class="lock__foot">잠금 해제 상태는 이 탭을 닫을 때까지 유지됩니다.</p>
+  </div>
+</div>
+
+<script>
+/* 페이지 경로 설정 — 로컬 미리보기 기준. 라이브(deploy/secret395/) 배포 시 값만 바꿔 복사합니다.
+   라이브: CLAIM_FORM_DIR='./claim-forms/', CLAIM_PREVIEW_BASE='claim-forms/preview/', CLAIM_REQUEST_URL='../forms/claim-request.html' */
+window.CLAIM_FORM_DIR = './claim-forms/';
+window.CLAIM_PREVIEW_BASE = 'claim-forms/preview/';
+window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
+</script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="claim-common.js"></script>
+<script src="claim-forms.js"></script>
+<script src="claim-forms-embed.js"></script>
+<script src="claim-coords-all.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.ClaimCommon;
+  var CFG = window.CLAIM_FORM_CONFIGS;
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  var records = [];
+  var selectedId = null;
+  var filter = 'all';
+  var reviewState = {};       // { recordId: { docChecked: {key:true}, pdfMode: 'color'|'gray' } }
+  var preparedCache = {};     // attId|mode -> { bytes, dataUrl, w, h, mime }
+  var formBytesCache = {};    // insurerId -> Uint8Array (공식 청구서 PDF, 필요할 때만 fetch)
+  var generating = false;
+  var remoteClaims = [];      // Code.gs ?action=claims 로 받은 원격 접수
+  var remoteStatus = 'idle';  // idle | loading | ok | fail
+  var remoteUpdatedAt = null;
+  var appStarted = false;
+
+  function toast(msg) {
+    var t = $('#toast'); t.textContent = msg; t.classList.add('is-show');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('is-show'); }, 2400);
+  }
+  function rs(id) {
+    if (!reviewState[id]) reviewState[id] = { docChecked: {}, pdfMode: 'color' };
+    return reviewState[id];
+  }
+  function getRecord(id) { return records.filter(function (r) { return r.id === id; })[0] || null; }
+
+  /* ================= 목록 (로컬 + 원격 + 데모) ================= */
+  function fmtClock(d) {
+    if (!d) return '';
+    var x = (d instanceof Date) ? d : new Date(d);
+    if (isNaN(x.getTime())) return '';
+    return ('0' + x.getHours()).slice(-2) + ':' + ('0' + x.getMinutes()).slice(-2);
+  }
+  function parseKstToIso(s) {
+    if (!s) return null;
+    var m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).toISOString();
+    var d = new Date(s); return isNaN(d.getTime()) ? null : d.toISOString();
+  }
+  function parseAccountText_(text) {
+    var s = String(text || '').trim();
+    var holder = '';
+    var hm = s.match(/\(([^()]*)\)\s*$/);
+    if (hm) { holder = hm[1].trim(); s = s.slice(0, hm.index).trim(); }
+    var parts = s.split(/\s+/);
+    return { bank: parts[0] || '', number: parts.slice(1).join(' ') || '', holder: holder };
+  }
+  function resolveInsurerIds(base, item) {
+    var ids = [];
+    function addId(id) { if (id && ids.indexOf(id) < 0) ids.push(id); }
+    function matchName(v) {
+      v = String(v || '').trim(); if (!v) return;
+      if (C.getInsurer(v)) { addId(v); return; }
+      var hit = null;
+      C.INSURERS.forEach(function (i) { if (!hit && (i.name === v || i.name.indexOf(v) >= 0 || v.indexOf(i.name) >= 0)) hit = i; });
+      if (hit) addId(hit.id);
+    }
+    (base.insurers || item.insurers || []).forEach(matchName);
+    (item.insurerNames || base.insurerNames || []).forEach(matchName);
+    return ids;
+  }
+  function normalizeRemoteClaim(item) {
+    if (!item) return null;
+    var base = item.record || {};
+    var rec = {};
+    Object.keys(base).forEach(function (k) { rec[k] = base[k]; });
+    rec.id = item.id || base.id;
+    if (!rec.id) return null;
+    rec.demo = false; rec.source = 'remote';
+    rec.status = item.status || base.status || '신규';
+    rec.createdAt = base.createdAt || parseKstToIso(item.createdAt) || new Date().toISOString();
+    rec.folderUrl = item.folderUrl || base.folderUrl || '';
+    rec.insurers = resolveInsurerIds(base, item);
+    if (!rec.insurerNames || !rec.insurerNames.length) rec.insurerNames = C.namesForInsurers(rec.insurers);
+    if (!rec.insured || !rec.insured.name) rec.insured = { name: item.name || '', birth: item.birth || '', phone: item.phone || '' };
+    if (!rec.beneficiary) rec.beneficiary = { different: false, name: '', relation: '', phone: '' };
+    if (!rec.account) rec.account = parseAccountText_(item.accountText);
+    if (!base.claim || !base.claim.cause) {
+      var bclaim = base.claim || {};
+      rec.claim = { cause: item.cause || '', types: item.types || [], diagnosis: item.diagnosis || '', hospital: item.hospital || '', onsetDate: item.onsetDate || '', text: bclaim.text || '' };
+    }
+    if (!rec.consent) rec.consent = { agreed: true, at: rec.createdAt };
+    if (!rec.writer) rec.writer = { name: (rec.insured && rec.insured.name) || '', relation: '본인' };
+    /* 드라이브 폴더 파일 → 서명·첨부 복원 */
+    var files = item.files || [];
+    var meta = base.attachmentMeta || [];
+    var atts = [];
+    var sigAt = (base.signature && base.signature.at) || rec.createdAt;
+    files.forEach(function (f) {
+      if (!f || f.role === 'meta') return;
+      if (f.role === 'signature' || f.name === '서명.png') {
+        if (f.dataUrl) rec.signature = { dataUrl: f.dataUrl, at: sigAt };
+        return;
+      }
+      var m = null;
+      for (var i = 0; i < meta.length; i++) { if (meta[i].fileName === f.name || meta[i].name === f.name) { m = meta[i]; break; } }
+      var displayName = m ? m.name : String(f.name || '').replace(/^\d+_/, '');
+      var kind = (f.mime === 'application/pdf' || /\.pdf$/i.test(displayName)) ? 'pdf' : 'image';
+      atts.push({ id: 'rem-' + rec.id + '-' + atts.length, name: displayName, docType: (m && m.docType) || '', kind: kind, mime: f.mime || (kind === 'pdf' ? 'application/pdf' : 'image/jpeg'), dataUrl: f.dataUrl || '', bytes: f.size || 0, width: (m && m.width) || 0, height: (m && m.height) || 0, driveUrl: f.url || '' });
+    });
+    if (atts.length) rec.attachments = atts;
+    if (!rec.attachments) rec.attachments = [];
+    if (!rec.signature) {
+      rec.signature = (base.signature && base.signature.dataUrl) ? { dataUrl: base.signature.dataUrl, at: sigAt } : null;
+    }
+    return rec;
+  }
+  function buildRecords() {
+    var local = C.allRecords(); // 고객 접수(localStorage) + 데모
+    var merged = [], seen = {};
+    (remoteClaims || []).forEach(function (r) {
+      if (!r || !r.id || seen[r.id]) return;
+      seen[r.id] = true; merged.push(r);
+    });
+    local.forEach(function (r) {
+      if (!r || !r.id) return;
+      if (seen[r.id]) {
+        /* 같은 접수번호가 원격(구글 시트)에 있으면 원격본을 유지하고 빈 항목만 로컬본으로 보완 */
+        var ex = merged.filter(function (x) { return x.id === r.id; })[0];
+        if (ex) {
+          if ((!ex.attachments || !ex.attachments.length) && r.attachments && r.attachments.length) ex.attachments = r.attachments;
+          if ((!ex.signature || !ex.signature.dataUrl) && r.signature && r.signature.dataUrl) ex.signature = r.signature;
+          if (!ex.claim || !ex.claim.text) ex.claim = r.claim;
+          if (!ex.beneficiary || !ex.beneficiary.different) ex.beneficiary = r.beneficiary;
+          if (!ex.writer || !ex.writer.name) ex.writer = r.writer;
+        }
+        return;
+      }
+      seen[r.id] = true; merged.push(r);
+    });
+    merged.sort(function (a, b) { return (a.demo ? 1 : 0) - (b.demo ? 1 : 0); });
+    return merged;
+  }
+  function refreshRecords() {
+    records = buildRecords();
+    renderStats(); renderList(); renderRemoteBar();
+    if (!selectedId || !getRecord(selectedId)) {
+      var q = new URLSearchParams(location.search).get('focus');
+      selectedId = (q && getRecord(q)) ? q : (records[0] ? records[0].id : null);
+    }
+    renderMain();
+  }
+  function renderRemoteBar() {
+    var dot = $('#remote-dot'), txt = $('#remote-status'), btn = $('#btn-refresh');
+    if (!txt) return;
+    if (dot) dot.className = 'remote-dot' + (remoteStatus === 'ok' ? ' is-ok' : remoteStatus === 'fail' ? ' is-fail' : remoteStatus === 'loading' ? ' is-loading' : '');
+    if (btn) btn.disabled = (remoteStatus === 'loading');
+    if (remoteStatus === 'loading') txt.textContent = '원격 접수 불러오는 중…';
+    else if (remoteStatus === 'ok') txt.textContent = '원격 접수 ' + remoteClaims.length + '건' + (remoteUpdatedAt ? ' · ' + fmtClock(remoteUpdatedAt) + ' 갱신' : '');
+    else if (remoteStatus === 'fail') txt.textContent = '원격 연동 대기 · 이 브라우저 저장분만 표시';
+    else txt.textContent = '원격 목록 불러오기 전';
+  }
+  function loadRemote(announce) {
+    if (remoteStatus === 'loading') return Promise.resolve(null);
+    remoteStatus = 'loading'; renderRemoteBar();
+    return C.fetchRemoteClaims(C.CLAIM_PASS).then(function (res) {
+      if (res && res.ok && Array.isArray(res.claims)) {
+        remoteClaims = res.claims.map(normalizeRemoteClaim).filter(function (x) { return !!x && !!x.id; });
+        remoteStatus = 'ok';
+        if (announce) toast('원격 접수 ' + remoteClaims.length + '건을 새로고침했습니다');
+      } else {
+        remoteStatus = 'fail';
+        if (announce) toast((res && (res.error === 'network' || res.error === 'timeout')) ? '원격 목록에 연결하지 못했습니다 — 이 브라우저 저장분만 표시합니다' : '원격 목록을 아직 불러올 수 없습니다 — 이 브라우저 저장분만 표시합니다');
+      }
+      remoteUpdatedAt = new Date();
+      refreshRecords();
+      return res;
+    });
+  }
+  function renderStats() {
+    var total = records.length;
+    var req = records.filter(function (r) { return !r.demo; }).length;
+    var demo = records.filter(function (r) { return r.demo; }).length;
+    var needCheck = 0, missingTotal = 0;
+    records.forEach(function (r) {
+      var m = missingDocs(r).length; missingTotal += m; if (m) needCheck++;
+    });
+    $('#rv-stats').innerHTML =
+      '<div class="stat"><b>' + total + '</b><span>전체 접수</span></div>' +
+      '<div class="stat"><b>' + req + '</b><span>고객 접수</span></div>' +
+      '<div class="stat"><b>' + demo + '</b><span>데모 데이터</span></div>' +
+      '<div class="stat stat--gold"><b>' + needCheck + '</b><span>서류 확인 필요</span></div>';
+  }
+  function insurerNames(r) {
+    var names = (r.insurers || []).map(function (id) { var i = C.getInsurer(id); return i ? i.name : null; }).filter(function (x) { return !!x; });
+    if (!names.length && r.insurerNames && r.insurerNames.length) names = r.insurerNames.slice();
+    return names;
+  }
+  function requestHref() { return window.CLAIM_REQUEST_URL || 'claim-request.html'; }
+  function renderList() {
+    var list = records.filter(function (r) { return filter === 'all' || (filter === 'request' ? !r.demo : r.demo); });
+    $('#list-count').textContent = list.length + '건';
+    var box = $('#case-list');
+    if (!list.length) { box.innerHTML = '<div class="empty-main">접수 건이 없습니다. <a href="' + C.esc(requestHref()) + '">고객 접수 화면</a>에서 접수를 받아 보세요.</div>'; return; }
+    box.innerHTML = list.map(function (r) {
+      var names = insurerNames(r);
+      var miss = missingDocs(r).length;
+      var active = r.id === selectedId;
+      var badge = r.demo ? '<span class="badge badge--demo">데모</span>' : (r.source === 'remote' ? '<span class="badge badge--remote">원격 접수</span>' : '<span class="badge badge--new">고객 접수</span>');
+      return '<button type="button" class="case-item' + (active ? ' is-active' : '') + '" data-id="' + C.esc(r.id) + '">' +
+        '<div class="case-item__top"><span class="case-item__name">' + C.esc(r.insured ? r.insured.name : '-') + '</span>' + badge +
+        (miss ? '<span class="badge badge--warn">누락 ' + miss + '</span>' : '<span class="badge badge--ok">서류 충족</span>') + '</div>' +
+        '<div class="case-item__meta"><b>' + C.esc(names[0] || '-') + (names.length > 1 ? ' 외 ' + (names.length - 1) + '곳' : '') + '</b> · ' + C.esc((r.claim || {}).cause || '') + ' · ' + C.esc(((r.claim || {}).types || []).join('·')) + '</div>' +
+        '<div class="case-item__foot"><span>' + C.isoToKst(r.createdAt, true) + '</span><span>' + C.esc(String(r.id).replace('CLM-', '')) + '</span></div>' +
+        '</button>';
+    }).join('');
+    $$('#case-list .case-item').forEach(function (el) {
+      el.addEventListener('click', function () { selectedId = el.getAttribute('data-id'); renderList(); renderMain(); });
+    });
+  }
+  $$('#list-filter button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      filter = b.getAttribute('data-filter');
+      $$('#list-filter button').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+      renderList();
+    });
+  });
+  $('#btn-refresh').addEventListener('click', function () { loadRemote(true); });
+
+  /* ================= 필요 서류 / 누락 ================= */
+  function requiredFor(r) { return C.getRequiredDocs(r.insurers || [], (r.claim || {}).cause || '', (r.claim || {}).types || []); }
+  function attachedDocMap(r) {
+    var m = {};
+    (r.attachments || []).forEach(function (a) { var k = C.detectDocKey(a); if (k) (m[k] = m[k] || []).push(a); });
+    return m;
+  }
+  function missingDocs(r) {
+    var req = requiredFor(r).docs; var have = attachedDocMap(r); var chk = rs(r.id).docChecked;
+    return req.filter(function (d) { return !d.auto && !(have[d.key] && have[d.key].length) && !chk[d.key]; });
+  }
+
+  /* ================= 메인 패널 ================= */
+  function renderMain() {
+    var main = $('#rv-main');
+    var r = getRecord(selectedId);
+    if (!r) { main.innerHTML = '<div class="empty-main">왼쪽 목록에서 접수 건을 선택해 주세요.</div>'; return; }
+    var st = rs(r.id);
+    var req = requiredFor(r);
+    var have = attachedDocMap(r);
+    var insNames = insurerNames(r);
+    var claim = r.claim || {}, ins = r.insured || {}, ben = r.beneficiary || {}, acct = r.account || {}, writer = r.writer || {};
+    var benSame = !(ben.different && ben.name);
+    var benName = benSame ? ins.name : ben.name;
+    var cause = claim.cause || '-';
+    var types = claim.types || [];
+
+    var missing = missingDocs(r);
+    var okCount = req.docs.length - missing.length;
+
+    /* ---------- 헤더 ---------- */
+    var sourceBadge = r.demo ? '<span class="badge badge--demo">데모 데이터</span>'
+      : (r.source === 'remote' ? '<span class="badge badge--remote">고객 접수 · 구글 시트</span>' : '<span class="badge badge--new">고객 접수 · 이 브라우저 저장</span>');
+    var head = '<div class="case-head">' +
+      '<div class="case-head__meta"><span class="case-head__id">' + C.esc(r.id) + '</span><span>접수 ' + C.isoToKst(r.createdAt, true) + '</span>' +
+        sourceBadge +
+        '<span class="badge badge--gray">' + C.esc(r.status || '신규') + '</span></div>' +
+      '<div class="case-head__main"><div><h2 class="case-head__name">' + C.esc(ins.name || '-') + ' <small>' + C.esc(cause) + ' · ' + C.esc(types.join(' · ') || '-') + '</small></h2>' +
+        '<div class="case-head__chips">' + ((r.insurers || []).length ? (r.insurers || []).map(function (id) {
+          var i = C.getInsurer(id); if (!i) return '';
+          return '<span class="pill pill--ins">' + C.esc(i.name) + (i.formId ? ' · 자동 기입 ✓' : ' · 공식 양식 합본') + '</span>';
+        }).join('') : (r.insurerNames || []).map(function (n) { return '<span class="pill pill--ins">' + C.esc(n) + '</span>'; }).join('')) + types.map(function (t) { return '<span class="pill pill--type">' + C.esc(t) + '</span>'; }).join('') + '</div></div>' +
+        '<div class="case-head__actions">' +
+          (r.folderUrl ? '<a class="btn btn--ghost btn--sm" href="' + C.esc(r.folderUrl) + '" target="_blank" rel="noopener">드라이브 폴더 열기 ↗</a>' : '') +
+          (r.demo || r.source === 'remote' ? '' : '<button type="button" class="btn btn--ghost btn--sm" id="btn-del-case">이 접수 삭제</button>') +
+          '<a class="btn btn--green-soft btn--sm" href="' + C.esc(requestHref()) + '">+ 새 접수 화면</a>' +
+        '</div></div>' +
+      '<div class="case-head__quick">' +
+        '<div class="quick"><span>진단명 · 사유</span><b>' + C.esc(claim.diagnosis || '-') + '</b></div>' +
+        '<div class="quick"><span>' + (cause === '상해' ? '사고일' : '초진일') + '</span><b>' + C.esc(claim.onsetDate || '-') + '</b></div>' +
+        '<div class="quick"><span>치료 병원</span><b>' + C.esc(claim.hospital || '-') + '</b></div>' +
+        '<div class="quick"><span>수익자</span><b>' + C.esc(benName || '-') + (benSame ? ' (본인)' : ' (' + C.esc(ben.relation || '') + ')') + '</b></div>' +
+      '</div></div>';
+
+    /* ---------- 왼쪽 열: 고객 정보 / 청구 내용 / 계좌·서명 ---------- */
+    var colInfo = '<div class="card"><div class="card__head"><div class="card__no">1</div><div><h2 class="card__title">고객 입력 정보</h2><p class="card__sub">접수 화면에서 고객이 작성한 내용입니다.</p></div></div>' +
+      '<dl class="kvs">' +
+        '<dt>피보험자</dt><dd>' + C.esc(ins.name || '-') + '<small>' + C.esc(ins.birth || '-') + ' · ' + C.esc(ins.phone || '-') + '</small></dd>' +
+        '<dt>수익자</dt><dd>' + (benSame ? '피보험자와 동일' : C.esc(ben.name || '-') + ' (' + C.esc(ben.relation || '-') + ')' + (ben.phone ? '<small>' + C.esc(ben.phone) + '</small>' : '')) + '</dd>' +
+        '<dt>입금 계좌</dt><dd>' + C.esc(acct.bank || '-') + ' <span class="acct-num">' + C.esc(acct.number || '-') + '</span><small>예금주 ' + C.esc(acct.holder || '-') + '</small></dd>' +
+        '<dt>작성자</dt><dd>' + C.esc(writer.name || '-') + ' <small>' + C.esc(writer.relation || '') + '</small></dd>' +
+      '</dl></div>';
+
+    var colClaim = '<div class="card"><div class="card__head"><div class="card__no">2</div><div><h2 class="card__title">청구 내용</h2><p class="card__sub">공식 청구서의 사고유형·진단명·치료경위 칸으로 옮겨 적힙니다.</p></div></div>' +
+      '<dl class="kvs">' +
+        '<dt>청구 원인</dt><dd>' + C.esc(cause) + '</dd>' +
+        '<dt>청구 종류</dt><dd>' + C.esc(types.join(' · ') || '-') + '</dd>' +
+        '<dt>진단명</dt><dd>' + C.esc(claim.diagnosis || '-') + '</dd>' +
+        '<dt>' + (cause === '상해' ? '사고일' : '초진일') + '</dt><dd>' + C.esc(claim.onsetDate || '-') + '</dd>' +
+        '<dt>치료 병원</dt><dd>' + C.esc(claim.hospital || '-') + '</dd>' +
+        '<dt>경위·메모</dt><dd>' + C.esc(claim.text || '-') + '</dd>' +
+      '</dl></div>';
+
+    var sigBlock = '<div class="card"><div class="card__head"><div class="card__no">3</div><div><h2 class="card__title">동의 · 전자서명</h2><p class="card__sub">공식 청구서의 청구인(수익자) 서명란에 그대로 들어갑니다.</p></div></div>' +
+      '<dl class="kvs">' +
+        '<dt>수집·이용 동의</dt><dd>' + (r.consent && r.consent.agreed ? '<span class="badge badge--ok">동의함</span>' : '<span class="badge badge--warn">동의 확인 필요</span>') +
+          '<small>' + C.isoToKst(r.consent && r.consent.at, true) + ' · 프라임에셋 IEUM지사 소속 설계사 김지아</small></dd>' +
+      '</dl>' +
+      '<div class="sig-row"><div class="sig-row__img">' + ((r.signature && r.signature.dataUrl) ? '<img src="' + r.signature.dataUrl + '" alt="고객 전자서명">' : '<span style="color:var(--muted);font-size:12px">서명 없음</span>') + '</div>' +
+        '<div class="sig-row__meta"><b>' + C.esc(writer.name || ins.name || '') + '</b>' + C.esc(writer.relation || '본인') + '<br>서명 ' + C.isoToKst(r.signature && r.signature.at, true) + '</div></div></div>';
+
+    /* ---------- 오른쪽 열: 체크리스트 / 팩스 ---------- */
+    var chkRows = req.docs.map(function (d) {
+      var att = (have[d.key] && have[d.key][0]) || null;
+      var manual = !!st.docChecked[d.key];
+      var checked = d.auto || !!att || manual;
+      var badge = d.auto ? '<span class="badge badge--ok">자동</span>' : (att ? '<span class="badge badge--ok">첨부됨</span>' : (manual ? '<span class="badge badge--gray">확인함</span>' : '<span class="badge badge--warn">누락</span>'));
+      return '<div class="chk-item"><label class="chk-item__box' + (d.auto ? ' is-auto' : '') + '"><input type="checkbox" data-chk="' + C.esc(d.key) + '"' + (checked ? ' checked' : '') + (d.auto ? ' disabled' : '') + '></label>' +
+        '<div class="chk-item__body"><div class="chk-item__label">' + C.esc(d.label) + badge + '</div>' +
+        (d.hint ? '<div class="chk-item__hint">' + C.esc(d.hint) + (att ? ' · ' + C.esc(att.name) : '') + '</div>' : '') + '</div></div>';
+    }).join('');
+    var chkCard = '<div class="card"><div class="card__head"><div class="card__no">4</div><div><h2 class="card__title">서류 누락 체크리스트</h2><p class="card__sub">첨부 서류에서 자동으로 찾고, 확인한 항목은 직접 체크할 수 있습니다.</p></div></div>' +
+      '<div>' + chkRows + '</div>' +
+      (req.notes.length ? '<div class="notice notice--warn" style="margin-top:10px"><b>보험사별 접수 참고</b><ul class="notice__list">' + req.notes.map(function (n) { return '<li>' + C.esc(n) + '</li>'; }).join('') + '</ul></div>' : '') +
+      '<div class="chk-summary"><span>필수 ' + req.docs.length + '종 중 <b>' + okCount + '종</b> 준비</span>' +
+        (missing.length ? '<b class="is-miss">누락 ' + missing.length + '건 — ' + C.esc(missing.map(function (d) { return d.label; }).join(', ')) + '</b>' : '<b>누락 없음 ✓</b>') + '</div></div>';
+
+    var faxCard = renderFaxCard(r);
+
+    /* ---------- 첨부 서류 ---------- */
+    var attGrid = (r.attachments || []).length ? '<div class="att-grid">' + r.attachments.map(function (a, idx) {
+      var thumb = a.kind === 'image'
+        ? '<img src="' + a.dataUrl + '" alt="' + C.esc(a.name) + '">'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M9.5 13h5M9.5 16.5h5"/></svg>';
+      var dt = C.detectDocKey(a);
+      return '<button type="button" class="att-card" data-att="' + idx + '"><span class="att-card__zoomhint">크게 보기</span><span class="att-card__img">' + thumb + '</span>' +
+        '<span class="att-card__body"><span class="att-card__name">' + C.esc(a.name) + '</span>' +
+        '<span class="att-card__meta"><b>' + C.esc(dt || '기타') + '</b> · ' + C.fmtBytes(a.bytes || 0) + (a.kind === 'image' ? ' · ' + a.width + '×' + a.height : ' · PDF') + '</span></span></button>';
+    }).join('') + '</div>' : '<div class="att-empty">첨부된 서류가 없습니다. 고객이 접수 화면에서 올린 서류가 여기에 표시됩니다.</div>';
+    var attCard = '<div class="card"><div class="card__head"><div class="card__no">5</div><div><h2 class="card__title">첨부 서류 <span style="font-size:12px;font-weight:700;color:var(--muted)">' + (r.attachments || []).length + '건</span></h2><p class="card__sub">사진을 누르면 원본 크기로 확대됩니다. 합본 PDF에서는 이 순서대로 뒤에 붙습니다.</p></div></div>' + attGrid + '</div>';
+
+    /* ---------- PDF 합본 ---------- */
+    var pdfCard = renderPdfCard(r);
+
+    main.innerHTML = head +
+      '<div class="rv-grid"><div class="rv-col">' + colInfo + colClaim + sigBlock + '</div><div class="rv-col">' + chkCard + faxCard + '</div></div>' +
+      attCard + pdfCard;
+
+    /* ---------- 이벤트 바인딩 ---------- */
+    $$('#rv-main input[data-chk]').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var k = cb.getAttribute('data-chk');
+        if (cb.checked) st.docChecked[k] = true; else delete st.docChecked[k];
+        renderList(); renderStats(); renderMain();
+      });
+    });
+    $$('#rv-main .att-card').forEach(function (el) {
+      el.addEventListener('click', function () { openLightbox(r, parseInt(el.getAttribute('data-att'), 10)); });
+    });
+    $$('#rv-main [data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () { copyFax(b.getAttribute('data-copy')); });
+    });
+    bindPdfCard(r);
+    var del = $('#btn-del-case');
+    if (del) del.addEventListener('click', function () {
+      if (!window.confirm('이 접수 건을 목록에서 삭제할까요? (이 브라우저에 저장된 접수 데이터)')) return;
+      C.deleteSubmission(r.id);
+      selectedId = null; refreshRecords(); toast('접수 건을 삭제했습니다');
+    });
+  }
+
+  /* ================= 팩스 카드 ================= */
+  function renderFaxCard(r) {
+    var items = (r.insurers || []).map(function (id) {
+      var i = C.getInsurer(id); if (!i) return '';
+      var f = i.fax;
+      var head = '<div class="fax-item__head"><span class="fax-item__name">' + C.esc(i.name) + '<span class="fax-item__kind">' + (i.kind === 'life' ? '생명보험' : '손해보험') + '</span></span>' +
+        (f.status === 'official' ? '<span class="badge badge--ok">공식 번호 확인됨</span>' : '<span class="badge badge--warn">공식 번호 확인 필요</span>') + '</div>';
+      var body = '';
+      if (f.status === 'official') {
+        body += '<div class="fax-nums">' + f.numbers.map(function (n) {
+          return '<div class="fax-num"><span class="fax-num__label">' + C.esc(n.label) + '</span><span class="fax-num__val">' + C.esc(n.value) + '</span>' +
+            '<button type="button" class="btn btn--ghost btn--sm fax-copy" data-copy="' + C.esc(n.value) + '">팩스번호 복사</button></div>';
+        }).join('') + '</div>';
+      } else {
+        body += '<div class="fax-verify"><b>공식 번호 확인 필요</b>' + C.esc(f.note) + (f.hotline ? '<div class="hotline">☎ 고객센터 ' + C.esc(f.hotline) + '</div>' : '') + '</div>';
+      }
+      if (f.status === 'official') {
+        var cond = [];
+        if (f.limit) cond.push(C.esc(f.limit));
+        if (f.note) cond.push(C.esc(f.note));
+        body += '<p class="fax-item__note"><b>접수 조건</b> · ' + cond.join(' · ') + (f.hotline ? ' · ☎ ' + C.esc(f.hotline) : '') + '</p>';
+      }
+      body += '<p class="fax-item__src">출처: ' + C.esc(f.source) + ' · 확인 2026-12-20' + (f.sourceUrl ? ' · <a href="' + C.esc(f.sourceUrl) + '" target="_blank" rel="noopener">공식 안내</a>' : '') + '</p>';
+      return '<div class="fax-item">' + head + body + '</div>';
+    }).join('');
+    if (!items) items = '<div class="att-empty">선택된 보험사가 없어 표시할 팩스번호가 없습니다.</div>';
+    return '<div class="card"><div class="card__head"><div class="card__no">6</div><div><h2 class="card__title">보험사별 공식 청구 팩스번호</h2><p class="card__sub">공식 홈페이지·공식 청구서 양식에서 확인된 번호만 표시했습니다. 확인되지 않은 보험사는 <b>공식 번호 확인 필요</b>로 안내합니다.</p></div></div>' +
+      items +
+      '<div class="fax-howto"><b>팩스 보내는 순서</b> · ① 아래 PDF 합본을 내려받아 확인 → ② [팩스번호 복사]로 번호를 복사해 팩스 전송 → ③ 보낸 뒤 고객센터로 접수 여부 확인(접수번호·담당자 문자 확인)</div></div>';
+  }
+  function copyFax(num) {
+    var text = String(num);
+    function done() { toast('팩스번호 ' + text + ' 를 복사했습니다'); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta);
+        ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta);
+        if (ok) done(); else toast('복사가 막혔습니다. 길게 눌러 복사해 주세요: ' + text);
+      } catch (e) { toast('복사가 막혔습니다. 길게 눌러 복사해 주세요: ' + text); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else fallback();
+  }
+
+  /* ================= PDF 합본 카드 ================= */
+  function renderPdfCard(r) {
+    var st = rs(r.id);
+    var mode = st.pdfMode;
+    var insRows = (r.insurers || []).map(function (id) {
+      var i = C.getInsurer(id); if (!i) return '';
+      var cfg = i.formId ? CFG[i.formId] : null;
+      var form = i.form || {};
+      var pages = (cfg && cfg.pages) || form.pages || 0;
+      var label = cfg ? cfg.fileLabel : (i.name + ' 공식 청구서 PDF · ' + pages + '쪽');
+      var sub = cfg ? cfg.sourceNote : '공식 청구서 PDF 전체 쪽에 고객 첨부 서류를 이어 붙여 합본합니다. 이 보험사는 입력 칸 자동 기입 매핑이 아직 없어 공식 양식 그대로 합본합니다(입력 내용은 접수 카드에서 확인).'; 
+      return '<div class="pdf-ins" data-pdf-ins="' + i.id + '">' +
+        '<div class="pdf-ins__head"><div><div class="pdf-ins__name">' + C.esc(i.name) + '<small>' + C.esc(label) + '</small></div>' +
+          '<div class="pdf-ins__sub">' + C.esc(sub) + '</div></div>' +
+          '<div class="pdf-ins__actions"><span class="pdf-ins__est" data-est="' + i.id + '">계산 중…</span>' +
+            '<button type="button" class="btn btn--primary btn--md" data-gen="' + i.id + '">' + (cfg ? '공식 청구서 자동 기입 PDF 다운로드' : '공식 청구서 합본 PDF 다운로드') + '</button>' +
+            (cfg ? '<button type="button" class="btn btn--ghost btn--sm" data-coord="' + i.id + '">좌표 매핑 프리뷰</button>' : '') +
+          '</div></div>' +
+        '<div class="gen-log" data-log="' + i.id + '"></div></div>';
+    }).join('');
+    if (!insRows) insRows = '<div class="att-empty">선택된 보험사가 없어 생성할 공식 청구서가 없습니다.</div>';
+
+    return '<div class="card" id="pdf-card"><div class="card__head"><div class="card__no">7</div><div><h2 class="card__title">보험사 공식 청구서 자동 기입 · PDF 합본</h2>' +
+      '<p class="card__sub">보험사별 공식 청구서 PDF를 필요할 때만 불러와(32개사 전체 탑재) 1쪽에 입력값·서명을 자동 기입하거나 1~끝쪽 그대로 두고, 뒤에 첨부 서류를 합본합니다. (브라우저 안에서 pdf-lib 처리)</p></div></div>' +
+      '<div class="pdf-top"><div class="mode-switch" role="radiogroup" aria-label="PDF 용량 모드">' +
+        '<label><input type="radio" name="pdf-mode" value="color"' + (mode === 'color' ? ' checked' : '') + '>표준 컬러 경량 PDF<small>첨부 A4 150dpi JPEG · 장당 ~180KB</small></label>' +
+        '<label><input type="radio" name="pdf-mode" value="gray"' + (mode === 'gray' ? ' checked' : '') + '>팩스용 흑백 초경량 PDF<small>그레이스케일 + 대비 보정 · 장당 ~80KB</small></label>' +
+      '</div></div>' +
+      '<div class="pdf-est"><span class="pdf-est__main" id="pdf-est-main">합본 예상 용량 계산 중…</span><span class="pdf-est__note" id="pdf-est-note"></span></div>' +
+      insRows +
+      '<div class="pdf-foot"><button type="button" class="btn btn--green-soft btn--md" id="btn-save-each">첨부 사진 장별로 따로 저장</button>' +
+        '<button type="button" class="btn btn--gold btn--md" id="btn-save-all" style="background:var(--gold-tint);border:1px solid var(--bd-gold);color:var(--gold-ink)">보험사별 PDF 한 번에 저장</button>' +
+        '<span class="pdf-note">파일명: 보험금청구_[보험사]_[이름]_[날짜].pdf · 합본은 공식 양식 전체 쪽 + 첨부 서류 순서</span></div></div>';
+  }
+
+  function bindPdfCard(r) {
+    var st = rs(r.id);
+    $$('#pdf-card input[name="pdf-mode"]').forEach(function (rb) {
+      rb.addEventListener('change', function () {
+        if (!rb.checked) return;
+        st.pdfMode = rb.value;
+        updateEstimates(r); renderPdfLogsClear(r);
+      });
+    });
+    $$('#pdf-card [data-coord]').forEach(function (b) {
+      b.addEventListener('click', function () { openCoordPreview(r, b.getAttribute('data-coord')); });
+    });
+    $$('#pdf-card [data-gen]').forEach(function (b) {
+      b.addEventListener('click', function () { generateInsurerPdf(r, b.getAttribute('data-gen')).catch(function (e) { toast('PDF 생성 실패: ' + e.message); console.error(e); }); });
+    });
+    var each = $('#btn-save-each'); if (each) each.addEventListener('click', function () { saveAttachmentsSeparately(r).catch(function (e) { toast('저장 실패: ' + e.message); console.error(e); }); });
+    var all = $('#btn-save-all'); if (all) all.addEventListener('click', function () { saveAllInsurerPdfs(r).catch(function (e) { toast('PDF 생성 실패: ' + e.message); console.error(e); }); });
+
+    updateEstimates(r);
+  }
+  function renderPdfLogsClear(r) { /* 로그는 유지하고 예상치만 갱신 */ }
+
+  /* ================= 첨부 이미지 전처리 (컬러 원본 / 흑백 대비 보정) ================= */
+  function prepareAttachment(att, mode) {
+    var key = att.id + '|' + mode;
+    if (preparedCache[key]) return Promise.resolve(preparedCache[key]);
+    if (att.kind === 'pdf') {
+      if (!att.dataUrl) {
+        var skip = { kind: 'pdf-skip', size: 0 };
+        preparedCache[key] = skip; return Promise.resolve(skip);
+      }
+      var p = C.dataURLToBytes(att.dataUrl).bytes;
+      var res = { kind: 'pdf', bytes: p, size: p.length };
+      preparedCache[key] = res; return Promise.resolve(res);
+    }
+    if (mode === 'color') {
+      var r = { kind: 'image', bytes: C.dataURLToBytes(att.dataUrl).bytes, dataUrl: att.dataUrl, mime: 'image/jpeg', size: att.bytes || C.dataURLBytes(att.dataUrl) };
+      preparedCache[key] = r; return Promise.resolve(r);
+    }
+    // gray: 그레이스케일 + 대비 보정, 1200px폭 JPEG q0.58
+    return C.loadImage(att.dataUrl).then(function (img) {
+      var maxW = 1200, maxH = 1697;
+      var ratio = Math.min(1, maxW / img.naturalWidth, maxH / img.naturalHeight);
+      var w = Math.round(img.naturalWidth * ratio), h = Math.round(img.naturalHeight * ratio);
+      var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      var ctx = cv.getContext('2d'); ctx.drawImage(img, 0, 0, w, h);
+      var id = ctx.getImageData(0, 0, w, h), d = id.data;
+      var contrast = 1.55, brightness = 16;
+      for (var i = 0; i < d.length; i += 4) {
+        var lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        var out = (lum - 128) * contrast + 128 + brightness;
+        out = out < 0 ? 0 : (out > 255 ? 255 : out);
+        // 옅은 배경(종이)은 흰색으로 살짝 밀어 팩스 잉크를 아낀다
+        if (out > 236) out = 255;
+        d[i] = d[i + 1] = d[i + 2] = out;
+      }
+      ctx.putImageData(id, 0, 0);
+      var durl = cv.toDataURL('image/jpeg', 0.58);
+      var outBytes = C.dataURLToBytes(durl).bytes;
+      var r2 = { kind: 'image', bytes: outBytes, dataUrl: durl, mime: 'image/jpeg', size: outBytes.length };
+      preparedCache[key] = r2; return r2;
+    });
+  }
+  function prepareAll(r, mode) {
+    var atts = r.attachments || [];
+    return Promise.all(atts.map(function (a) { return prepareAttachment(a, mode); }));
+  }
+
+  /* ================= 용량·쪽수 예상 ================= */
+  var estimateToken = 0;
+  function updateEstimates(r) {
+    var st = rs(r.id); var mode = st.pdfMode; var token = ++estimateToken;
+    prepareAll(r, mode).then(function (preps) {
+      if (token !== estimateToken) return;
+      var attBytes = preps.reduce(function (s, p) { return s + (p.size || 0); }, 0);
+      var attImages = preps.filter(function (p) { return p.kind === 'image'; }).length;
+      var attPdfs = preps.filter(function (p) { return p.kind === 'pdf'; }).length;
+      var skippedPdfs = preps.filter(function (p) { return p.kind === 'pdf-skip'; }).length;
+      var totalPages = 0, perIns = [];
+      (r.insurers || []).forEach(function (id) {
+        var i = C.getInsurer(id); if (!i) return;
+        var cfg = i.formId ? CFG[i.formId] : null;
+        var form = i.form || {};
+        var formBytes = (form.bytes || 0);
+        var formPages = (cfg && cfg.pages) || form.pages || 0;
+        var bytes = formBytes + attBytes;
+        var pages = formPages + attImages + attPdfs;
+        perIns.push({ id: id, name: i.name, bytes: bytes, pages: pages, mapped: !!cfg });
+        totalPages += pages;
+      });
+      var maxBytes = perIns.reduce(function (m, x) { return Math.max(m, x.bytes); }, 0);
+      var maxPages = perIns.reduce(function (m, x) { return Math.max(m, x.pages); }, 0);
+      var safety = maxBytes <= 2 * 1024 * 1024 ? '모바일팩스 안전' : (maxBytes <= 5 * 1024 * 1024 ? '전송 여유' : '용량 큼 · 흑백 모드 권장');
+      var main = $('#pdf-est-main'); if (!main) return;
+      if (!perIns.length) { main.textContent = '보험사를 선택해 주세요'; return; }
+      main.innerHTML = '보험사별 합본 최대 <span>총 ' + maxPages + '쪽 · 약 ' + C.fmtMB(maxBytes) + '</span> (' + safety + ')';
+      $('#pdf-est-note').textContent = '공식 양식 원본 + ' + (mode === 'color' ? '컬러 경량(150dpi)' : '흑백 초경량(대비 보정)') + ' 첨부 ' + (r.attachments || []).length + '건 기준 · 보험사마다 1개 파일' + (skippedPdfs ? ' · 원격 PDF 첨부 ' + skippedPdfs + '건은 드라이브에서 확인' : '');
+      $$('#pdf-card [data-est]').forEach(function (el) {
+        var id = el.getAttribute('data-est');
+        var p = perIns.filter(function (x) { return x.id === id; })[0];
+        if (!p) { el.textContent = '-'; return; }
+        el.textContent = '총 ' + p.pages + '쪽 · 약 ' + C.fmtMB(p.bytes);
+      });
+    });
+  }
+
+  /* ================= 텍스트 → PNG (한글 폰트는 브라우저 캔버스로 렌더) ================= */
+  var FONT_STACK = '"Noto Sans CJK KR","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+  function b64ToBytes(b64) {
+    var bin = atob(b64), len = bin.length, out = new Uint8Array(len);
+    for (var i = 0; i < len; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function wrapLines(ctx, text, maxW, maxLines) {
+    var out = [], line = '';
+    var chars = Array.from(String(text));
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i];
+      if (ch === '\n') { out.push(line); line = ''; continue; }
+      var t = line + ch;
+      if (ctx.measureText(t).width > maxW && line) {
+        out.push(line); line = (ch === ' ' ? '' : ch);
+      } else line = t;
+    }
+    if (line) out.push(line);
+    if (out.length > maxLines) {
+      out = out.slice(0, maxLines);
+      var last = out[maxLines - 1];
+      while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+      out[maxLines - 1] = last + '…';
+    }
+    return out;
+  }
+  function renderFieldPng(text, f) {
+    var scale = 4;
+    var cv = document.createElement('canvas');
+    cv.width = Math.max(8, Math.round(f.w * scale)); cv.height = Math.max(8, Math.round(f.h * scale));
+    var ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = '#11201c';
+    ctx.textBaseline = 'middle';
+    var fs = (f.fs || 9.5) * scale;
+    var weight = f.weight || 600;
+    var maxW = cv.width - 2;
+    ctx.font = weight + ' ' + fs + 'px ' + FONT_STACK;
+    // 한 줄 필드인데 넘치면 글자 크기를 줄인다
+    if (!f.lines || f.lines <= 1) {
+      while (ctx.measureText(text).width > maxW && fs > 6 * scale) { fs -= scale * 0.4; ctx.font = weight + ' ' + fs + 'px ' + FONT_STACK; }
+    }
+    ctx.textAlign = f.align || 'left';
+    var x = ctx.textAlign === 'center' ? cv.width / 2 : (ctx.textAlign === 'right' ? cv.width - 1 : 1);
+    if (f.lines && f.lines > 1) {
+      var lines = wrapLines(ctx, text, maxW, f.lines);
+      var lh = fs * 1.2;
+      var total = lines.length * lh;
+      var y0 = Math.max(lh / 2, (cv.height - total) / 2 + lh / 2);
+      if (lines.length >= f.lines && total > cv.height) { lh = cv.height / lines.length; y0 = lh / 2; }
+      ctx.textAlign = 'left'; x = 1;
+      lines.forEach(function (ln, i) { ctx.fillText(ln, x, y0 + i * lh); });
+    } else {
+      ctx.fillText(text, x, cv.height / 2 + 1);
+    }
+    var durl = cv.toDataURL('image/png');
+    return C.dataURLToBytes(durl).bytes;
+  }
+  function tickPng() {
+    var cv = document.createElement('canvas'); cv.width = 96; cv.height = 96;
+    var ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, 96, 96);
+    ctx.strokeStyle = '#173a8f'; ctx.lineWidth = 11; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(14, 52); ctx.lineTo(38, 78); ctx.lineTo(84, 18); ctx.stroke();
+    return C.dataURLToBytes(cv.toDataURL('image/png')).bytes;
+  }
+  function transparentSignaturePng(dataUrl) {
+    return C.loadImage(dataUrl).then(function (img) {
+      var cv = document.createElement('canvas'); cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+      var ctx = cv.getContext('2d'); ctx.drawImage(img, 0, 0);
+      var id = ctx.getImageData(0, 0, cv.width, cv.height), d = id.data;
+      for (var i = 0; i < d.length; i += 4) {
+        var lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        var a = (235 - lum) * 3.2; if (a < 0) a = 0; if (a > 255) a = 255;
+        d[i] = 18; d[i + 1] = 28; d[i + 2] = 24; d[i + 3] = a;
+      }
+      ctx.putImageData(id, 0, 0);
+      return { bytes: C.dataURLToBytes(cv.toDataURL('image/png')).bytes, w: cv.width, h: cv.height };
+    });
+  }
+
+  /* ================= 보험사별 공식 청구서 PDF 생성 ================= */
+  function setLog(r, insurerId, html) { var el = $('#pdf-card [data-log="' + insurerId + '"]'); if (el) el.innerHTML = html; }
+  function safeFile(s) { return String(s || '').replace(/[\\/:*?"<>|\s]+/g, '_'); }
+
+  function appendAttachments(pdfDoc, r, mode) {
+    var PDFDocument = window.PDFLib.PDFDocument;
+    var A4 = [595.28, 841.89];
+    var added = 0;
+    return prepareAll(r, mode).then(function (preps) {
+      var p = Promise.resolve();
+      (r.attachments || []).forEach(function (att, idx) {
+        p = p.then(function () {
+          var prep = preps[idx];
+          if (!prep || prep.kind === 'pdf-skip') return;
+          if (prep.kind === 'image') {
+            var imgP = /^image\/png/.test(att.dataUrl) ? pdfDoc.embedPng(prep.bytes) : pdfDoc.embedJpg(prep.bytes);
+            return imgP.then(function (img) {
+              var page = pdfDoc.addPage(A4);
+              var margin = 18;
+              var availW = A4[0] - margin * 2, availH = A4[1] - margin * 2;
+              var scale = Math.min(availW / img.width, availH / img.height);
+              var dw = img.width * scale, dh = img.height * scale;
+              page.drawImage(img, { x: (A4[0] - dw) / 2, y: (A4[1] - dh) / 2, width: dw, height: dh });
+              added++;
+            });
+          }
+          // PDF 첨부 → 원문 쪽 그대로 복사
+          return PDFDocument.load(prep.bytes, { ignoreEncryption: true }).then(function (src) {
+            return pdfDoc.copyPages(src, src.getPageIndices()).then(function (pages) { pages.forEach(function (pg) { pdfDoc.addPage(pg); }); added++; });
+          }).catch(function (e) { console.warn('PDF 첨부를 합치지 못했습니다: ' + att.name, e); });
+        });
+      });
+      return p.then(function () { return added; });
+    });
+  }
+
+  /* 공식 청구서 PDF는 필요할 때만 fetch('./claim-forms/XX.pdf') 로 불러온다(32개사).
+     로컬 file:// 또는 fetch 실패 시에는 내장본(3종)이 있으면 그걸로 폴백. */
+  function loadOfficialFormBytes(ins, cfg) {
+    if (formBytesCache[ins.id]) return Promise.resolve(formBytesCache[ins.id]);
+    var embeddedB64 = (cfg && window.CLAIM_FORM_PDFS && window.CLAIM_FORM_PDFS[cfg.id]) ? window.CLAIM_FORM_PDFS[cfg.id] : null;
+    function useEmbedded() {
+      if (!embeddedB64) return null;
+      var b = b64ToBytes(embeddedB64);
+      formBytesCache[ins.id] = b;
+      return b;
+    }
+    if (String(location.protocol || '') === 'file:') {
+      var b0 = useEmbedded();
+      if (b0) return Promise.resolve(b0);
+      return Promise.reject(new Error(ins.name + ' 공식 청구서 PDF는 웹(라이브)에서만 불러올 수 있습니다.'));
+    }
+    var url = window.officialFormUrl(ins);
+    return fetch(url, { cache: 'force-cache' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.arrayBuffer();
+    }).then(function (buf) {
+      var bytes = new Uint8Array(buf);
+      formBytesCache[ins.id] = bytes;
+      return bytes;
+    }).catch(function (err) {
+      var b = useEmbedded();
+      if (b) return b;
+      throw new Error(ins.name + ' 공식 양식 PDF를 불러오지 못했습니다 (' + ((err && err.message) || err) + ')');
+    });
+  }
+
+  function buildFormPdf(r, insurerId, mode) {
+    var PDFDocument = window.PDFLib.PDFDocument;
+    var ins = C.getInsurer(insurerId);
+    if (!ins) return Promise.reject(new Error('보험사 정보를 찾을 수 없습니다: ' + insurerId));
+    var cfg = ins.formId ? CFG[ins.formId] : null;
+    var log = function (m) { setLog(r, insurerId, m); };
+
+    log('<span class="loading-dot"></span> ' + ins.name + ' 공식 청구서 PDF를 불러오는 중…');
+    return loadOfficialFormBytes(ins, cfg).then(function (formBytes) {
+      return PDFDocument.load(formBytes, { ignoreEncryption: true, updateMetadata: false });
+    }).then(function (pdfDoc) {
+      var formPages = pdfDoc.getPageCount();
+      var filled = 0;
+      var addedAtts = 0;
+      var seq = Promise.resolve();
+
+      if (cfg) {
+        log('<span class="loading-dot"></span> ' + ins.name + ' 공식 양식(' + cfg.fileLabel + ') 1쪽에 입력값을 기입하는 중…');
+        var page = pdfDoc.getPage(0);
+        var size = page.getSize(); var pH = size.height;
+        var values = window.resolveFormValues(r, cfg.id);
+        // 1) 글자 필드
+        cfg.fields.forEach(function (f) {
+          seq = seq.then(function () {
+            if (f.when && !window.evalTickWhen(f.when, r, values)) return;
+            var text = String(values[f.k] == null ? '' : values[f.k]).trim();
+            if (!text) return;
+            var png = renderFieldPng(text, f);
+            return pdfDoc.embedPng(png).then(function (img) {
+              page.drawImage(img, { x: f.x, y: pH - f.y - f.h, width: f.w, height: f.h });
+              filled++;
+            });
+          });
+        });
+        // 2) 체크 표시
+        var tick = null;
+        seq = seq.then(function () { return pdfDoc.embedPng(tickPng()).then(function (img) { tick = img; }); });
+        cfg.ticks.forEach(function (t) {
+          seq = seq.then(function () {
+            if (!window.evalTickWhen(t.when, r, values)) return;
+            var sz = 10.5;
+            page.drawImage(tick, { x: t.x - sz / 2, y: pH - (t.y - sz / 2) - sz, width: sz, height: sz });
+            filled++;
+          });
+        });
+        // 3) 서명
+        seq = seq.then(function () {
+          if (!(r.signature && r.signature.dataUrl)) return;
+          return transparentSignaturePng(r.signature.dataUrl).then(function (sig) {
+            return pdfDoc.embedPng(sig.bytes).then(function (img) {
+              var box = cfg.signature;
+              var sc = Math.min(box.w / sig.w, box.h / sig.h);
+              var dw = sig.w * sc, dh = sig.h * sc;
+              var dx = box.x + (box.w - dw) / 2, dyTop = box.y + (box.h - dh);
+              page.drawImage(img, { x: dx, y: pH - dyTop - dh, width: dw, height: dh });
+            });
+          });
+        });
+        seq = seq.then(function () { log('<span class="loading-dot"></span> 공식 양식 기입 완료(' + filled + '개 칸 + 서명) · 첨부 서류를 뒤에 합치는 중…'); });
+      } else {
+        seq = seq.then(function () { log('<span class="loading-dot"></span> ' + ins.name + ' 공식 청구서 ' + formPages + '쪽 · 첨부 서류를 뒤에 합치는 중…'); });
+      }
+
+      seq = seq.then(function () { return appendAttachments(pdfDoc, r, mode).then(function (n) { addedAtts = n; }); });
+      return seq.then(function () {
+        pdfDoc.setTitle('보험금청구서_' + ins.name + '_' + (r.insured ? r.insured.name : ''));
+        pdfDoc.setProducer('지킴컨설팅 Claim Desk');
+        pdfDoc.setCreationDate(new Date());
+        return pdfDoc.save();
+      }).then(function (out) {
+        var attTotal = (r.attachments || []).length;
+        var skipped = Math.max(0, attTotal - addedAtts);
+        var attNote = '첨부 ' + addedAtts + '건' + (skipped ? ' (원격 PDF ' + skipped + '건은 드라이브에서 확인)' : '');
+        if (cfg) log('✓ ' + ins.name + ' 공식 양식 ' + formPages + '쪽에 ' + filled + '개 칸(서명 포함)을 기입하고 ' + attNote + '을 합쳤습니다 · ' + C.fmtBytes(out.length));
+        else log('✓ ' + ins.name + ' 공식 청구서 ' + formPages + '쪽 + ' + attNote + '을 합본했습니다 · ' + C.fmtBytes(out.length) + ' · 좌표 자동 기입 매핑은 추후 추가 시 자동 활성' + '화');
+        return out;
+      });
+    });
+  }
+
+  function downloadBytes(bytes, filename, mime) {
+    var blob = new Blob([bytes], { type: mime || 'application/octet-stream' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { try { a.remove(); URL.revokeObjectURL(url); } catch (e) {} }, 5000);
+  }
+  function pdfFileName(r, insurerId) {
+    var ins = C.getInsurer(insurerId);
+    var d = new Date(r.createdAt || Date.now());
+    var ds = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+    return '보험금청구_' + safeFile(ins ? ins.name : insurerId) + '_' + safeFile(r.insured ? r.insured.name : '') + '_' + ds + '.pdf';
+  }
+
+  function generateInsurerPdf(r, insurerId, opts) {
+    opts = opts || {};
+    if (generating) { toast('PDF를 만드는 중입니다…'); return Promise.reject(new Error('busy')); }
+    generating = true;
+    var st = rs(r.id);
+    return buildFormPdf(r, insurerId, st.pdfMode).then(function (bytes) {
+      generating = false;
+      if (!opts.noDownload) {
+        downloadBytes(bytes, pdfFileName(r, insurerId), 'application/pdf');
+        toast(C.getInsurer(insurerId).name + ' 공식 청구서 PDF를 내려받았습니다');
+      }
+      return bytes;
+    }).catch(function (e) {
+      generating = false;
+      setLog(r, insurerId, '<span style="color:var(--danger);font-weight:700">PDF를 만들지 못했습니다: ' + C.esc(e.message || e) + '</span>');
+      throw e;
+    });
+  }
+
+  function saveAllInsurerPdfs(r) {
+    var ids = (r.insurers || []).slice();
+    var i = 0;
+    function next() {
+      if (i >= ids.length) { toast('보험사별 PDF 저장을 마쳤습니다'); return Promise.resolve(); }
+      var id = ids[i++];
+      var ins = C.getInsurer(id);
+      if (!ins) { return wait(100).then(next); }
+      return generateInsurerPdf(r, id, { noDownload: false }).then(function () { return wait(500); }).then(next);
+    }
+    return next();
+  }
+  function wait(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+
+  function saveAttachmentsSeparately(r) {
+    var atts = r.attachments || [];
+    if (!atts.length) { toast('저장할 첨부 서류가 없습니다'); return Promise.resolve(); }
+    var mode = rs(r.id).pdfMode;
+    toast('첨부 사진을 장별로 저장합니다 (' + atts.length + '건)');
+    var i = 0, saved = 0;
+    function next() {
+      if (i >= atts.length) { toast('첨부 서류 ' + saved + '건을 따로 저장했습니다'); return Promise.resolve(); }
+      var att = atts[i];
+      var num = ('0' + (i + 1)).slice(-2);
+      var dt = C.detectDocKey(att) || '서류';
+      return prepareAttachment(att, mode).then(function (prep) {
+        if (prep.kind === 'pdf-skip') {
+          i++; return wait(60).then(next);
+        }
+        saved++;
+        if (prep.kind === 'pdf') {
+          downloadBytes(prep.bytes, '첨부' + num + '_' + safeFile(dt) + '_' + safeFile(att.name), 'application/pdf');
+        } else {
+          var ext = mode === 'gray' ? '.jpg' : (/png/.test(att.mime || '') ? '.png' : '.jpg');
+          var base = String(att.name || '첨부').replace(/\.[^.]+$/, '');
+          downloadBytes(prep.bytes, '첨부' + num + '_' + safeFile(dt) + '_' + safeFile(base) + (mode === 'gray' ? '_흑백' : '') + ext, prep.mime || 'image/jpeg');
+        }
+        i++;
+        return wait(320).then(next);
+      });
+    }
+    return next();
+  }
+
+  /* ================= 좌표 매핑 프리뷰 ================= */
+  function openCoordPreview(r, insurerId) {
+    var ins = C.getInsurer(insurerId); var cfg = ins && ins.formId ? CFG[ins.formId] : null;
+    if (!cfg) { toast('이 보험사는 좌표 매핑이 등록되지 않았습니다'); return; }
+    var values = window.resolveFormValues(r, cfg.id);
+    var marks = [], rows = [], no = 0;
+    cfg.fields.forEach(function (f) {
+      if (f.when && !window.evalTickWhen(f.when, r, values)) return;
+      var val = String(values[f.k] == null ? '' : values[f.k]).trim();
+      if (!val) return;
+      no++;
+      marks.push('<div class="coord-mk" style="left:' + (f.x / cfg.pageW * 100).toFixed(3) + '%;top:' + (f.y / cfg.pageH * 100).toFixed(3) + '%;width:' + (f.w / cfg.pageW * 100).toFixed(3) + '%;height:' + (f.h / cfg.pageH * 100).toFixed(3) + '%"><span>' + no + '</span></div>');
+      rows.push({ no: no, label: f.label, val: val, x: f.x, y: f.y, w: f.w, h: f.h, fs: f.fs });
+    });
+    cfg.ticks.forEach(function (t) {
+      if (!window.evalTickWhen(t.when, r, values)) return;
+      no++;
+      marks.push('<div class="coord-mk coord-mk--tick" style="left:' + ((t.x - 4.5) / cfg.pageW * 100).toFixed(3) + '%;top:' + ((t.y - 4.5) / cfg.pageH * 100).toFixed(3) + '%;width:' + (9 / cfg.pageW * 100).toFixed(3) + '%;height:' + (9 / cfg.pageH * 100).toFixed(3) + '%"></div>');
+      rows.push({ no: no, label: '체크 · ' + t.label, val: '✓', x: t.x, y: t.y, w: 9, h: 9, tick: true });
+    });
+    if (r.signature && r.signature.dataUrl) {
+      var b = cfg.signature;
+      marks.push('<div class="coord-mk coord-mk--sig" style="left:' + (b.x / cfg.pageW * 100).toFixed(3) + '%;top:' + (b.y / cfg.pageH * 100).toFixed(3) + '%;width:' + (b.w / cfg.pageW * 100).toFixed(3) + '%;height:' + (b.h / cfg.pageH * 100).toFixed(3) + '%"><span>서명</span></div>');
+      rows.push({ no: '서명', label: b.label, val: '전자서명 이미지', x: b.x, y: b.y, w: b.w, h: b.h, tick: false, sig: true });
+    }
+    var table = rows.map(function (x) {
+      return '<tr><td>' + C.esc(x.no) + '</td><td>' + C.esc(x.label) + '</td><td>' + C.esc(x.val) + '</td><td style="white-space:nowrap;color:var(--muted);font-weight:600">' + Math.round(x.x) + ', ' + Math.round(x.y) + '</td></tr>';
+    }).join('');
+    var previewUrl = cfg.previewFile ? window.claimPreviewUrl(cfg) : '';
+    var stageHtml = previewUrl
+      ? '<div class="coord-stage"><img src="' + C.esc(previewUrl) + '" alt="' + C.esc(ins.name) + ' 공식 청구서 1쪽"><div>' + marks.join('') + '</div></div>'
+      : '<div class="att-empty">' + C.esc(ins.name) + ' 1쪽 미리보기 이미지가 아직 없습니다. (좌표 데이터는 등록됨)</div>';
+    $('#coord-title').textContent = ins.name + ' 공식 청구서 — 좌표 매핑 프리뷰';
+    $('#coord-body').innerHTML = '<div class="coord-wrap"><div>' + stageHtml +
+      '<div class="coord-meta">' + C.esc(cfg.sourceNote) + '<br>원본 양식: ' + C.esc(cfg.fileLabel) + ' · 페이지 ' + cfg.pageW + '×' + cfg.pageH + 'pt (A4) · PDF 1쪽(인덱스 0)에 덧그림.</div></div>' +
+      '<div><div class="coord-list"><table><thead><tr><th>#</th><th>입력 칸</th><th>기입 값</th><th>x, y</th></tr></thead><tbody>' + table + '</tbody></table></div>' +
+      '<div class="coord-meta">초록 상자 = 글자 필드(값이 있는 것만) · 파랑 ✓ = 체크 표시 · 빨강 = 전자서명 이미지. 상자는 PDF 좌표(pt, 왼쪽 위 기준) 그대로 계산한 위치입니다.</div></div></div>';
+    $('#coord-foot').textContent = '입력 칸 ' + rows.length + '곳 매핑 · 양식 출처: ' + cfg.sourceUrl;
+    openModal('#coord-modal');
+  }
+
+  /* ================= 라이트박스 ================= */
+  var lbState = { r: null, idx: 0 };
+  function openLightbox(r, idx) {
+    lbState.r = r; lbState.idx = idx;
+    renderLightbox();
+    openModal('#lightbox');
+  }
+  function renderLightbox() {
+    var r = lbState.r, atts = (r && r.attachments) || []; var att = atts[lbState.idx]; if (!att) return;
+    $('#lb-title').textContent = att.name;
+    var body = $('#lb-body');
+    if (att.kind === 'image') {
+      body.innerHTML = '<div class="lb-stage">' +
+        (atts.length > 1 ? '<button type="button" class="lb-nav lb-nav--prev" id="lb-prev" aria-label="이전">‹</button>' : '') +
+        '<img src="' + att.dataUrl + '" alt="' + C.esc(att.name) + '">' +
+        (atts.length > 1 ? '<button type="button" class="lb-nav lb-nav--next" id="lb-next" aria-label="다음">›</button>' : '') + '</div>';
+    } else {
+      body.innerHTML = '<div style="color:#dfe9e4;text-align:center;padding:30px 10px"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.6" style="margin:0 auto 10px"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg><div style="font-weight:700">PDF 첨부 파일 · ' + C.fmtBytes(att.bytes || 0) + '</div><div style="font-size:12px;opacity:.7;margin-top:4px">PDF는 합본 뒤에 원문 그대로 붙습니다. [첨부 사진 장별로 따로 저장]으로 원본을 내려받을 수 있습니다.</div></div>';
+    }
+    var dt = C.detectDocKey(att);
+    $('#lb-meta').textContent = (dt || '기타') + ' · ' + C.fmtBytes(att.bytes || 0) + (att.kind === 'image' ? ' · ' + att.width + '×' + att.height + 'px' : ' · PDF');
+    $('#lb-count').textContent = (lbState.idx + 1) + ' / ' + atts.length;
+    var p = $('#lb-prev'), n = $('#lb-next');
+    if (p) p.addEventListener('click', function () { lbState.idx = (lbState.idx - 1 + atts.length) % atts.length; renderLightbox(); });
+    if (n) n.addEventListener('click', function () { lbState.idx = (lbState.idx + 1) % atts.length; renderLightbox(); });
+  }
+
+  /* ================= 모달 공통 ================= */
+  function openModal(sel) { $(sel).hidden = false; document.body.style.overflow = 'hidden'; }
+  function closeModals() {
+    ['#lightbox', '#coord-modal'].forEach(function (s) { var m = $(s); if (m) m.hidden = true; });
+    document.body.style.overflow = '';
+  }
+  $$('.modal [data-close]').forEach(function (el) { el.addEventListener('click', closeModals); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeModals();
+    if (!$('#lightbox').hidden && e.key === 'ArrowLeft') { var p = $('#lb-prev'); if (p) p.click(); }
+    if (!$('#lightbox').hidden && e.key === 'ArrowRight') { var n = $('#lb-next'); if (n) n.click(); }
+  });
+
+  /* ================= 잠금 (4자리 코드 0905) ================= */
+  var LOCK_KEY = 'jikim_claim_review_unlocked';
+  var lockEl = $('#lock-screen'), appEl = $('#app'), lockCard = $('#lock-card'), lockCode = $('#lock-code'), lockMsg = $('#lock-msg');
+
+  function isSessionUnlocked() { try { return sessionStorage.getItem(LOCK_KEY) === '1'; } catch (e) { return false; } }
+  function setSessionUnlocked(on) {
+    try { if (on) sessionStorage.setItem(LOCK_KEY, '1'); else sessionStorage.removeItem(LOCK_KEY); } catch (e) {}
+  }
+  function focusLockCode() { setTimeout(function () { try { lockCode.focus(); } catch (e) {} }, 60); }
+
+  function showLock() {
+    records = []; selectedId = null; reviewState = {}; preparedCache = {}; formBytesCache = {};
+    remoteClaims = []; remoteStatus = 'idle'; remoteUpdatedAt = null; appStarted = false;
+    closeModals();
+    ['#case-list', '#rv-main', '#rv-stats'].forEach(function (s) { var el = $(s); if (el) el.innerHTML = ''; });
+    var lc = $('#list-count'); if (lc) lc.textContent = '';
+    if (lockCode) lockCode.value = '';
+    if (lockMsg) lockMsg.hidden = true;
+    appEl.hidden = true; lockEl.hidden = false;
+    focusLockCode();
+  }
+  function startApp() {
+    refreshRecords();
+    loadRemote(false);
+  }
+  function unlockApp() {
+    lockEl.hidden = true; appEl.hidden = false;
+    var lk = $('#link-request'); if (lk) lk.setAttribute('href', requestHref());
+    startApp();
+  }
+  function tryUnlock(code) {
+    if (String(code) === String(C.CLAIM_PASS)) {
+      setSessionUnlocked(true);
+      if (lockMsg) lockMsg.hidden = true;
+      if (lockCode) lockCode.value = '';
+      unlockApp();
+      return true;
+    }
+    if (lockMsg) { lockMsg.textContent = '잠금 코드가 맞지 않습니다. 다시 입력해 주세요.'; lockMsg.hidden = false; }
+    if (lockCode) lockCode.value = '';
+    if (lockCard) { lockCard.classList.remove('is-shake'); void lockCard.offsetWidth; lockCard.classList.add('is-shake'); }
+    focusLockCode();
+    return false;
+  }
+  function lockNow() {
+    setSessionUnlocked(false);
+    showLock();
+  }
+
+  $('#lock-form').addEventListener('submit', function (e) { e.preventDefault(); tryUnlock(lockCode.value); });
+  lockCode.addEventListener('input', function (e) {
+    var v = String(e.target.value || '').replace(/[^0-9]/g, '').slice(0, 4);
+    e.target.value = v;
+    if (v.length === 4) tryUnlock(v);
+  });
+  $('#btn-lock').addEventListener('click', function () { lockNow(); });
+
+  /* ================= 시작 ================= */
+  $('#link-request').setAttribute('href', requestHref());
+  if (isSessionUnlocked()) {
+    lockEl.hidden = true; appEl.hidden = false;
+    startApp();
+  } else {
+    showLock();
+  }
+
+  // 외부에서 테스트/검증 스크립트가 접근할 수 있는 핸들
+  window.ClaimReview = {
+    reload: refreshRecords,
+    select: function (id) { selectedId = id; renderList(); renderMain(); },
+    getRecords: function () { return records; },
+    refreshRemote: function () { return loadRemote(false); },
+    lock: lockNow,
+    isUnlocked: function () { return !appEl.hidden; },
+    buildPdfBytes: function (r, insurerId, mode) { var old = rs(r.id).pdfMode; rs(r.id).pdfMode = mode || old; return buildFormPdf(r, insurerId, rs(r.id).pdfMode).finally(function () { rs(r.id).pdfMode = old; }); }
+  };
+})();
+</script>
+</body>
+</html>
