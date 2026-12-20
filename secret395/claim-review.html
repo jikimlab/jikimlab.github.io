@@ -784,7 +784,7 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     if (!insRows) insRows = '<div class="att-empty">선택된 보험사가 없어 생성할 공식 청구서가 없습니다.</div>';
 
     return '<div class="card" id="pdf-card"><div class="card__head"><div class="card__no">7</div><div><h2 class="card__title">보험사 공식 청구서 자동 기입 · PDF 합본</h2>' +
-      '<p class="card__sub">보험사별 공식 청구서 PDF를 필요할 때만 불러와(32개사 전체 탑재) 1쪽에 입력값·서명을 자동 기입하거나 1~끝쪽 그대로 두고, 뒤에 첨부 서류를 합본합니다. (브라우저 안에서 pdf-lib 처리)</p></div></div>' +
+      '<p class="card__sub">보험사별 공식 청구서 PDF를 필요할 때만 불러와(32개사 전체 탑재) 공식 양식의 지정 칸(대부분 1쪽, 일부 2·4쪽)에 입력값·서명을 자동 기입하고, 뒤에 첨부 서류를 합본합니다. (브라우저 안에서 pdf-lib 처리)</p></div></div>' +
       '<div class="pdf-top"><div class="mode-switch" role="radiogroup" aria-label="PDF 용량 모드">' +
         '<label><input type="radio" name="pdf-mode" value="color"' + (mode === 'color' ? ' checked' : '') + '>표준 컬러 경량 PDF<small>첨부 A4 150dpi JPEG · 장당 ~180KB</small></label>' +
         '<label><input type="radio" name="pdf-mode" value="gray"' + (mode === 'gray' ? ' checked' : '') + '>팩스용 흑백 초경량 PDF<small>그레이스케일 + 대비 보정 · 장당 ~80KB</small></label>' +
@@ -1068,19 +1068,35 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
       var seq = Promise.resolve();
 
       if (cfg) {
-        log('<span class="loading-dot"></span> ' + ins.name + ' 공식 양식(' + cfg.fileLabel + ') 1쪽에 입력값을 기입하는 중…');
-        var page = pdfDoc.getPage(0);
-        var size = page.getSize(); var pH = size.height;
+        /* 멀티페이지 지원: cfg.claimPages(기본 [0])의 각 쪽에, 항목별 (item.pageIndex||0) 이 그 쪽인 것만 그린다.
+           예) 14 ABL생명 [0,1], 18 하나생명 [0,1](서명이 2쪽), 21 처브손해보험 [0,3](4쪽 상세 동의서 서명) */
+        var claimPages = (cfg.claimPages && cfg.claimPages.length) ? cfg.claimPages.slice() : [0];
+        // cfg 에 pageIndex 가 빠진 항목이 있어도 그 쪽을 빠짐없이 포함
+        cfg.fields.forEach(function (f) { if (f.pageIndex != null && claimPages.indexOf(f.pageIndex) < 0) claimPages.push(f.pageIndex); });
+        (cfg.ticks || []).forEach(function (t) { if (t.pageIndex != null && claimPages.indexOf(t.pageIndex) < 0) claimPages.push(t.pageIndex); });
+        if (cfg.signature && cfg.signature.pageIndex != null && claimPages.indexOf(cfg.signature.pageIndex) < 0) claimPages.push(cfg.signature.pageIndex);
+        claimPages.sort(function (a, b) { return a - b; });
+        var pageCtx = {};
+        claimPages.forEach(function (pi) {
+          if (pi < 0 || pi >= formPages) return;
+          var pg = pdfDoc.getPage(pi);
+          var psz = pg.getSize();
+          // cfg.pageW/pageH 는 쪽의 좌표 공간(pt). 실제 쪽 크기와 다르면(예: 스캔 페이지) 비율로 맞춘다.
+          // 13 흥국생명처럼 2480×3463pt 인 비표준 쪽도 page.getSize() 기준으로 그대로 맞아떨어진다.
+          pageCtx[pi] = { page: pg, pH: psz.height, sx: psz.width / (cfg.pageW || psz.width), sy: psz.height / (cfg.pageH || psz.height) };
+        });
+        log('<span class="loading-dot"></span> ' + ins.name + ' 공식 양식(' + cfg.fileLabel + ') ' + claimPages.map(function (p) { return (p + 1) + '쪽'; }).join('·') + '에 입력값을 기입하는 중…');
         var values = window.resolveFormValues(r, cfg.id);
         // 1) 글자 필드
         cfg.fields.forEach(function (f) {
           seq = seq.then(function () {
+            var pc = pageCtx[f.pageIndex || 0]; if (!pc) return;
             if (f.when && !window.evalTickWhen(f.when, r, values)) return;
             var text = String(values[f.k] == null ? '' : values[f.k]).trim();
             if (!text) return;
             var png = renderFieldPng(text, f);
             return pdfDoc.embedPng(png).then(function (img) {
-              page.drawImage(img, { x: f.x, y: pH - f.y - f.h, width: f.w, height: f.h });
+              pc.page.drawImage(img, { x: f.x * pc.sx, y: pc.pH - (f.y * pc.sy) - f.h * pc.sy, width: f.w * pc.sx, height: f.h * pc.sy });
               filled++;
             });
           });
@@ -1090,22 +1106,25 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
         seq = seq.then(function () { return pdfDoc.embedPng(tickPng()).then(function (img) { tick = img; }); });
         cfg.ticks.forEach(function (t) {
           seq = seq.then(function () {
+            var pc = pageCtx[t.pageIndex || 0]; if (!pc) return;
             if (!window.evalTickWhen(t.when, r, values)) return;
-            var sz = 10.5;
-            page.drawImage(tick, { x: t.x - sz / 2, y: pH - (t.y - sz / 2) - sz, width: sz, height: sz });
+            var sz = 10.5 * pc.sx;
+            pc.page.drawImage(tick, { x: t.x * pc.sx - sz / 2, y: pc.pH - (t.y * pc.sy - sz / 2) - sz, width: sz, height: sz });
             filled++;
           });
         });
         // 3) 서명
         seq = seq.then(function () {
           if (!(r.signature && r.signature.dataUrl)) return;
+          var box = cfg.signature; if (!box) return;
+          var pc = pageCtx[box.pageIndex || 0]; if (!pc) return;
           return transparentSignaturePng(r.signature.dataUrl).then(function (sig) {
             return pdfDoc.embedPng(sig.bytes).then(function (img) {
-              var box = cfg.signature;
-              var sc = Math.min(box.w / sig.w, box.h / sig.h);
+              var bw = box.w * pc.sx, bh = box.h * pc.sy;
+              var sc = Math.min(bw / sig.w, bh / sig.h);
               var dw = sig.w * sc, dh = sig.h * sc;
-              var dx = box.x + (box.w - dw) / 2, dyTop = box.y + (box.h - dh);
-              page.drawImage(img, { x: dx, y: pH - dyTop - dh, width: dw, height: dh });
+              var dx = box.x * pc.sx + (bw - dw) / 2, dyTop = box.y * pc.sy + (bh - dh);
+              pc.page.drawImage(img, { x: dx, y: pc.pH - dyTop - dh, width: dw, height: dh });
             });
           });
         });
@@ -1215,24 +1234,28 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     if (!cfg) { toast('이 보험사는 좌표 매핑이 등록되지 않았습니다'); return; }
     var values = window.resolveFormValues(r, cfg.id);
     var marks = [], rows = [], no = 0;
+    /* 미리보기 그림은 1쪽(previewFile)만 있으므로 상자 표시는 pageIndex 0 항목만 그린다.
+       멀티페이지(2·4쪽) 항목은 표에 쪽 수를 붙여 보여 준다. */
+    var claimPages = (cfg.claimPages && cfg.claimPages.length) ? cfg.claimPages.slice() : [0];
+    var pgNote = function (pi) { return (pi || 0) > 0 ? '[' + ((pi || 0) + 1) + '쪽] ' : ''; };
     cfg.fields.forEach(function (f) {
       if (f.when && !window.evalTickWhen(f.when, r, values)) return;
       var val = String(values[f.k] == null ? '' : values[f.k]).trim();
       if (!val) return;
       no++;
-      marks.push('<div class="coord-mk" style="left:' + (f.x / cfg.pageW * 100).toFixed(3) + '%;top:' + (f.y / cfg.pageH * 100).toFixed(3) + '%;width:' + (f.w / cfg.pageW * 100).toFixed(3) + '%;height:' + (f.h / cfg.pageH * 100).toFixed(3) + '%"><span>' + no + '</span></div>');
-      rows.push({ no: no, label: f.label, val: val, x: f.x, y: f.y, w: f.w, h: f.h, fs: f.fs });
+      if (!(f.pageIndex || 0)) marks.push('<div class="coord-mk" style="left:' + (f.x / cfg.pageW * 100).toFixed(3) + '%;top:' + (f.y / cfg.pageH * 100).toFixed(3) + '%;width:' + (f.w / cfg.pageW * 100).toFixed(3) + '%;height:' + (f.h / cfg.pageH * 100).toFixed(3) + '%"><span>' + no + '</span></div>');
+      rows.push({ no: no, label: pgNote(f.pageIndex) + f.label, val: val, x: f.x, y: f.y, w: f.w, h: f.h, fs: f.fs });
     });
-    cfg.ticks.forEach(function (t) {
+    (cfg.ticks || []).forEach(function (t) {
       if (!window.evalTickWhen(t.when, r, values)) return;
       no++;
-      marks.push('<div class="coord-mk coord-mk--tick" style="left:' + ((t.x - 4.5) / cfg.pageW * 100).toFixed(3) + '%;top:' + ((t.y - 4.5) / cfg.pageH * 100).toFixed(3) + '%;width:' + (9 / cfg.pageW * 100).toFixed(3) + '%;height:' + (9 / cfg.pageH * 100).toFixed(3) + '%"></div>');
-      rows.push({ no: no, label: '체크 · ' + t.label, val: '✓', x: t.x, y: t.y, w: 9, h: 9, tick: true });
+      if (!(t.pageIndex || 0)) marks.push('<div class="coord-mk coord-mk--tick" style="left:' + ((t.x - 4.5) / cfg.pageW * 100).toFixed(3) + '%;top:' + ((t.y - 4.5) / cfg.pageH * 100).toFixed(3) + '%;width:' + (9 / cfg.pageW * 100).toFixed(3) + '%;height:' + (9 / cfg.pageH * 100).toFixed(3) + '%"></div>');
+      rows.push({ no: no, label: pgNote(t.pageIndex) + '체크 · ' + t.label, val: '✓', x: t.x, y: t.y, w: 9, h: 9, tick: true });
     });
-    if (r.signature && r.signature.dataUrl) {
+    if (r.signature && r.signature.dataUrl && cfg.signature) {
       var b = cfg.signature;
-      marks.push('<div class="coord-mk coord-mk--sig" style="left:' + (b.x / cfg.pageW * 100).toFixed(3) + '%;top:' + (b.y / cfg.pageH * 100).toFixed(3) + '%;width:' + (b.w / cfg.pageW * 100).toFixed(3) + '%;height:' + (b.h / cfg.pageH * 100).toFixed(3) + '%"><span>서명</span></div>');
-      rows.push({ no: '서명', label: b.label, val: '전자서명 이미지', x: b.x, y: b.y, w: b.w, h: b.h, tick: false, sig: true });
+      if (!(b.pageIndex || 0)) marks.push('<div class="coord-mk coord-mk--sig" style="left:' + (b.x / cfg.pageW * 100).toFixed(3) + '%;top:' + (b.y / cfg.pageH * 100).toFixed(3) + '%;width:' + (b.w / cfg.pageW * 100).toFixed(3) + '%;height:' + (b.h / cfg.pageH * 100).toFixed(3) + '%"><span>서명</span></div>');
+      rows.push({ no: '서명', label: pgNote(b.pageIndex) + b.label, val: '전자서명 이미지', x: b.x, y: b.y, w: b.w, h: b.h, tick: false, sig: true });
     }
     var table = rows.map(function (x) {
       return '<tr><td>' + C.esc(x.no) + '</td><td>' + C.esc(x.label) + '</td><td>' + C.esc(x.val) + '</td><td style="white-space:nowrap;color:var(--muted);font-weight:600">' + Math.round(x.x) + ', ' + Math.round(x.y) + '</td></tr>';
@@ -1241,9 +1264,11 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     var stageHtml = previewUrl
       ? '<div class="coord-stage"><img src="' + C.esc(previewUrl) + '" alt="' + C.esc(ins.name) + ' 공식 청구서 1쪽"><div>' + marks.join('') + '</div></div>'
       : '<div class="att-empty">' + C.esc(ins.name) + ' 1쪽 미리보기 이미지가 아직 없습니다. (좌표 데이터는 등록됨)</div>';
+    var pgLabel = claimPages.map(function (p) { return (p + 1); }).join('·');
+    var pgA4 = Math.abs(cfg.pageW - 595) < 2 && Math.abs(cfg.pageH - 842) < 2 ? ' (A4)' : '';
     $('#coord-title').textContent = ins.name + ' 공식 청구서 — 좌표 매핑 프리뷰';
     $('#coord-body').innerHTML = '<div class="coord-wrap"><div>' + stageHtml +
-      '<div class="coord-meta">' + C.esc(cfg.sourceNote) + '<br>원본 양식: ' + C.esc(cfg.fileLabel) + ' · 페이지 ' + cfg.pageW + '×' + cfg.pageH + 'pt (A4) · PDF 1쪽(인덱스 0)에 덧그림.</div></div>' +
+      '<div class="coord-meta">' + C.esc(cfg.sourceNote) + '<br>원본 양식: ' + C.esc(cfg.fileLabel) + ' · 페이지 ' + cfg.pageW + '×' + cfg.pageH + 'pt' + pgA4 + ' · PDF ' + pgLabel + '쪽(인덱스 ' + claimPages.join('·') + ')에 덧그림' + (claimPages.length > 1 ? ' · 상자 표시는 1쪽 기준, 2쪽 이후 항목은 표에 쪽 수를 표시' : '') + '.</div></div>' +
       '<div><div class="coord-list"><table><thead><tr><th>#</th><th>입력 칸</th><th>기입 값</th><th>x, y</th></tr></thead><tbody>' + table + '</tbody></table></div>' +
       '<div class="coord-meta">초록 상자 = 글자 필드(값이 있는 것만) · 파랑 ✓ = 체크 표시 · 빨강 = 전자서명 이미지. 상자는 PDF 좌표(pt, 왼쪽 위 기준) 그대로 계산한 위치입니다.</div></div></div>';
     $('#coord-foot').textContent = '입력 칸 ' + rows.length + '곳 매핑 · 양식 출처: ' + cfg.sourceUrl;

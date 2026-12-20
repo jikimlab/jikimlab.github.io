@@ -199,7 +199,11 @@ window.resolveFormValues = function (record, formId) {
   // 연도 표기: 현대해상은 발병일시·작성일자 모두 '20'이 미리 찍혀 있어 끝 2자리,
   // 삼성화재는 사고일(발병일)에만 '20'이 찍혀 있어 그 칸만 끝 2자리, DB·삼성화재 작성일은 4자리
   var shortYearKeys = { 'hyundai-marine': ['onsetY', 'dateY'], 'samsung-fire': ['onsetY'] };
-  (shortYearKeys[formId] || []).forEach(function (k) { v[k] = v[k + '2']; });
+  // 추가 29개사 등 확장 매핑은 cfg.shortYears(['dateY'] / ['onsetY','dateY'] …)에 적고, 값은 2자리(v[k+'2'])로 치환
+  var keys = (shortYearKeys[formId] || []).concat((cfg && cfg.shortYears) || []);
+  keys.filter(function (k, i, a) { return a.indexOf(k) === i; }).forEach(function (k) {
+    if (v[k + '2'] != null) v[k] = v[k + '2'];
+  });
   // 타사 보험사는 폼 보험사별로 계산
   var C = window.ClaimCommon;
   var others = (record.insurers || []).filter(function (id) { return id !== cfg.insurerId; }).map(function (id) {
