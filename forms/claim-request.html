@@ -29,6 +29,15 @@
   .loading-dot { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(30, 77, 64, .25); border-top-color: var(--green); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -2px; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .sig-sample-note { font-size: 11.5px; color: var(--muted); }
+  /* 주민등록번호 13자리 입력(앞 6 · 뒤 7) — 뒷자리는 가려서 입력, 보기 버튼으로 확인 */
+  .rrn-inputs { display: flex; align-items: center; gap: 6px; }
+  .rrn-inputs .input { flex: 1; min-width: 0; text-align: center; letter-spacing: .06em; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .rrn-inputs #f-ins-rrn1 { flex: 0 0 118px; }
+  .rrn-dash { flex: none; color: var(--muted); font-weight: 800; font-size: 16px; }
+  .rrn-eye { flex: none; min-height: 48px; padding: 0 13px; border: 1px solid #D7DFDA; border-radius: 12px; background: #fff; color: var(--green); font-size: 12.5px; font-weight: 800; cursor: pointer; }
+  .rrn-eye[aria-pressed="true"] { border-color: var(--green); background: var(--tint); }
+  .rrn-hint--ok { color: var(--green); font-weight: 700; }
+  @media (max-width: 380px) { .rrn-inputs #f-ins-rrn1 { flex-basis: 98px; } .rrn-eye { padding: 0 10px; } }
   .done__status { margin-top: 12px; padding: 11px 13px; border-radius: 12px; font-size: 12.5px; line-height: 1.65; text-align: left; background: var(--tint); border: 1px solid var(--bd-gold-soft); color: var(--body); }
   .done__status:empty { display: none; }
   .done__status--ok { background: var(--ok-bg); border-color: rgba(31, 122, 92, .25); color: #155A43; font-weight: 700; }
@@ -97,13 +106,19 @@
             <input class="input" id="f-ins-name" type="text" name="insured-name" placeholder="홍길동" autocomplete="name">
           </div>
           <div class="field">
-            <label class="field__label" for="f-ins-birth">생년월일<i class="field__req">*</i></label>
-            <input class="input" id="f-ins-birth" type="date" name="insured-birth">
+            <label class="field__label" for="f-ins-phone">연락처<i class="field__req">*</i></label>
+            <input class="input" id="f-ins-phone" type="tel" inputmode="tel" name="insured-phone" placeholder="010-0000-0000" autocomplete="tel">
           </div>
         </div>
         <div class="field">
-          <label class="field__label" for="f-ins-phone">연락처<i class="field__req">*</i></label>
-          <input class="input" id="f-ins-phone" type="tel" inputmode="tel" name="insured-phone" placeholder="010-0000-0000" autocomplete="tel">
+          <label class="field__label" for="f-ins-rrn1">주민등록번호<i class="field__req">*</i></label>
+          <div class="rrn-inputs">
+            <input class="input" id="f-ins-rrn1" type="text" inputmode="numeric" maxlength="6" placeholder="앞 6자리" autocomplete="off" aria-label="주민등록번호 앞 6자리">
+            <span class="rrn-dash" aria-hidden="true">-</span>
+            <input class="input" id="f-ins-rrn2" type="password" inputmode="numeric" maxlength="7" placeholder="뒤 7자리" autocomplete="off" aria-label="주민등록번호 뒤 7자리">
+            <button type="button" class="rrn-eye" id="rrn-eye" aria-label="주민등록번호 뒷자리 보기" aria-pressed="false">보기</button>
+          </div>
+          <p class="field__hint" id="rrn-hint">뒷자리는 가려서 입력됩니다 · 생년월일이 자동으로 계산됩니다.</p>
         </div>
 
         <div class="field">
@@ -259,20 +274,21 @@
       <div class="card__head">
         <div class="card__no">7</div>
         <div>
-          <h2 class="card__title">개인정보 · 민감정보 수집·이용 동의</h2>
+          <h2 class="card__title">고유식별정보 · 개인정보 · 민감정보 수집·이용 동의</h2>
           <p class="card__sub">아래 내용을 확인하신 후 동의 여부를 선택해 주세요.</p>
         </div>
       </div>
       <div class="card__body">
         <div class="cons__box field" id="cons-field">
-          <span class="cons__t">보험금 청구 접수를 위한 개인정보 및 민감정보 수집·이용 동의<i>필수</i></span>
-          <p class="cons__d">김지아는 아래와 같이 <b>보험금 청구 접수 대행, 보험사 제출 및 심사 대응, 접수·진행 안내</b>를 위해 「개인정보 보호법」에 따라 귀하의 개인정보 및 민감정보를 수집·이용하고자 합니다.</p>
+          <span class="cons__t">보험금 청구 접수를 위한 고유식별정보·개인정보 및 민감정보 수집·이용 동의<i>필수</i></span>
+          <p class="cons__d">김지아는 아래와 같이 <b>보험금 청구서 작성 및 대행 접수, 보험사 제출 및 심사 대응, 접수·진행 안내</b>를 위해 「개인정보 보호법」에 따라 귀하의 고유식별정보(주민등록번호), 개인정보 및 민감정보를 수집·이용하고자 합니다.</p>
           <dl class="cons__kv">
             <dt>수집 주체</dt><dd>프라임에셋 IEUM지사 소속 설계사 김지아</dd>
-            <dt>수집 항목</dt><dd>성명, 생년월일, 연락처, 수익자 정보, 입금 계좌(은행·계좌번호·예금주), <b>건강·의료 정보(진단명·진료기록·진료비 내역 등 민감정보)</b>, 첨부하신 서류 이미지</dd>
-            <dt>이용 목적</dt><dd>보험금 청구 접수 대행, 보험사 공식 청구서 작성, 보험사 제출·심사 대응, 진행 상황 안내</dd>
+            <dt>수집 항목</dt><dd><b>고유식별정보(주민등록번호)</b>, 성명, 생년월일, 연락처, 수익자 정보, 입금 계좌(은행·계좌번호·예금주), <b>건강·의료 정보(진단명·진료기록·진료비 내역 등 민감정보)</b>, 첨부하신 서류 이미지</dd>
+            <dt>이용 목적</dt><dd>보험금 청구서 작성 및 대행 접수, 보험사 공식 청구서 작성, 보험사 제출·심사 대응, 진행 상황 안내</dd>
             <dt>보유 기간</dt><dd>수집일로부터 12개월 (목적 달성 또는 동의 철회 시 즉시 파기)</dd>
           </dl>
+          <p class="cons__d"><b>고유식별정보(주민등록번호) 수집·이용 동의</b> — 보험금 청구서 작성 및 대행 접수 목적으로 보험사 공식 청구서의 주민등록번호 칸 기입, 보험사 제출·심사 대응에 한해 주민등록번호를 수집·이용합니다.</p>
           <p class="cons__warn">※ 첨부하신 서류는 보험금 청구 목적으로만 사용하며, 목적 외에는 절대 사용하지 않습니다.</p>
           <p class="cons__note">동의를 거부하실 수 있으나, 거부하는 경우 보험금 청구 접수 대행이 제한될 수 있습니다. 동의하신 뒤에도 0507-1314-9541로 동의 철회를 요청하실 수 있습니다.</p>
         </div>
@@ -462,6 +478,49 @@
   /* ================= 2~4. 입력값 읽기 ================= */
   function val(id) { var el = $(id); return el ? String(el.value || '').trim() : ''; }
   function setVal(id, v) { var el = $(id); if (el) el.value = v; }
+
+  /* ================= 주민등록번호 13자리 입력(앞 6 · 뒤 7) ================= */
+  function rrnDigits() { return C.digits(val('#f-ins-rrn1')) + C.digits(val('#f-ins-rrn2')); }
+  function rrnBirth() { return C.birthFromRrn(rrnDigits()); }
+  function updateRrnHint() {
+    var d = rrnDigits(), hint = $('#rrn-hint');
+    if (!hint) return;
+    if (d.length === 13 && C.rrnValid(d)) {
+      var g = d.charAt(6);
+      var sex = (g === '1' || g === '3' || g === '5' || g === '7') ? '남성' : '여성';
+      hint.textContent = '생년월일 ' + rrnBirth() + ' · ' + sex + ' (뒷자리는 가려서 입력됩니다)';
+      hint.classList.add('rrn-hint--ok');
+    } else if (d.length > 0 && d.length < 13) {
+      hint.textContent = '주민등록번호 13자리(앞 6자리 + 뒤 7자리)를 모두 입력해 주세요.';
+      hint.classList.remove('rrn-hint--ok');
+    } else if (d.length === 13) {
+      hint.textContent = '주민등록번호 13자리를 다시 확인해 주세요.';
+      hint.classList.remove('rrn-hint--ok');
+    } else {
+      hint.textContent = '뒷자리는 가려서 입력됩니다 · 생년월일이 자동으로 계산됩니다.';
+      hint.classList.remove('rrn-hint--ok');
+    }
+  }
+  function cleanNumInput(el, maxLen) {
+    var v = C.digits(el.value).slice(0, maxLen);
+    if (el.value !== v) el.value = v;
+    return v;
+  }
+  $('#f-ins-rrn1').addEventListener('input', function () {
+    var v = cleanNumInput(this, 6);
+    if (v.length === 6 && !val('#f-ins-rrn2')) { try { $('#f-ins-rrn2').focus(); } catch (e) {} }
+    updateRrnHint();
+  });
+  $('#f-ins-rrn2').addEventListener('input', function () { cleanNumInput(this, 7); updateRrnHint(); });
+  $('#f-ins-rrn2').addEventListener('keydown', function (e) { if (e.key === 'Backspace' && !this.value) { try { $('#f-ins-rrn1').focus(); } catch (err) {} } });
+  $('#rrn-eye').addEventListener('click', function () {
+    var el = $('#f-ins-rrn2');
+    var show = el.type === 'password';
+    el.type = show ? 'text' : 'password';
+    this.setAttribute('aria-pressed', show ? 'true' : 'false');
+    this.textContent = show ? '숨기기' : '보기';
+    this.setAttribute('aria-label', show ? '주민등록번호 뒷자리 숨기기' : '주민등록번호 뒷자리 보기');
+  });
 
   /* ================= 필요 서류 체크리스트 ================= */
   function currentRequired() {
@@ -739,7 +798,7 @@
     var list = [];
     list.push({ ok: state.insurers.length > 0, el: null });
     list.push({ ok: !!val('#f-ins-name'), el: '#f-ins-name' });
-    list.push({ ok: !!val('#f-ins-birth'), el: '#f-ins-birth' });
+    list.push({ ok: C.rrnValid(rrnDigits()), el: '#f-ins-rrn1' });
     list.push({ ok: C.digits(val('#f-ins-phone')).length >= 9, el: '#f-ins-phone' });
     if (state.beneficiaryDiff) {
       list.push({ ok: !!val('#f-ben-name'), el: '#f-ben-name' });
@@ -776,6 +835,8 @@
   function validateAndMark() {
     var list = requirements();
     list.forEach(function (r) { if (r.el) setInvalid(r.el, !r.ok); });
+    var rrnOk = C.rrnValid(rrnDigits());
+    setInvalid('#f-ins-rrn1', !rrnOk); setInvalid('#f-ins-rrn2', !rrnOk);
     var firstBad = list.filter(function (r) { return !r.ok; })[0];
     if (firstBad && firstBad.el) { $(firstBad.el).scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { try { $(firstBad.el).focus({ preventScroll: true }); } catch (e) {} }, 260); }
     var ok = list.every(function (r) { return r.ok; });
@@ -802,7 +863,7 @@
         id: C.makeId(), createdAt: nowIso, source: 'request', status: '신규', sent: false,
         insurers: state.insurers.slice(),
         insurerNames: C.namesForInsurers(state.insurers),
-        insured: { name: val('#f-ins-name'), birth: val('#f-ins-birth'), phone: val('#f-ins-phone') },
+        insured: { name: val('#f-ins-name'), rrn: C.formatRrn(rrnDigits()), birth: rrnBirth(), phone: val('#f-ins-phone') },
         beneficiary: state.beneficiaryDiff ? { different: true, name: val('#f-ben-name'), relation: val('#f-ben-rel'), phone: val('#f-ben-phone') } : { different: false, name: '', relation: '', phone: '' },
         account: { bank: val('#f-bank'), number: val('#f-acct'), holder: val('#f-holder') },
         claim: { cause: state.cause, types: state.types.slice(), diagnosis: val('#f-diagnosis'), hospital: val('#f-hospital'), onsetDate: val('#f-onset'), text: val('#f-text') },
@@ -883,7 +944,7 @@
     checkInsurer('db-fire', true);
     checkInsurer('hyundai-marine', true);
     // 2. 피보험자
-    setVal('#f-ins-name', '정수민'); setVal('#f-ins-birth', '1991-05-22'); setVal('#f-ins-phone', '010-3842-1176');
+    setVal('#f-ins-name', '정수민'); setVal('#f-ins-rrn1', '910522'); setVal('#f-ins-rrn2', '2123456'); updateRrnHint(); setVal('#f-ins-phone', '010-3842-1176');
     var same = $('input[name="ben-same"][value="same"]'); if (!same.checked) { same.checked = true; same.dispatchEvent(new Event('change')); }
     // 3. 계좌
     setVal('#f-bank', '신한은행'); setVal('#f-acct', '110-482-771-220'); $('#f-holder-same').checked = true; syncHolder();

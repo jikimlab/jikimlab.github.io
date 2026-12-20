@@ -503,6 +503,37 @@
     return s.replace(/(\d{3})(\d{2,4})(\d{4})/, function (m, a, b, c) { return a + '-' + b + '-' + c; });
   }
   function digits(s) { return String(s || '').replace(/[^0-9]/g, ''); }
+  /* 주민등록번호(고유식별정보) 도우미 — 13자리(앞 6 + 뒤 7) */
+  function formatRrn(v) {
+    var d = digits(v);
+    return d.length === 13 ? (d.slice(0, 6) + '-' + d.slice(6)) : String(v == null ? '' : v).trim();
+  }
+  function maskRrn(v) {
+    var d = digits(v);
+    return d.length === 13 ? (d.slice(0, 6) + '-*******') : '';
+  }
+  function birthFromRrn(v) {
+    var d = digits(v);
+    if (d.length !== 13) return '';
+    var g = d.charAt(6);
+    var century = (g === '3' || g === '4' || g === '7' || g === '8') ? 2000 : (g === '9' || g === '0') ? 1800 : 1900;
+    var year = century + Number(d.slice(0, 2)), mi = Number(d.slice(2, 4)), di = Number(d.slice(4, 6));
+    if (!g || mi < 1 || mi > 12 || di < 1 || di > 31) return '';
+    var dt = new Date(year, mi - 1, di);
+    if (dt.getFullYear() !== year || dt.getMonth() !== mi - 1 || dt.getDate() !== di) return '';
+    return year + '-' + d.slice(2, 4) + '-' + d.slice(4, 6);
+  }
+  function rrnValid(v) {
+    var d = digits(v);
+    if (d.length !== 13) return false;
+    var g = d.charAt(6);
+    if (!/[1-8]/.test(g)) return false;
+    return !!birthFromRrn(d);
+  }
+  function splitPhone(p) {
+    var parts = String(maskPhone(p) || '').split('-');
+    return [parts[0] || '', parts[1] || '', parts.slice(2).join('') || ''];
+  }
   function makeId() {
     var d = new Date();
     var r = Math.floor(Math.random() * 900 + 100);
@@ -722,7 +753,7 @@
     var r1 = {
       id: 'CLM-DEMO-0001', demo: true, createdAt: isoAgo(1, 10, 42), source: 'demo', status: '신규',
       insurers: ['db-fire', 'hyundai-marine'],
-      insured: { name: '박서연', birth: '1994-03-12', phone: '010-2741-8830' },
+      insured: { name: '박서연', rrn: '940312-2123456', birth: '1994-03-12', phone: '010-2741-8830' },
       beneficiary: { different: false, name: '', relation: '', phone: '' },
       account: { bank: 'KB국민은행', number: '012-24-8830-441', holder: '박서연' },
       claim: { cause: '질병', types: ['통원', '실손'], diagnosis: '급성 기관지염 (J20.9)', hospital: '구미연세내과의원 내과', onsetDate: '2026-12-15', text: '3일 전부터 기침·발열·인후통으로 내원하여 진찰 및 흉부 방사선, 혈액검사 후 처방 조제함.' },
@@ -739,7 +770,7 @@
     var r2 = {
       id: 'CLM-DEMO-0002', demo: true, createdAt: isoAgo(0, 9, 18), source: 'demo', status: '신규',
       insurers: ['samsung-fire'],
-      insured: { name: '이도현', birth: '2017-08-21', phone: '010-2195-9541' },
+      insured: { name: '이도현', rrn: '170821-3123456', birth: '2017-08-21', phone: '010-2195-9541' },
       beneficiary: { different: false, name: '', relation: '', phone: '' },
       account: { bank: 'NH농협은행', number: '302-1188-4421-31', holder: '김지아' },
       claim: { cause: '상해', types: ['입원', '수술', '실손'], diagnosis: '우측 원위 요골 골절 (S52.5)', hospital: '구미차병원 정형외과', onsetDate: '2026-12-17', text: '2026-12-17 저녁 거실에서 넘어져 오른쪽 손목 통증·부종으로 응급실 내원. 우측 원위 요골 골절 진단 후 12-18 수술(관혈적 정복 및 금속판 고정술), 12-20 퇴원.' },
@@ -799,6 +830,7 @@
     allRecords: allRecords, buildDemoRecords: buildDemoRecords, makeDemoSignature: makeDemoSignature,
     generateDocImage: generateDocImage,
     isoToKst: isoToKst, fmtBytes: fmtBytes, fmtMB: fmtMB, esc: esc, maskPhone: maskPhone, digits: digits, makeId: makeId,
+    formatRrn: formatRrn, maskRrn: maskRrn, birthFromRrn: birthFromRrn, rrnValid: rrnValid, splitPhone: splitPhone,
     dataURLBytes: dataURLBytes, dataURLToBytes: dataURLToBytes, fileToDataURL: fileToDataURL, loadImage: loadImage,
     compressImage: compressImage, processPdf: processPdf,
     MAX_EDGE: MAX_EDGE, MAX_WIDTH: MAX_WIDTH

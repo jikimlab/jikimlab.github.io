@@ -85,6 +85,10 @@
   .kvs dd { margin: 0; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
   .kvs dd small { display: block; font-weight: 500; color: var(--muted); font-size: 11.5px; margin-top: 1px; }
   .acct-num { font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+  .rrn-view { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .rrn-view__label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .rrn-view__val { font-size: 13px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  .rrn-view__btn { padding: 2px 9px; font-size: 11px; height: auto; min-height: 24px; }
   .sig-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(30, 77, 64, .14); }
   .sig-row__img { flex: 1; min-width: 0; height: 84px; border: 1px dashed var(--bd-gold); border-radius: 12px; background: #fff; display: grid; place-items: center; padding: 6px; }
   .sig-row__img img { max-height: 100%; max-width: 100%; object-fit: contain; }
@@ -629,9 +633,16 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
       '</div></div>';
 
     /* ---------- 왼쪽 열: 고객 정보 / 청구 내용 / 계좌·서명 ---------- */
+    var rrnDigits = C.digits ? C.digits(ins.rrn) : String(ins.rrn || '').replace(/[^0-9]/g, '');
+    var rrnMasked = rrnDigits.length === 13 ? (rrnDigits.slice(0, 6) + '-*******') : '';
+    var rrnFull = rrnDigits.length === 13 ? C.formatRrn(rrnDigits) : '';
+    var rrnHtml = rrnDigits.length === 13
+      ? '<div class="rrn-view"><span class="rrn-view__label">주민등록번호</span> <b class="rrn-view__val">' + C.esc(rrnMasked) + '</b>' +
+        '<button type="button" class="btn btn--ghost btn--sm rrn-view__btn" data-rrn-toggle data-rrn-mask="' + C.esc(rrnMasked) + '" data-rrn-full="' + C.esc(rrnFull) + '" aria-pressed="false">전체 보기</button></div>'
+      : '';
     var colInfo = '<div class="card"><div class="card__head"><div class="card__no">1</div><div><h2 class="card__title">고객 입력 정보</h2><p class="card__sub">접수 화면에서 고객이 작성한 내용입니다.</p></div></div>' +
       '<dl class="kvs">' +
-        '<dt>피보험자</dt><dd>' + C.esc(ins.name || '-') + '<small>' + C.esc(ins.birth || '-') + ' · ' + C.esc(ins.phone || '-') + '</small></dd>' +
+        '<dt>피보험자</dt><dd>' + C.esc(ins.name || '-') + '<small>' + C.esc(ins.birth || '-') + ' · ' + C.esc(ins.phone || '-') + '</small>' + rrnHtml + '</dd>' +
         '<dt>수익자</dt><dd>' + (benSame ? '피보험자와 동일' : C.esc(ben.name || '-') + ' (' + C.esc(ben.relation || '-') + ')' + (ben.phone ? '<small>' + C.esc(ben.phone) + '</small>' : '')) + '</dd>' +
         '<dt>입금 계좌</dt><dd>' + C.esc(acct.bank || '-') + ' <span class="acct-num">' + C.esc(acct.number || '-') + '</span><small>예금주 ' + C.esc(acct.holder || '-') + '</small></dd>' +
         '<dt>작성자</dt><dd>' + C.esc(writer.name || '-') + ' <small>' + C.esc(writer.relation || '') + '</small></dd>' +
@@ -705,6 +716,16 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     });
     $$('#rv-main [data-copy]').forEach(function (b) {
       b.addEventListener('click', function () { copyFax(b.getAttribute('data-copy')); });
+    });
+    $$('#rv-main [data-rrn-toggle]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var on = b.getAttribute('aria-pressed') === 'true';
+        var next = !on;
+        b.setAttribute('aria-pressed', next ? 'true' : 'false');
+        var valEl = b.parentNode.querySelector('.rrn-view__val');
+        if (valEl) valEl.textContent = next ? b.getAttribute('data-rrn-full') : b.getAttribute('data-rrn-mask');
+        b.textContent = next ? '숨기기' : '전체 보기';
+      });
     });
     bindPdfCard(r);
     var del = $('#btn-del-case');
@@ -941,6 +962,21 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     var weight = f.weight || 600;
     var maxW = cv.width - 2;
     ctx.font = weight + ' ' + fs + 'px ' + FONT_STACK;
+    // 1글자씩 칸이 나뉜 양식(xs: 각 칸 중심 x) — 숫자를 한 칸에 한 글자씩 가운데 배치
+    if (f.xs && f.xs.length) {
+      var digitsOnly = Array.from(String(text).replace(/[^0-9A-Za-z가-힣]/g, ''));
+      ctx.textAlign = 'center';
+      var minGap = 999;
+      for (var gi = 1; gi < f.xs.length; gi++) { var gap = f.xs[gi] - f.xs[gi - 1]; if (gap > 0 && gap < minGap) minGap = gap; }
+      if (minGap === 999) minGap = f.w;
+      while (ctx.measureText('8').width > (minGap * scale) * 0.82 && fs > 6 * scale) {
+        fs -= scale * 0.4; ctx.font = weight + ' ' + fs + 'px ' + FONT_STACK;
+      }
+      for (var ci = 0; ci < digitsOnly.length && ci < f.xs.length; ci++) {
+        ctx.fillText(digitsOnly[ci], (f.xs[ci] - f.x) * scale, cv.height / 2 + 1);
+      }
+      return C.dataURLToBytes(cv.toDataURL('image/png')).bytes;
+    }
     // 한 줄 필드인데 넘치면 글자 크기를 줄인다
     if (!f.lines || f.lines <= 1) {
       while (ctx.measureText(text).width > maxW && fs > 6 * scale) { fs -= scale * 0.4; ctx.font = weight + ' ' + fs + 'px ' + FONT_STACK; }

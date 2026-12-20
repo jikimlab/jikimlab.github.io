@@ -18,13 +18,17 @@
    좌표 스키마 (claim-forms.js 의 3곳과 동일):
      · 단위: PDF point, 왼쪽 위가 (0,0). y는 페이지 위에서부터의 거리. pageW/pageH는 쪽 좌표 크기
        (13 흥국생명은 스캔 원본 크기 2480×3463pt — 검토 화면이 page.getSize() 기준으로 비율을 맞춘다).
-     · fields: [{ k, label, x, y, w, h, fs, weight, align?, lines?, when?, pageIndex? }]
+     · fields: [{ k, label, x, y, w, h, fs, weight, align?, lines?, when?, pageIndex?, xs? }]
+         - k: insuredRrn(주민등록번호 13자리 한 칸) · rrn1/rrn2(하이픈 또는 칸으로 나뉜 앞6/뒤7)
+              phone(휴대전화 한 칸) · phone1/phone2/phone3(3칸 분리)
+              insuredName · beneficiaryName · beneficiaryFullName(청구인·수익자 실제 성명) …
+         - xs: 1글자씩 칸이 나뉜 양식의 각 칸 중심 x 배열(예: KB손해보험 6칸+7칸, 현대해상 점선 박스).
+               있으면 하이픈을 뺀 숫자를 xs 순서대로 한 칸에 한 글자씩 그린다.
      · ticks: [{ when, label, x, y, pageIndex? }]  — x,y 는 체크박스 사각형의 중심
      · signature: { label, x, y, w, h, pageIndex? }
      · pageIndex(기본 0): 14 ABL생명 [0,1] · 18 하나생명 [0,1](서명이 2쪽) · 21 처브손해보험 [0,3](4쪽 서명)
      · claimPages: 자동 기입할 쪽 인덱스 목록(없으면 [0])
      · shortYears: '20'이 미리 인쇄되어 연도를 끝 2자리로 쓰는 필드 키
-       (04·07·13·14·15·17·27·32 dateY / 10 onsetY / 12·16·21·29 onsetY,dateY)
      · previewFile: ./claim-forms/preview/ 안의 1쪽 미리보기 JPG (110dpi)
    ========================================================================== */
 window.CLAIM_COORD_MAPS = window.CLAIM_COORD_MAPS || {};
@@ -37,8 +41,8 @@ window.CLAIM_COORD_MAPS["samsung-life"] = {
   "name": "삼성생명",
   "fileLabel": "삼성생명 보험금 청구서(개인용, 2026-04-07 개정) 12P",
   "pdfFile": "official-forms/01_삼성생명_청구서.pdf",
-  "pageW": 595.0,
-  "pageH": 842.0,
+  "pageW": 595,
+  "pageH": 842,
   "pages": 12,
   "claimPages": [
     0
@@ -57,13 +61,13 @@ window.CLAIM_COORD_MAPS["samsung-life"] = {
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민번호란)",
+      "k": "insuredRrn",
+      "label": "주민등록번호",
       "x": 232.2,
       "y": 115.3,
       "w": 92.4,
       "h": 25.6,
-      "fs": 8.0,
+      "fs": 8,
       "weight": 600
     },
     {
@@ -91,7 +95,7 @@ window.CLAIM_COORD_MAPS["samsung-life"] = {
       "label": "발병(사고) 연도",
       "x": 152.5,
       "y": 178.6,
-      "w": 40.0,
+      "w": 40,
       "h": 13.5,
       "fs": 9.2,
       "weight": 700,
@@ -100,9 +104,9 @@ window.CLAIM_COORD_MAPS["samsung-life"] = {
     {
       "k": "onsetM",
       "label": "발병(사고) 월",
-      "x": 207.0,
+      "x": 207,
       "y": 178.6,
-      "w": 20.0,
+      "w": 20,
       "h": 13.5,
       "fs": 9.2,
       "weight": 700,
@@ -111,9 +115,9 @@ window.CLAIM_COORD_MAPS["samsung-life"] = {
     {
       "k": "onsetD",
       "label": "발병(사고) 일",
-      "x": 240.0,
+      "x": 240,
       "y": 178.6,
-      "w": 20.0,
+      "w": 20,
       "h": 13.5,
       "fs": 9.2,
       "weight": 700,
@@ -122,9 +126,9 @@ window.CLAIM_COORD_MAPS["samsung-life"] = {
     {
       "k": "claimText",
       "label": "사고장소 및 경위",
-      "x": 191.0,
-      "y": 195.0,
-      "w": 372.0,
+      "x": 191,
+      "y": 195,
+      "w": 372,
       "h": 14.5,
       "fs": 8.4,
       "weight": 500
@@ -134,7 +138,7 @@ window.CLAIM_COORD_MAPS["samsung-life"] = {
       "label": "은행명",
       "x": 160.6,
       "y": 449.7,
-      "w": 77.0,
+      "w": 77,
       "h": 24.5,
       "fs": 9.2,
       "weight": 600
@@ -144,7 +148,7 @@ window.CLAIM_COORD_MAPS["samsung-life"] = {
       "label": "예금주",
       "x": 283.6,
       "y": 449.7,
-      "w": 77.0,
+      "w": 77,
       "h": 24.5,
       "fs": 9.2,
       "weight": 600
@@ -162,11 +166,11 @@ window.CLAIM_COORD_MAPS["samsung-life"] = {
     {
       "k": "dateY",
       "label": "작성일 연도",
-      "x": 280.0,
+      "x": 280,
       "y": 718.5,
       "w": 21.5,
-      "h": 14.0,
-      "fs": 9.0,
+      "h": 14,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
@@ -176,7 +180,7 @@ window.CLAIM_COORD_MAPS["samsung-life"] = {
       "x": 315.5,
       "y": 718.5,
       "w": 11.5,
-      "h": 14.0,
+      "h": 14,
       "fs": 8.6,
       "weight": 700,
       "align": "center"
@@ -184,10 +188,10 @@ window.CLAIM_COORD_MAPS["samsung-life"] = {
     {
       "k": "dateD",
       "label": "작성일 일",
-      "x": 340.0,
+      "x": 340,
       "y": 718.5,
       "w": 11.5,
-      "h": 14.0,
+      "h": 14,
       "fs": 8.6,
       "weight": 700,
       "align": "center"
@@ -195,10 +199,10 @@ window.CLAIM_COORD_MAPS["samsung-life"] = {
     {
       "k": "beneficiaryFullName",
       "label": "수익자(대리인) 성명",
-      "x": 437.0,
+      "x": 437,
       "y": 718.5,
-      "w": 36.0,
-      "h": 14.0,
+      "w": 36,
+      "h": 14,
       "fs": 8.8,
       "weight": 600
     }
@@ -267,9 +271,9 @@ window.CLAIM_COORD_MAPS["samsung-life"] = {
   ],
   "signature": {
     "label": "수익자(대리인) 서명",
-    "x": 475.0,
-    "y": 717.0,
-    "w": 48.0,
+    "x": 475,
+    "y": 717,
+    "w": 48,
     "h": 15.5
   },
   "previewFile": "samsung-life-p1.jpg"
@@ -283,8 +287,8 @@ window.CLAIM_COORD_MAPS["hanwha-life"] = {
   "name": "한화생명",
   "fileLabel": "한화생명 보험금 청구서(2025-08) 7P 스캔본",
   "pdfFile": "official-forms/02_한화생명_청구서.pdf",
-  "pageW": 595.0,
-  "pageH": 842.0,
+  "pageW": 595,
+  "pageH": 842,
   "pages": 7,
   "claimPages": [
     0
@@ -295,50 +299,50 @@ window.CLAIM_COORD_MAPS["hanwha-life"] = {
     {
       "k": "insuredName",
       "label": "피보험자 성명",
-      "x": 120.0,
-      "y": 140.0,
-      "w": 128.0,
-      "h": 15.0,
+      "x": 120,
+      "y": 140,
+      "w": 128,
+      "h": 15,
       "fs": 9.2,
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민번호란)",
-      "x": 343.0,
-      "y": 141.0,
-      "w": 200.0,
-      "h": 14.5,
-      "fs": 8.4,
+      "k": "insuredRrn",
+      "label": "주민등록번호",
+      "x": 346.0,
+      "y": 140.5,
+      "w": 208.0,
+      "h": 14.0,
+      "fs": 8.6,
       "weight": 600
     },
     {
       "k": "phone",
       "label": "피보험자 휴대전화",
-      "x": 477,
-      "y": 158.0,
-      "w": 72,
-      "h": 15.0,
-      "fs": 8.4,
+      "x": 453.0,
+      "y": 157.5,
+      "w": 101.0,
+      "h": 15.6,
+      "fs": 9.0,
       "weight": 600
     },
     {
       "k": "beneficiaryName",
       "label": "대표 수령인 성명",
-      "x": 120.0,
-      "y": 218.0,
-      "w": 128.0,
-      "h": 15.0,
+      "x": 120,
+      "y": 218,
+      "w": 128,
+      "h": 15,
       "fs": 9.2,
       "weight": 700
     },
     {
       "k": "beneficiaryRelation",
       "label": "피보험자와의 관계",
-      "x": 472.0,
-      "y": 236.0,
-      "w": 76.0,
-      "h": 15.0,
+      "x": 472,
+      "y": 236,
+      "w": 76,
+      "h": 15,
       "fs": 8.4,
       "weight": 600,
       "when": "beneficiaryDiff"
@@ -346,20 +350,20 @@ window.CLAIM_COORD_MAPS["hanwha-life"] = {
     {
       "k": "bank",
       "label": "은행명",
-      "x": 183.0,
-      "y": 291.0,
-      "w": 42.0,
-      "h": 14.0,
+      "x": 183,
+      "y": 291,
+      "w": 42,
+      "h": 14,
       "fs": 7.2,
       "weight": 600
     },
     {
       "k": "accountHolder",
       "label": "예금주",
-      "x": 266.0,
-      "y": 291.0,
-      "w": 40.0,
-      "h": 14.0,
+      "x": 266,
+      "y": 291,
+      "w": 40,
+      "h": 14,
       "fs": 7.6,
       "weight": 600
     },
@@ -367,18 +371,18 @@ window.CLAIM_COORD_MAPS["hanwha-life"] = {
       "k": "accountNo",
       "label": "계좌번호",
       "x": 346,
-      "y": 291.0,
+      "y": 291,
       "w": 199,
-      "h": 14.0,
+      "h": 14,
       "fs": 8.4,
       "weight": 600
     },
     {
       "k": "onsetY",
       "label": "사고일시 연도",
-      "x": 185.0,
+      "x": 185,
       "y": 373,
-      "w": 40.0,
+      "w": 40,
       "h": 13,
       "fs": 8.8,
       "weight": 700
@@ -386,9 +390,9 @@ window.CLAIM_COORD_MAPS["hanwha-life"] = {
     {
       "k": "onsetM",
       "label": "사고일시 월",
-      "x": 235.0,
+      "x": 235,
       "y": 373,
-      "w": 25.0,
+      "w": 25,
       "h": 13,
       "fs": 8.8,
       "weight": 700,
@@ -397,9 +401,9 @@ window.CLAIM_COORD_MAPS["hanwha-life"] = {
     {
       "k": "onsetD",
       "label": "사고일시 일",
-      "x": 268.0,
+      "x": 268,
       "y": 373,
-      "w": 25.0,
+      "w": 25,
       "h": 13,
       "fs": 8.8,
       "weight": 700,
@@ -408,11 +412,11 @@ window.CLAIM_COORD_MAPS["hanwha-life"] = {
     {
       "k": "claimText",
       "label": "사고경위",
-      "x": 178.0,
+      "x": 178,
       "y": 388.5,
-      "w": 132.0,
+      "w": 132,
       "h": 14,
-      "fs": 8.0,
+      "fs": 8,
       "weight": 500,
       "lines": 2
     },
@@ -430,9 +434,9 @@ window.CLAIM_COORD_MAPS["hanwha-life"] = {
       "k": "dateY",
       "label": "작성일자 연도",
       "x": 120,
-      "y": 670.0,
+      "y": 670,
       "w": 88,
-      "h": 16.0,
+      "h": 16,
       "fs": 9.4,
       "weight": 700,
       "align": "center"
@@ -441,10 +445,10 @@ window.CLAIM_COORD_MAPS["hanwha-life"] = {
       "k": "dateM",
       "label": "작성일자 월",
       "x": 224,
-      "y": 670.0,
+      "y": 670,
       "w": 23,
-      "h": 16.0,
-      "fs": 9.0,
+      "h": 16,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
@@ -452,10 +456,10 @@ window.CLAIM_COORD_MAPS["hanwha-life"] = {
       "k": "dateD",
       "label": "작성일자 일",
       "x": 259,
-      "y": 670.0,
+      "y": 670,
       "w": 32,
-      "h": 16.0,
-      "fs": 9.0,
+      "h": 16,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
@@ -463,9 +467,9 @@ window.CLAIM_COORD_MAPS["hanwha-life"] = {
       "k": "beneficiaryFullName",
       "label": "수령인 성명",
       "x": 384,
-      "y": 670.0,
+      "y": 670,
       "w": 80,
-      "h": 16.0,
+      "h": 16,
       "fs": 9.2,
       "weight": 700
     }
@@ -474,56 +478,56 @@ window.CLAIM_COORD_MAPS["hanwha-life"] = {
     {
       "when": "cause:질병",
       "label": "청구유형 질병",
-      "x": 134.0,
-      "y": 341.0
+      "x": 134,
+      "y": 341
     },
     {
       "when": "cause:상해",
       "label": "청구유형 재해",
       "x": 291,
-      "y": 341.0
+      "y": 341
     },
     {
       "when": "type:진단비",
       "label": "청구사유 진단",
       "x": 195,
-      "y": 359.0
+      "y": 359
     },
     {
       "when": "type:수술",
       "label": "청구사유 수술",
       "x": 227,
-      "y": 359.0
+      "y": 359
     },
     {
       "when": "type:입원",
       "label": "청구사유 입원",
       "x": 258,
-      "y": 359.0
+      "y": 359
     },
     {
       "when": "type:통원",
       "label": "청구사유 통원",
       "x": 291,
-      "y": 359.0
+      "y": 359
     },
     {
       "when": "type:실손",
       "label": "청구사유 실손통원",
       "x": 340,
-      "y": 359.0
+      "y": 359
     },
     {
       "when": "always",
       "label": "심사과정 안내신청 — 진행과정안내 신청",
       "x": 133,
-      "y": 513.0
+      "y": 513
     },
     {
       "when": "always",
       "label": "심사과정 안내신청 — 담당 FP 통지 신청",
       "x": 133,
-      "y": 529.0
+      "y": 529
     }
   ],
   "signature": {
@@ -559,18 +563,18 @@ window.CLAIM_COORD_MAPS["nh-life"] = {
       "x": 121.3,
       "y": 87.4,
       "w": 67.3,
-      "h": 13.0,
+      "h": 13,
       "fs": 9.6,
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민번호란)",
+      "k": "insuredRrn",
+      "label": "주민등록번호",
       "x": 233.2,
       "y": 87.4,
       "w": 98.9,
-      "h": 13.0,
-      "fs": 8.0,
+      "h": 13,
+      "fs": 8,
       "weight": 600
     },
     {
@@ -579,18 +583,18 @@ window.CLAIM_COORD_MAPS["nh-life"] = {
       "x": 377.2,
       "y": 87.4,
       "w": 95.6,
-      "h": 13.0,
-      "fs": 9.0,
+      "h": 13,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "onsetY",
       "label": "발병(사고) 연도",
-      "x": 168.0,
+      "x": 168,
       "y": 161.5,
-      "w": 40.0,
+      "w": 40,
       "h": 13.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
@@ -599,9 +603,9 @@ window.CLAIM_COORD_MAPS["nh-life"] = {
       "label": "발병(사고) 월",
       "x": 220.5,
       "y": 161.5,
-      "w": 20.0,
+      "w": 20,
       "h": 13.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
@@ -612,18 +616,18 @@ window.CLAIM_COORD_MAPS["nh-life"] = {
       "y": 161.5,
       "w": 19.5,
       "h": 13.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "claimText",
       "label": "사고경위(구체적으로 작성)",
-      "x": 228.0,
+      "x": 228,
       "y": 172.5,
-      "w": 245.0,
-      "h": 13.0,
-      "fs": 8.0,
+      "w": 245,
+      "h": 13,
+      "fs": 8,
       "weight": 500
     },
     {
@@ -632,7 +636,7 @@ window.CLAIM_COORD_MAPS["nh-life"] = {
       "x": 251.9,
       "y": 218.9,
       "w": 80.7,
-      "h": 22.0,
+      "h": 22,
       "fs": 8.2,
       "weight": 600,
       "lines": 2
@@ -643,7 +647,7 @@ window.CLAIM_COORD_MAPS["nh-life"] = {
       "x": 121.3,
       "y": 267.1,
       "w": 67.3,
-      "h": 13.0,
+      "h": 13,
       "fs": 9.6,
       "weight": 700
     },
@@ -652,8 +656,8 @@ window.CLAIM_COORD_MAPS["nh-life"] = {
       "label": "수익자 — 피보험자와의 관계",
       "x": 527.7,
       "y": 286.6,
-      "w": 40.0,
-      "h": 19.0,
+      "w": 40,
+      "h": 19,
       "fs": 8.4,
       "weight": 600,
       "when": "beneficiaryDiff"
@@ -661,30 +665,30 @@ window.CLAIM_COORD_MAPS["nh-life"] = {
     {
       "k": "bank",
       "label": "은행명",
-      "x": 154.0,
-      "y": 361.0,
-      "w": 105.0,
-      "h": 15.0,
-      "fs": 9.0,
+      "x": 154,
+      "y": 361,
+      "w": 105,
+      "h": 15,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "accountHolder",
       "label": "예금주",
       "x": 294.5,
-      "y": 361.0,
-      "w": 105.0,
-      "h": 15.0,
-      "fs": 9.0,
+      "y": 361,
+      "w": 105,
+      "h": 15,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "accountNo",
       "label": "계좌번호",
-      "x": 442.0,
-      "y": 361.0,
-      "w": 124.0,
-      "h": 15.0,
+      "x": 442,
+      "y": 361,
+      "w": 124,
+      "h": 15,
       "fs": 9.2,
       "weight": 600
     },
@@ -693,42 +697,42 @@ window.CLAIM_COORD_MAPS["nh-life"] = {
       "label": "청구일 연도",
       "x": 133.5,
       "y": 671.5,
-      "w": 41.0,
-      "h": 13.0,
-      "fs": 9.0,
+      "w": 41,
+      "h": 13,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "dateM",
       "label": "청구일 월",
-      "x": 185.0,
+      "x": 185,
       "y": 671.5,
-      "w": 36.0,
-      "h": 13.0,
-      "fs": 9.0,
+      "w": 36,
+      "h": 13,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "dateD",
       "label": "청구일 일",
-      "x": 231.0,
+      "x": 231,
       "y": 671.5,
-      "w": 36.0,
-      "h": 13.0,
-      "fs": 9.0,
+      "w": 36,
+      "h": 13,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "beneficiaryFullName",
       "label": "수익자 성명(서명란)",
-      "x": 372.0,
+      "x": 372,
       "y": 671.5,
-      "w": 62.0,
-      "h": 13.0,
-      "fs": 9.0,
+      "w": 62,
+      "h": 13,
+      "fs": 9,
       "weight": 700
     }
   ],
@@ -736,19 +740,19 @@ window.CLAIM_COORD_MAPS["nh-life"] = {
     {
       "when": "cause:질병",
       "label": "사고유형 질병",
-      "x": 129.0,
+      "x": 129,
       "y": 110.4
     },
     {
       "when": "cause:상해",
       "label": "사고유형 재해",
-      "x": 310.0,
+      "x": 310,
       "y": 110.4
     },
     {
       "when": "type:진단비",
       "label": "청구유형 진단",
-      "x": 206.0,
+      "x": 206,
       "y": 128.2
     },
     {
@@ -778,7 +782,7 @@ window.CLAIM_COORD_MAPS["nh-life"] = {
     {
       "when": "always",
       "label": "지급내역 및 지연안내 — 모바일안내장",
-      "x": 129.0,
+      "x": 129,
       "y": 503.4
     },
     {
@@ -790,9 +794,9 @@ window.CLAIM_COORD_MAPS["nh-life"] = {
   ],
   "signature": {
     "label": "수익자 서명",
-    "x": 437.0,
+    "x": 437,
     "y": 670.5,
-    "w": 95.0,
+    "w": 95,
     "h": 15.5
   },
   "previewFile": "nh-life-p1.jpg"
@@ -829,14 +833,15 @@ window.CLAIM_COORD_MAPS["tongyang-life"] = {
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민등록번호란)",
+      "k": "rrn1",
+      "label": "주민등록번호 앞 6자리",
       "x": 244.4,
       "y": 122.9,
-      "w": 115.9,
+      "w": 63.7,
       "h": 13.6,
-      "fs": 8.0,
-      "weight": 600
+      "fs": 8.8,
+      "weight": 700,
+      "align": "center"
     },
     {
       "k": "phone",
@@ -845,7 +850,7 @@ window.CLAIM_COORD_MAPS["tongyang-life"] = {
       "y": 122.9,
       "w": 107.1,
       "h": 13.6,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
@@ -872,9 +877,9 @@ window.CLAIM_COORD_MAPS["tongyang-life"] = {
     {
       "k": "bank",
       "label": "금융기관명",
-      "x": 175.0,
-      "y": 242.0,
-      "w": 67.0,
+      "x": 175,
+      "y": 242,
+      "w": 67,
       "h": 14.5,
       "fs": 8.8,
       "weight": 600
@@ -882,31 +887,31 @@ window.CLAIM_COORD_MAPS["tongyang-life"] = {
     {
       "k": "accountNo",
       "label": "계좌번호",
-      "x": 290.0,
-      "y": 242.0,
-      "w": 118.0,
+      "x": 290,
+      "y": 242,
+      "w": 118,
       "h": 14.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "accountHolder",
       "label": "예금주",
       "x": 449.5,
-      "y": 242.0,
-      "w": 108.0,
+      "y": 242,
+      "w": 108,
       "h": 14.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "onsetY",
       "label": "발병(사고) 일시 연도",
-      "x": 180.0,
-      "y": 486.0,
-      "w": 39.0,
+      "x": 180,
+      "y": 486,
+      "w": 39,
       "h": 13.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
@@ -914,10 +919,10 @@ window.CLAIM_COORD_MAPS["tongyang-life"] = {
       "k": "onsetM",
       "label": "발병(사고) 일시 월",
       "x": 230.5,
-      "y": 486.0,
-      "w": 22.0,
+      "y": 486,
+      "w": 22,
       "h": 13.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
@@ -925,19 +930,19 @@ window.CLAIM_COORD_MAPS["tongyang-life"] = {
       "k": "onsetD",
       "label": "발병(사고) 일시 일",
       "x": 264.5,
-      "y": 486.0,
-      "w": 22.0,
+      "y": 486,
+      "w": 22,
       "h": 13.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "claimText",
       "label": "사고(발병) 경위",
-      "x": 180.0,
+      "x": 180,
       "y": 497.2,
-      "w": 140.0,
+      "w": 140,
       "h": 11.8,
       "fs": 7.8,
       "weight": 500
@@ -947,7 +952,7 @@ window.CLAIM_COORD_MAPS["tongyang-life"] = {
       "label": "청구병명(실손 통원/처방 청구시)",
       "x": 158.5,
       "y": 511.2,
-      "w": 228.0,
+      "w": 228,
       "h": 11.5,
       "fs": 8.4,
       "weight": 600
@@ -955,9 +960,9 @@ window.CLAIM_COORD_MAPS["tongyang-life"] = {
     {
       "k": "dateY",
       "label": "접수일자 연도 끝 2자리",
-      "x": 146.0,
+      "x": 146,
       "y": 644.3,
-      "w": 21.0,
+      "w": 21,
       "h": 11.5,
       "fs": 8.8,
       "weight": 700,
@@ -966,9 +971,9 @@ window.CLAIM_COORD_MAPS["tongyang-life"] = {
     {
       "k": "dateM",
       "label": "접수일자 월",
-      "x": 179.0,
+      "x": 179,
       "y": 644.3,
-      "w": 19.0,
+      "w": 19,
       "h": 11.5,
       "fs": 8.8,
       "weight": 700,
@@ -977,9 +982,9 @@ window.CLAIM_COORD_MAPS["tongyang-life"] = {
     {
       "k": "dateD",
       "label": "접수일자 일",
-      "x": 209.0,
+      "x": 209,
       "y": 644.3,
-      "w": 19.0,
+      "w": 19,
       "h": 11.5,
       "fs": 8.8,
       "weight": 700,
@@ -988,9 +993,9 @@ window.CLAIM_COORD_MAPS["tongyang-life"] = {
     {
       "k": "beneficiaryFullName",
       "label": "청구인(수익자) 성명",
-      "x": 380.0,
+      "x": 380,
       "y": 644.3,
-      "w": 36.0,
+      "w": 36,
       "h": 11.5,
       "fs": 8.8,
       "weight": 700
@@ -1060,7 +1065,7 @@ window.CLAIM_COORD_MAPS["tongyang-life"] = {
     {
       "when": "type:수술",
       "label": "청구사유 수술",
-      "x": 156.0,
+      "x": 156,
       "y": 460.5
     },
     {
@@ -1090,9 +1095,9 @@ window.CLAIM_COORD_MAPS["tongyang-life"] = {
   ],
   "signature": {
     "label": "청구인(수익자) 서명",
-    "x": 418.0,
+    "x": 418,
     "y": 643.2,
-    "w": 59.0,
+    "w": 59,
     "h": 13.5
   },
   "previewFile": "tongyang-life-p1.jpg"
@@ -1126,31 +1131,66 @@ window.CLAIM_COORD_MAPS["metlife"] = {
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민번호란)",
+      "k": "rrn1",
+      "label": "주민등록번호 앞 6자리",
       "x": 276.5,
-      "y": 240.1,
-      "w": 112.0,
-      "h": 22.9,
-      "fs": 8.0,
-      "weight": 600
+      "y": 237.6,
+      "w": 54.5,
+      "h": 25.4,
+      "fs": 9.6,
+      "weight": 700,
+      "align": "center"
     },
     {
-      "k": "phone",
-      "label": "피보험자 휴대폰",
-      "x": 437.0,
-      "y": 240.0,
-      "w": 118.0,
-      "h": 20.0,
-      "fs": 9.0,
-      "weight": 600
+      "k": "rrn2",
+      "label": "주민등록번호 뒤 7자리",
+      "x": 337.0,
+      "y": 237.6,
+      "w": 51.5,
+      "h": 25.4,
+      "fs": 9.6,
+      "weight": 700,
+      "align": "center"
+    },
+    {
+      "k": "phone1",
+      "label": "휴대전화 앞 3자리",
+      "x": 437.4,
+      "y": 237.6,
+      "w": 35.1,
+      "h": 25.4,
+      "fs": 9.6,
+      "weight": 700,
+      "align": "center"
+    },
+    {
+      "k": "phone2",
+      "label": "휴대전화 가운데 4자리",
+      "x": 478.5,
+      "y": 237.6,
+      "w": 27.2,
+      "h": 25.4,
+      "fs": 9.6,
+      "weight": 700,
+      "align": "center"
+    },
+    {
+      "k": "phone3",
+      "label": "휴대전화 끝 4자리",
+      "x": 511.7,
+      "y": 237.6,
+      "w": 44.4,
+      "h": 25.4,
+      "fs": 9.6,
+      "weight": 700,
+      "align": "center"
     },
     {
       "k": "onsetY",
       "label": "발생(발병)일시 연도",
-      "x": 258.0,
-      "y": 159.0,
-      "w": 36.0,
+      "x": 258,
+      "y": 159,
+      "w": 36,
       "h": 14.5,
       "fs": 8.8,
       "weight": 700,
@@ -1160,10 +1200,10 @@ window.CLAIM_COORD_MAPS["metlife"] = {
       "k": "onsetM",
       "label": "발생(발병)일시 월",
       "x": 304.5,
-      "y": 159.0,
+      "y": 159,
       "w": 11.5,
       "h": 14.5,
-      "fs": 8.0,
+      "fs": 8,
       "weight": 700,
       "align": "center"
     },
@@ -1171,20 +1211,20 @@ window.CLAIM_COORD_MAPS["metlife"] = {
       "k": "onsetD",
       "label": "발생(발병)일시 일",
       "x": 325.5,
-      "y": 159.0,
+      "y": 159,
       "w": 11.5,
       "h": 14.5,
-      "fs": 8.0,
+      "fs": 8,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "claimText",
       "label": "발생경위",
-      "x": 121.0,
+      "x": 121,
       "y": 177.5,
-      "w": 220.0,
-      "h": 29.0,
+      "w": 220,
+      "h": 29,
       "fs": 8.2,
       "weight": 500,
       "lines": 3
@@ -1193,7 +1233,7 @@ window.CLAIM_COORD_MAPS["metlife"] = {
       "k": "beneficiaryName",
       "label": "수익자 성명",
       "x": 122.1,
-      "y": 323.0,
+      "y": 323,
       "w": 104.5,
       "h": 12.6,
       "fs": 9.4,
@@ -1206,36 +1246,36 @@ window.CLAIM_COORD_MAPS["metlife"] = {
       "y": 432.1,
       "w": 111.7,
       "h": 12.6,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "accountHolder",
       "label": "예금주",
-      "x": 438.0,
+      "x": 438,
       "y": 431.5,
-      "w": 118.0,
+      "w": 118,
       "h": 14.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "accountNo",
       "label": "계좌번호",
-      "x": 276.0,
+      "x": 276,
       "y": 447.5,
-      "w": 275.0,
+      "w": 275,
       "h": 13.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "dateY",
       "label": "작성일 연도",
-      "x": 62.0,
-      "y": 675.0,
-      "w": 40.0,
-      "h": 15.0,
+      "x": 62,
+      "y": 675,
+      "w": 40,
+      "h": 15,
       "fs": 9.2,
       "weight": 700,
       "align": "center"
@@ -1244,9 +1284,9 @@ window.CLAIM_COORD_MAPS["metlife"] = {
       "k": "dateM",
       "label": "작성일 월",
       "x": 116.5,
-      "y": 675.0,
+      "y": 675,
       "w": 14.5,
-      "h": 15.0,
+      "h": 15,
       "fs": 9.2,
       "weight": 700,
       "align": "center"
@@ -1255,9 +1295,9 @@ window.CLAIM_COORD_MAPS["metlife"] = {
       "k": "dateD",
       "label": "작성일 일",
       "x": 143.5,
-      "y": 675.0,
+      "y": 675,
       "w": 14.5,
-      "h": 15.0,
+      "h": 15,
       "fs": 9.2,
       "weight": 700,
       "align": "center"
@@ -1265,10 +1305,10 @@ window.CLAIM_COORD_MAPS["metlife"] = {
     {
       "k": "beneficiaryFullName",
       "label": "수익자(청구자) 성명",
-      "x": 261.0,
-      "y": 676.0,
-      "w": 30.0,
-      "h": 17.0,
+      "x": 261,
+      "y": 676,
+      "w": 30,
+      "h": 17,
       "fs": 9.2,
       "weight": 700
     }
@@ -1326,14 +1366,14 @@ window.CLAIM_COORD_MAPS["metlife"] = {
       "when": "always",
       "label": "안내방법 — 문자(알림톡)",
       "x": 99.3,
-      "y": 476.0
+      "y": 476
     }
   ],
   "signature": {
     "label": "수익자(청구자) 서명",
-    "x": 292.0,
+    "x": 292,
     "y": 675.5,
-    "w": 52.0,
+    "w": 52,
     "h": 18.5
   },
   "previewFile": "metlife-p1.jpg"
@@ -1359,40 +1399,75 @@ window.CLAIM_COORD_MAPS["db-life"] = {
     {
       "k": "insuredName",
       "label": "피보험자 성명",
-      "x": 116.0,
+      "x": 116,
       "y": 130.5,
-      "w": 72.0,
-      "h": 16.0,
+      "w": 72,
+      "h": 16,
       "fs": 9.4,
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민번호란)",
+      "k": "rrn1",
+      "label": "주민등록번호 앞 6자리",
       "x": 227.0,
-      "y": 130.5,
-      "w": 111.0,
-      "h": 16.0,
-      "fs": 8.0,
-      "weight": 600
+      "y": 127.8,
+      "w": 36.4,
+      "h": 20.6,
+      "fs": 9.0,
+      "weight": 700,
+      "align": "center"
     },
     {
-      "k": "phone",
-      "label": "피보험자 휴대전화",
-      "x": 377.0,
-      "y": 130.5,
-      "w": 111.0,
-      "h": 16.0,
+      "k": "rrn2",
+      "label": "주민등록번호 뒤 7자리",
+      "x": 271.3,
+      "y": 127.8,
+      "w": 66.7,
+      "h": 20.6,
       "fs": 9.0,
-      "weight": 600
+      "weight": 700,
+      "align": "center"
+    },
+    {
+      "k": "phone1",
+      "label": "휴대전화 앞 3자리",
+      "x": 375.0,
+      "y": 127.8,
+      "w": 11.4,
+      "h": 20.6,
+      "fs": 9.0,
+      "weight": 700,
+      "align": "center"
+    },
+    {
+      "k": "phone2",
+      "label": "휴대전화 가운데 4자리",
+      "x": 394.3,
+      "y": 127.8,
+      "w": 45.7,
+      "h": 20.6,
+      "fs": 9.0,
+      "weight": 700,
+      "align": "center"
+    },
+    {
+      "k": "phone3",
+      "label": "휴대전화 끝 4자리",
+      "x": 447.9,
+      "y": 127.8,
+      "w": 40.3,
+      "h": 20.6,
+      "fs": 9.0,
+      "weight": 700,
+      "align": "center"
     },
     {
       "k": "beneficiaryName",
       "label": "수익자 성명",
-      "x": 116.0,
-      "y": 154.0,
-      "w": 72.0,
-      "h": 16.0,
+      "x": 116,
+      "y": 154,
+      "w": 72,
+      "h": 16,
       "fs": 9.4,
       "weight": 700
     },
@@ -1400,9 +1475,9 @@ window.CLAIM_COORD_MAPS["db-life"] = {
       "k": "beneficiaryRelation",
       "label": "수익자 — 피보험자와 관계",
       "x": 551.5,
-      "y": 154.0,
+      "y": 154,
       "w": 28.5,
-      "h": 16.0,
+      "h": 16,
       "fs": 8.2,
       "weight": 600,
       "when": "beneficiaryDiff"
@@ -1410,73 +1485,73 @@ window.CLAIM_COORD_MAPS["db-life"] = {
     {
       "k": "bank",
       "label": "은행",
-      "x": 98.0,
-      "y": 325.0,
-      "w": 84.0,
+      "x": 98,
+      "y": 325,
+      "w": 84,
       "h": 12.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "accountNo",
       "label": "계좌번호",
       "x": 244.2,
-      "y": 324.0,
+      "y": 324,
       "w": 149.7,
       "h": 12.9,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "accountHolder",
       "label": "예금주",
       "x": 436.5,
-      "y": 324.0,
+      "y": 324,
       "w": 143.1,
       "h": 12.9,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "onsetY",
       "label": "사고 일시 연도",
-      "x": 137.0,
-      "y": 473.0,
-      "w": 41.0,
-      "h": 13.0,
-      "fs": 9.0,
+      "x": 137,
+      "y": 473,
+      "w": 41,
+      "h": 13,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "onsetM",
       "label": "사고 일시 월",
-      "x": 189.0,
-      "y": 473.0,
-      "w": 25.0,
-      "h": 13.0,
-      "fs": 9.0,
+      "x": 189,
+      "y": 473,
+      "w": 25,
+      "h": 13,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "onsetD",
       "label": "사고 일시 일",
-      "x": 225.0,
-      "y": 473.0,
-      "w": 26.0,
-      "h": 13.0,
-      "fs": 9.0,
+      "x": 225,
+      "y": 473,
+      "w": 26,
+      "h": 13,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "claimText",
       "label": "사고 경위(구체적으로 작성)",
-      "x": 97.0,
+      "x": 97,
       "y": 503.5,
-      "w": 247.0,
-      "h": 32.0,
+      "w": 247,
+      "h": 32,
       "fs": 8.4,
       "weight": 500,
       "lines": 3
@@ -1484,20 +1559,20 @@ window.CLAIM_COORD_MAPS["db-life"] = {
     {
       "k": "diagnosis",
       "label": "병명(진단명)",
-      "x": 399.0,
+      "x": 399,
       "y": 491.5,
-      "w": 181.0,
+      "w": 181,
       "h": 13.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "dateY",
       "label": "청구 일자 연도",
-      "x": 88.0,
-      "y": 730.0,
-      "w": 56.0,
-      "h": 16.0,
+      "x": 88,
+      "y": 730,
+      "w": 56,
+      "h": 16,
       "fs": 9.4,
       "weight": 700,
       "align": "center"
@@ -1505,10 +1580,10 @@ window.CLAIM_COORD_MAPS["db-life"] = {
     {
       "k": "dateM",
       "label": "청구 일자 월",
-      "x": 158.0,
-      "y": 730.0,
-      "w": 36.0,
-      "h": 16.0,
+      "x": 158,
+      "y": 730,
+      "w": 36,
+      "h": 16,
       "fs": 9.4,
       "weight": 700,
       "align": "center"
@@ -1516,10 +1591,10 @@ window.CLAIM_COORD_MAPS["db-life"] = {
     {
       "k": "dateD",
       "label": "청구 일자 일",
-      "x": 207.0,
-      "y": 730.0,
-      "w": 33.0,
-      "h": 16.0,
+      "x": 207,
+      "y": 730,
+      "w": 33,
+      "h": 16,
       "fs": 9.4,
       "weight": 700,
       "align": "center"
@@ -1527,9 +1602,9 @@ window.CLAIM_COORD_MAPS["db-life"] = {
     {
       "k": "beneficiaryFullName",
       "label": "수익자(청구인) 성명",
-      "x": 367.0,
-      "y": 717.0,
-      "w": 60.0,
+      "x": 367,
+      "y": 717,
+      "w": 60,
       "h": 14.5,
       "fs": 9.2,
       "weight": 700
@@ -1599,9 +1674,9 @@ window.CLAIM_COORD_MAPS["db-life"] = {
   ],
   "signature": {
     "label": "수익자(청구인) 서명",
-    "x": 440.0,
+    "x": 440,
     "y": 716.5,
-    "w": 88.0,
+    "w": 88,
     "h": 15.5
   },
   "previewFile": "db-life-p1.jpg"
@@ -1631,30 +1706,30 @@ window.CLAIM_COORD_MAPS["miraeasset-life"] = {
       "k": "insuredName",
       "label": "피보험자 성명",
       "x": 93,
-      "y": 82.0,
+      "y": 82,
       "w": 90,
-      "h": 15.0,
+      "h": 15,
       "fs": 9.2,
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민등록번호란)",
-      "x": 263,
-      "y": 82,
-      "w": 104,
-      "h": 15,
-      "fs": 8.0,
+      "k": "insuredRrn",
+      "label": "주민등록번호",
+      "x": 270.6,
+      "y": 83.0,
+      "w": 89.6,
+      "h": 13.0,
+      "fs": 8.2,
       "weight": 600
     },
     {
       "k": "phone",
       "label": "피보험자 휴대전화 번호",
-      "x": 93,
-      "y": 102,
-      "w": 90,
-      "h": 14,
-      "fs": 9.0,
+      "x": 100.6,
+      "y": 102.0,
+      "w": 75.3,
+      "h": 14.0,
+      "fs": 8.6,
       "weight": 600
     },
     {
@@ -1664,16 +1739,16 @@ window.CLAIM_COORD_MAPS["miraeasset-life"] = {
       "y": 192,
       "w": 90,
       "h": 14,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 700
     },
     {
       "k": "phone",
       "label": "보험수익자 연락처",
-      "x": 426,
-      "y": 192,
-      "w": 128,
-      "h": 14,
+      "x": 433.8,
+      "y": 192.0,
+      "w": 132.0,
+      "h": 14.0,
       "fs": 8.6,
       "weight": 600
     },
@@ -1710,10 +1785,10 @@ window.CLAIM_COORD_MAPS["miraeasset-life"] = {
     {
       "k": "onsetY",
       "label": "사고일시 연도",
-      "x": 152.0,
-      "y": 396.0,
-      "w": 41.0,
-      "h": 13.0,
+      "x": 152,
+      "y": 396,
+      "w": 41,
+      "h": 13,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -1721,10 +1796,10 @@ window.CLAIM_COORD_MAPS["miraeasset-life"] = {
     {
       "k": "onsetM",
       "label": "사고일시 월",
-      "x": 211.0,
-      "y": 396.0,
-      "w": 36.0,
-      "h": 13.0,
+      "x": 211,
+      "y": 396,
+      "w": 36,
+      "h": 13,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -1732,10 +1807,10 @@ window.CLAIM_COORD_MAPS["miraeasset-life"] = {
     {
       "k": "onsetD",
       "label": "사고일시 일",
-      "x": 264.0,
-      "y": 396.0,
-      "w": 33.0,
-      "h": 13.0,
+      "x": 264,
+      "y": 396,
+      "w": 33,
+      "h": 13,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -1743,10 +1818,10 @@ window.CLAIM_COORD_MAPS["miraeasset-life"] = {
     {
       "k": "claimText",
       "label": "사고경위(육하원칙 작성)",
-      "x": 186.0,
-      "y": 409.0,
-      "w": 362.0,
-      "h": 20.0,
+      "x": 186,
+      "y": 409,
+      "w": 362,
+      "h": 20,
       "fs": 8.6,
       "weight": 500,
       "lines": 2
@@ -1754,20 +1829,20 @@ window.CLAIM_COORD_MAPS["miraeasset-life"] = {
     {
       "k": "diagnosis",
       "label": "실손의료비 청구시 병명",
-      "x": 182.0,
-      "y": 460.0,
-      "w": 118.0,
-      "h": 18.0,
-      "fs": 9.0,
+      "x": 182,
+      "y": 460,
+      "w": 118,
+      "h": 18,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "dateY",
       "label": "작성일 연도 끝 2자리",
-      "x": 78.0,
-      "y": 603.0,
-      "w": 40.0,
-      "h": 14.0,
+      "x": 78,
+      "y": 603,
+      "w": 40,
+      "h": 14,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -1775,10 +1850,10 @@ window.CLAIM_COORD_MAPS["miraeasset-life"] = {
     {
       "k": "dateM",
       "label": "작성일 월",
-      "x": 136.0,
-      "y": 603.0,
-      "w": 27.0,
-      "h": 14.0,
+      "x": 136,
+      "y": 603,
+      "w": 27,
+      "h": 14,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -1786,10 +1861,10 @@ window.CLAIM_COORD_MAPS["miraeasset-life"] = {
     {
       "k": "dateD",
       "label": "작성일 일",
-      "x": 183.0,
-      "y": 603.0,
-      "w": 26.0,
-      "h": 14.0,
+      "x": 183,
+      "y": 603,
+      "w": 26,
+      "h": 14,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -1797,12 +1872,23 @@ window.CLAIM_COORD_MAPS["miraeasset-life"] = {
     {
       "k": "beneficiaryFullName",
       "label": "청구인 성명",
-      "x": 397.0,
-      "y": 602.0,
-      "w": 22.0,
-      "h": 14.0,
-      "fs": 7.6,
+      "x": 314.0,
+      "y": 600.0,
+      "w": 64.0,
+      "h": 16.0,
+      "fs": 8.8,
       "weight": 700
+    },
+    {
+      "k": "beneficiaryRelation",
+      "label": "사고자와의 관계",
+      "x": 519.0,
+      "y": 601.0,
+      "w": 50.0,
+      "h": 15.0,
+      "fs": 8.8,
+      "weight": 600,
+      "when": "beneficiaryDiff"
     }
   ],
   "ticks": [
@@ -1893,10 +1979,10 @@ window.CLAIM_COORD_MAPS["miraeasset-life"] = {
   ],
   "signature": {
     "label": "청구인 서명",
-    "x": 457.0,
-    "y": 600.0,
-    "w": 50.0,
-    "h": 17.0
+    "x": 406.0,
+    "y": 599.0,
+    "w": 44.0,
+    "h": 18.0
   },
   "previewFile": "miraeasset-life-p1.jpg"
 };
@@ -1929,9 +2015,9 @@ window.CLAIM_COORD_MAPS["kyobo-life"] = {
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민번호란)",
-      "x": 217.0,
+      "k": "insuredRrn",
+      "label": "주민등록번호",
+      "x": 217,
       "y": 81.4,
       "w": 107.4,
       "h": 19.6,
@@ -1961,10 +2047,10 @@ window.CLAIM_COORD_MAPS["kyobo-life"] = {
     {
       "k": "onsetY",
       "label": "발병(사고) 연도",
-      "x": 120.0,
+      "x": 120,
       "y": 275.5,
-      "w": 26.0,
-      "h": 15.0,
+      "w": 26,
+      "h": 15,
       "fs": 9.4,
       "weight": 700,
       "align": "center"
@@ -1972,10 +2058,10 @@ window.CLAIM_COORD_MAPS["kyobo-life"] = {
     {
       "k": "onsetM",
       "label": "발병(사고) 월",
-      "x": 158.0,
+      "x": 158,
       "y": 275.5,
-      "w": 18.0,
-      "h": 15.0,
+      "w": 18,
+      "h": 15,
       "fs": 9.4,
       "weight": 700,
       "align": "center"
@@ -1983,10 +2069,10 @@ window.CLAIM_COORD_MAPS["kyobo-life"] = {
     {
       "k": "onsetD",
       "label": "발병(사고) 일",
-      "x": 188.0,
+      "x": 188,
       "y": 275.5,
-      "w": 18.0,
-      "h": 15.0,
+      "w": 18,
+      "h": 15,
       "fs": 9.4,
       "weight": 700,
       "align": "center"
@@ -1994,10 +2080,10 @@ window.CLAIM_COORD_MAPS["kyobo-life"] = {
     {
       "k": "claimText",
       "label": "사고경위(질병은 증상 및 치료내용)",
-      "x": 205.0,
+      "x": 205,
       "y": 290.5,
-      "w": 360.0,
-      "h": 25.0,
+      "w": 360,
+      "h": 25,
       "fs": 8.8,
       "weight": 500,
       "lines": 2
@@ -2015,9 +2101,9 @@ window.CLAIM_COORD_MAPS["kyobo-life"] = {
     {
       "k": "bank",
       "label": "은행명",
-      "x": 139.0,
-      "y": 415.0,
-      "w": 76.0,
+      "x": 139,
+      "y": 415,
+      "w": 76,
       "h": 17.5,
       "fs": 9.2,
       "weight": 600
@@ -2025,9 +2111,9 @@ window.CLAIM_COORD_MAPS["kyobo-life"] = {
     {
       "k": "accountNo",
       "label": "계좌번호",
-      "x": 258.0,
-      "y": 415.0,
-      "w": 166.0,
+      "x": 258,
+      "y": 415,
+      "w": 166,
       "h": 17.5,
       "fs": 9.4,
       "weight": 600
@@ -2036,8 +2122,8 @@ window.CLAIM_COORD_MAPS["kyobo-life"] = {
       "k": "accountHolder",
       "label": "예금주",
       "x": 459.5,
-      "y": 415.0,
-      "w": 25.0,
+      "y": 415,
+      "w": 25,
       "h": 17.5,
       "fs": 8.4,
       "weight": 600
@@ -2048,7 +2134,7 @@ window.CLAIM_COORD_MAPS["kyobo-life"] = {
       "x": 337.5,
       "y": 693.7,
       "w": 93.2,
-      "h": 21.0,
+      "h": 21,
       "fs": 9.4,
       "weight": 600
     },
@@ -2056,10 +2142,10 @@ window.CLAIM_COORD_MAPS["kyobo-life"] = {
       "k": "beneficiaryRelation",
       "label": "피보험자와의 관계(청구자 정보)",
       "x": 494.5,
-      "y": 744.0,
-      "w": 71.0,
-      "h": 21.0,
-      "fs": 9.0,
+      "y": 744,
+      "w": 71,
+      "h": 21,
+      "fs": 9,
       "weight": 600,
       "when": "beneficiaryDiff"
     }
@@ -2092,20 +2178,20 @@ window.CLAIM_COORD_MAPS["kyobo-life"] = {
     {
       "when": "type:진단비",
       "label": "청구내용 진단",
-      "x": 338.0,
+      "x": 338,
       "y": 212.3
     },
     {
       "when": "cause:질병",
       "label": "사고유형 질병",
       "x": 83.6,
-      "y": 236.0
+      "y": 236
     },
     {
       "when": "cause:상해",
       "label": "사고유형 재해",
       "x": 141.4,
-      "y": 236.0
+      "y": 236
     },
     {
       "when": "always",
@@ -2122,10 +2208,10 @@ window.CLAIM_COORD_MAPS["kyobo-life"] = {
   ],
   "signature": {
     "label": "수익자(청구자) 서명",
-    "x": 481.0,
-    "y": 692.0,
-    "w": 84.0,
-    "h": 22.0
+    "x": 481,
+    "y": 692,
+    "w": 84,
+    "h": 22
   },
   "previewFile": "kyobo-life-p1.jpg"
 };
@@ -2138,8 +2224,8 @@ window.CLAIM_COORD_MAPS["kb-life"] = {
   "name": "KB라이프생명",
   "fileLabel": "KB라이프생명 보험금 청구서(개인) 8P · 2026년 9월 개정",
   "pdfFile": "official-forms/09_KB라이프생명_청구서.pdf",
-  "pageW": 595.0,
-  "pageH": 842.0,
+  "pageW": 595,
+  "pageH": 842,
   "pages": 8,
   "claimPages": [
     0
@@ -2152,19 +2238,19 @@ window.CLAIM_COORD_MAPS["kb-life"] = {
       "label": "피보험자 성명",
       "x": 130.1,
       "y": 322.9,
-      "w": 80.0,
+      "w": 80,
       "h": 11.2,
       "fs": 9.2,
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민번호란)",
+      "k": "insuredRrn",
+      "label": "주민등록번호",
       "x": 254.8,
       "y": 322.9,
       "w": 81.2,
       "h": 11.2,
-      "fs": 8.0,
+      "fs": 8,
       "weight": 600
     },
     {
@@ -2182,7 +2268,7 @@ window.CLAIM_COORD_MAPS["kb-life"] = {
       "label": "수익자(청구자) 성명",
       "x": 130.1,
       "y": 337.1,
-      "w": 80.0,
+      "w": 80,
       "h": 11.2,
       "fs": 9.2,
       "weight": 700
@@ -2192,7 +2278,7 @@ window.CLAIM_COORD_MAPS["kb-life"] = {
       "label": "피보험자와의 관계",
       "x": 130.1,
       "y": 353.8,
-      "w": 80.0,
+      "w": 80,
       "h": 14.3,
       "fs": 8.8,
       "weight": 600,
@@ -2202,8 +2288,8 @@ window.CLAIM_COORD_MAPS["kb-life"] = {
       "k": "onsetY",
       "label": "사고일시 연도",
       "x": 125.5,
-      "y": 196.0,
-      "w": 30.0,
+      "y": 196,
+      "w": 30,
       "h": 12.5,
       "fs": 8.6,
       "weight": 700,
@@ -2213,7 +2299,7 @@ window.CLAIM_COORD_MAPS["kb-life"] = {
       "k": "onsetM",
       "label": "사고일시 월",
       "x": 166.5,
-      "y": 196.0,
+      "y": 196,
       "w": 18.5,
       "h": 12.5,
       "fs": 8.6,
@@ -2223,9 +2309,9 @@ window.CLAIM_COORD_MAPS["kb-life"] = {
     {
       "k": "onsetD",
       "label": "사고일시 일",
-      "x": 196.0,
-      "y": 196.0,
-      "w": 18.0,
+      "x": 196,
+      "y": 196,
+      "w": 18,
       "h": 12.5,
       "fs": 8.6,
       "weight": 700,
@@ -2235,17 +2321,17 @@ window.CLAIM_COORD_MAPS["kb-life"] = {
       "k": "claimText",
       "label": "상세기재(사고내용)",
       "x": 129.5,
-      "y": 211.0,
-      "w": 207.0,
+      "y": 211,
+      "w": 207,
       "h": 11.5,
-      "fs": 8.0,
+      "fs": 8,
       "weight": 500
     },
     {
       "k": "bank",
       "label": "은행명",
       "x": 161.2,
-      "y": 425.0,
+      "y": 425,
       "w": 125.1,
       "h": 11.2,
       "fs": 8.8,
@@ -2255,7 +2341,7 @@ window.CLAIM_COORD_MAPS["kb-life"] = {
       "k": "accountNo",
       "label": "계좌번호",
       "x": 326.5,
-      "y": 425.0,
+      "y": 425,
       "w": 127.1,
       "h": 11.2,
       "fs": 8.8,
@@ -2265,7 +2351,7 @@ window.CLAIM_COORD_MAPS["kb-life"] = {
       "k": "accountHolder",
       "label": "예금주명",
       "x": 492.6,
-      "y": 425.0,
+      "y": 425,
       "w": 80.1,
       "h": 11.2,
       "fs": 8.8,
@@ -2274,9 +2360,9 @@ window.CLAIM_COORD_MAPS["kb-life"] = {
     {
       "k": "dateY",
       "label": "작성일 연도",
-      "x": 210.0,
+      "x": 210,
       "y": 655.5,
-      "w": 60.0,
+      "w": 60,
       "h": 11.5,
       "fs": 8.8,
       "weight": 700,
@@ -2285,9 +2371,9 @@ window.CLAIM_COORD_MAPS["kb-life"] = {
     {
       "k": "dateM",
       "label": "작성일 월",
-      "x": 286.0,
+      "x": 286,
       "y": 655.5,
-      "w": 25.0,
+      "w": 25,
       "h": 11.5,
       "fs": 8.8,
       "weight": 700,
@@ -2296,9 +2382,9 @@ window.CLAIM_COORD_MAPS["kb-life"] = {
     {
       "k": "dateD",
       "label": "작성일 일",
-      "x": 324.0,
+      "x": 324,
       "y": 655.5,
-      "w": 25.0,
+      "w": 25,
       "h": 11.5,
       "fs": 8.8,
       "weight": 700,
@@ -2307,11 +2393,11 @@ window.CLAIM_COORD_MAPS["kb-life"] = {
     {
       "k": "beneficiaryFullName",
       "label": "수익자(청구자) 성명",
-      "x": 97.0,
-      "y": 681.0,
-      "w": 55.0,
-      "h": 14.0,
-      "fs": 9.0,
+      "x": 97,
+      "y": 681,
+      "w": 55,
+      "h": 14,
+      "fs": 9,
       "weight": 700
     }
   ],
@@ -2362,7 +2448,7 @@ window.CLAIM_COORD_MAPS["kb-life"] = {
       "when": "beneficiarySame",
       "label": "수익자와 동일",
       "x": 354.6,
-      "y": 284.0
+      "y": 284
     },
     {
       "when": "always",
@@ -2373,9 +2459,9 @@ window.CLAIM_COORD_MAPS["kb-life"] = {
   ],
   "signature": {
     "label": "수익자(청구자) 서명",
-    "x": 155.0,
-    "y": 680.0,
-    "w": 55.0,
+    "x": 155,
+    "y": 680,
+    "w": 55,
     "h": 15.5
   },
   "previewFile": "kb-life-p1.jpg"
@@ -2412,23 +2498,23 @@ window.CLAIM_COORD_MAPS["kdb-life"] = {
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민등록번호란)",
+      "k": "insuredRrn",
+      "label": "주민등록번호",
       "x": 298.6,
       "y": 95.6,
       "w": 101.7,
       "h": 18.8,
-      "fs": 8.0,
+      "fs": 8,
       "weight": 600
     },
     {
       "k": "phone",
       "label": "피보험자 휴대폰",
-      "x": 448.0,
-      "y": 96.0,
-      "w": 118.0,
-      "h": 17.0,
-      "fs": 9.0,
+      "x": 448,
+      "y": 96,
+      "w": 118,
+      "h": 17,
+      "fs": 9,
       "weight": 600
     },
     {
@@ -2444,40 +2530,40 @@ window.CLAIM_COORD_MAPS["kdb-life"] = {
     {
       "k": "bank",
       "label": "은행명",
-      "x": 128.0,
-      "y": 247.0,
-      "w": 78.0,
-      "h": 13.0,
+      "x": 128,
+      "y": 247,
+      "w": 78,
+      "h": 13,
       "fs": 8.8,
       "weight": 600
     },
     {
       "k": "accountHolder",
       "label": "예금주",
-      "x": 239.0,
-      "y": 247.0,
-      "w": 72.0,
-      "h": 13.0,
+      "x": 239,
+      "y": 247,
+      "w": 72,
+      "h": 13,
       "fs": 8.8,
       "weight": 600
     },
     {
       "k": "accountNo",
       "label": "계좌번호",
-      "x": 352.0,
-      "y": 247.0,
-      "w": 212.0,
-      "h": 13.0,
+      "x": 352,
+      "y": 247,
+      "w": 212,
+      "h": 13,
       "fs": 8.8,
       "weight": 600
     },
     {
       "k": "onsetY",
       "label": "사고일시 연도 끝 2자리",
-      "x": 163.0,
+      "x": 163,
       "y": 432.5,
-      "w": 26.0,
-      "h": 13.0,
+      "w": 26,
+      "h": 13,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -2485,10 +2571,10 @@ window.CLAIM_COORD_MAPS["kdb-life"] = {
     {
       "k": "onsetM",
       "label": "사고일시 월",
-      "x": 199.0,
+      "x": 199,
       "y": 432.5,
-      "w": 23.0,
-      "h": 13.0,
+      "w": 23,
+      "h": 13,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -2496,10 +2582,10 @@ window.CLAIM_COORD_MAPS["kdb-life"] = {
     {
       "k": "onsetD",
       "label": "사고일시 일",
-      "x": 232.0,
+      "x": 232,
       "y": 432.5,
       "w": 18.5,
-      "h": 13.0,
+      "h": 13,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -2507,9 +2593,9 @@ window.CLAIM_COORD_MAPS["kdb-life"] = {
     {
       "k": "claimText",
       "label": "사고경위(질병제외)",
-      "x": 150.0,
-      "y": 451.0,
-      "w": 416.0,
+      "x": 150,
+      "y": 451,
+      "w": 416,
       "h": 14.5,
       "fs": 8.4,
       "weight": 500
@@ -2518,9 +2604,9 @@ window.CLAIM_COORD_MAPS["kdb-life"] = {
       "k": "diagnosis",
       "label": "실손통원 간소화 청구 — 병명",
       "x": 160,
-      "y": 507.0,
+      "y": 507,
       "w": 205,
-      "h": 15.0,
+      "h": 15,
       "fs": 8.8,
       "weight": 600
     },
@@ -2528,8 +2614,8 @@ window.CLAIM_COORD_MAPS["kdb-life"] = {
       "k": "beneficiaryRelation",
       "label": "수익자와의 관계(청구인)",
       "x": 254.5,
-      "y": 728.0,
-      "w": 55.0,
+      "y": 728,
+      "w": 55,
       "h": 14.5,
       "fs": 8.6,
       "weight": 600,
@@ -2538,9 +2624,9 @@ window.CLAIM_COORD_MAPS["kdb-life"] = {
     {
       "k": "beneficiaryFullName",
       "label": "수익자 성명(확인 줄)",
-      "x": 445.0,
+      "x": 445,
       "y": 651.5,
-      "w": 85.0,
+      "w": 85,
       "h": 11.5,
       "fs": 8.8,
       "weight": 700
@@ -2556,7 +2642,7 @@ window.CLAIM_COORD_MAPS["kdb-life"] = {
     {
       "when": "always",
       "label": "지급지연/지급내역안내 — 문자",
-      "x": 397.0,
+      "x": 397,
       "y": 327.4
     },
     {
@@ -2610,9 +2696,9 @@ window.CLAIM_COORD_MAPS["kdb-life"] = {
   ],
   "signature": {
     "label": "수익자(청구인) 서명",
-    "x": 95.0,
-    "y": 727.0,
-    "w": 53.0,
+    "x": 95,
+    "y": 727,
+    "w": 53,
     "h": 16.5
   },
   "previewFile": "kdb-life-p1.jpg"
@@ -2626,8 +2712,8 @@ window.CLAIM_COORD_MAPS["ibk-pension"] = {
   "name": "IBK연금보험",
   "fileLabel": "IBK연금보험 사망보험금 신청서(스캔) 5P",
   "pdfFile": "official-forms/11_IBK연금보험_청구서.pdf",
-  "pageW": 595.0,
-  "pageH": 841.0,
+  "pageW": 595,
+  "pageH": 841,
   "pages": 5,
   "claimPages": [
     0
@@ -2638,19 +2724,19 @@ window.CLAIM_COORD_MAPS["ibk-pension"] = {
     {
       "k": "beneficiaryFullName",
       "label": "사망시수익자명",
-      "x": 266.0,
-      "y": 124.0,
-      "w": 91.0,
-      "h": 17.0,
+      "x": 266,
+      "y": 124,
+      "w": 91,
+      "h": 17,
       "fs": 9.4,
       "weight": 700
     },
     {
       "k": "bank",
       "label": "은행",
-      "x": 60.0,
-      "y": 239.0,
-      "w": 72.0,
+      "x": 60,
+      "y": 239,
+      "w": 72,
       "h": 14.5,
       "fs": 9.2,
       "weight": 600
@@ -2658,9 +2744,9 @@ window.CLAIM_COORD_MAPS["ibk-pension"] = {
     {
       "k": "accountNo",
       "label": "계좌번호",
-      "x": 138.0,
-      "y": 239.0,
-      "w": 289.0,
+      "x": 138,
+      "y": 239,
+      "w": 289,
       "h": 14.5,
       "fs": 9.4,
       "weight": 600
@@ -2668,9 +2754,9 @@ window.CLAIM_COORD_MAPS["ibk-pension"] = {
     {
       "k": "accountHolder",
       "label": "예금주명",
-      "x": 433.0,
-      "y": 239.0,
-      "w": 86.0,
+      "x": 433,
+      "y": 239,
+      "w": 86,
       "h": 14.5,
       "fs": 9.2,
       "weight": 600
@@ -2678,41 +2764,41 @@ window.CLAIM_COORD_MAPS["ibk-pension"] = {
     {
       "k": "accountHolder",
       "label": "예금주(인/서명란)",
-      "x": 363.0,
-      "y": 319.0,
-      "w": 76.0,
-      "h": 17.0,
+      "x": 363,
+      "y": 319,
+      "w": 76,
+      "h": 17,
       "fs": 9.2,
       "weight": 600
     },
     {
       "k": "beneficiaryName",
       "label": "대표수익자명",
-      "x": 406.0,
+      "x": 406,
       "y": 370.5,
-      "w": 35.0,
-      "h": 16.0,
+      "w": 35,
+      "h": 16,
       "fs": 8.6,
       "weight": 700
     },
     {
       "k": "phone",
       "label": "연락처",
-      "x": 376.0,
-      "y": 390.0,
-      "w": 120.0,
-      "h": 15.0,
+      "x": 376,
+      "y": 390,
+      "w": 120,
+      "h": 15,
       "fs": 9.2,
       "weight": 600
     },
     {
       "k": "dateY",
       "label": "작성일 연도",
-      "x": 392.0,
-      "y": 421.0,
-      "w": 36.0,
-      "h": 14.0,
-      "fs": 9.0,
+      "x": 392,
+      "y": 421,
+      "w": 36,
+      "h": 14,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
@@ -2720,9 +2806,9 @@ window.CLAIM_COORD_MAPS["ibk-pension"] = {
       "k": "dateM",
       "label": "작성일 월",
       "x": 445,
-      "y": 421.0,
+      "y": 421,
       "w": 20,
-      "h": 14.0,
+      "h": 14,
       "fs": 8.6,
       "weight": 700,
       "align": "center"
@@ -2731,9 +2817,9 @@ window.CLAIM_COORD_MAPS["ibk-pension"] = {
       "k": "dateD",
       "label": "작성일 일",
       "x": 481,
-      "y": 421.0,
+      "y": 421,
       "w": 20,
-      "h": 14.0,
+      "h": 14,
       "fs": 8.6,
       "weight": 700,
       "align": "center"
@@ -2742,10 +2828,10 @@ window.CLAIM_COORD_MAPS["ibk-pension"] = {
   "ticks": [],
   "signature": {
     "label": "대표수익자명 서명",
-    "x": 443.0,
-    "y": 370.0,
-    "w": 54.0,
-    "h": 18.0
+    "x": 443,
+    "y": 370,
+    "w": 54,
+    "h": 18
   },
   "previewFile": "ibk-pension-p1.jpg"
 };
@@ -2782,24 +2868,59 @@ window.CLAIM_COORD_MAPS["im-life"] = {
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민번호란)",
+      "k": "rrn1",
+      "label": "주민등록번호 앞 6자리",
       "x": 266.7,
       "y": 337.2,
-      "w": 116.9,
+      "w": 56.1,
       "h": 12.9,
-      "fs": 8.0,
-      "weight": 600
+      "fs": 8.6,
+      "weight": 700,
+      "align": "center"
     },
     {
-      "k": "phone",
-      "label": "피보험자 연락처",
-      "x": 451.0,
-      "y": 338.0,
-      "w": 111.0,
-      "h": 13.0,
-      "fs": 8.8,
-      "weight": 600
+      "k": "rrn2",
+      "label": "주민등록번호 뒤 7자리",
+      "x": 330.5,
+      "y": 337.2,
+      "w": 53.1,
+      "h": 12.9,
+      "fs": 8.6,
+      "weight": 700,
+      "align": "center"
+    },
+    {
+      "k": "phone1",
+      "label": "피보험자 연락처 앞 3자리",
+      "x": 453.4,
+      "y": 337.2,
+      "w": 25.6,
+      "h": 12.9,
+      "fs": 8.4,
+      "weight": 700,
+      "align": "center"
+    },
+    {
+      "k": "phone2",
+      "label": "피보험자 연락처 가운데 4자리",
+      "x": 494.1,
+      "y": 337.2,
+      "w": 25.2,
+      "h": 12.9,
+      "fs": 8.4,
+      "weight": 700,
+      "align": "center"
+    },
+    {
+      "k": "phone3",
+      "label": "피보험자 연락처 끝 4자리",
+      "x": 534.5,
+      "y": 337.2,
+      "w": 26.5,
+      "h": 12.9,
+      "fs": 8.4,
+      "weight": 700,
+      "align": "center"
     },
     {
       "k": "beneficiaryName",
@@ -2814,8 +2935,8 @@ window.CLAIM_COORD_MAPS["im-life"] = {
     {
       "k": "onsetY",
       "label": "사고(발병)일시 연도 끝 2자리",
-      "x": 209.0,
-      "y": 189.0,
+      "x": 209,
+      "y": 189,
       "w": 17.5,
       "h": 12.5,
       "fs": 8.4,
@@ -2825,9 +2946,9 @@ window.CLAIM_COORD_MAPS["im-life"] = {
     {
       "k": "onsetM",
       "label": "사고(발병)일시 월",
-      "x": 238.0,
-      "y": 189.0,
-      "w": 18.0,
+      "x": 238,
+      "y": 189,
+      "w": 18,
       "h": 12.5,
       "fs": 8.4,
       "weight": 700,
@@ -2836,9 +2957,9 @@ window.CLAIM_COORD_MAPS["im-life"] = {
     {
       "k": "onsetD",
       "label": "사고(발병)일시 일",
-      "x": 267.0,
-      "y": 189.0,
-      "w": 18.0,
+      "x": 267,
+      "y": 189,
+      "w": 18,
       "h": 12.5,
       "fs": 8.4,
       "weight": 700,
@@ -2847,10 +2968,10 @@ window.CLAIM_COORD_MAPS["im-life"] = {
     {
       "k": "claimText",
       "label": "사고(발병)경위",
-      "x": 198.0,
-      "y": 204.0,
-      "w": 362.0,
-      "h": 24.0,
+      "x": 198,
+      "y": 204,
+      "w": 362,
+      "h": 24,
       "fs": 8.2,
       "weight": 500,
       "lines": 2
@@ -2858,10 +2979,10 @@ window.CLAIM_COORD_MAPS["im-life"] = {
     {
       "k": "diagnosis",
       "label": "실손의료비 청구 시 병명",
-      "x": 158.0,
+      "x": 158,
       "y": 232.5,
-      "w": 98.0,
-      "h": 12.0,
+      "w": 98,
+      "h": 12,
       "fs": 8.4,
       "weight": 600
     },
@@ -2900,61 +3021,84 @@ window.CLAIM_COORD_MAPS["im-life"] = {
       "label": "청구자 관계",
       "x": 224.3,
       "y": 707.4,
-      "w": 44.0,
+      "w": 44,
       "h": 14.8,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600,
       "when": "beneficiaryDiff"
     },
     {
-      "k": "phone",
-      "label": "청구자 연락처",
-      "x": 468.0,
-      "y": 707.0,
-      "w": 94.0,
-      "h": 14.0,
-      "fs": 8.8,
-      "weight": 600
+      "k": "phone1",
+      "label": "청구자 연락처 앞 3자리",
+      "x": 469.4,
+      "y": 706.0,
+      "w": 20.2,
+      "h": 15.7,
+      "fs": 8.6,
+      "weight": 700,
+      "align": "center"
+    },
+    {
+      "k": "phone2",
+      "label": "청구자 연락처 가운데 4자리",
+      "x": 497.9,
+      "y": 706.0,
+      "w": 21.1,
+      "h": 15.7,
+      "fs": 8.6,
+      "weight": 700,
+      "align": "center"
+    },
+    {
+      "k": "phone3",
+      "label": "청구자 연락처 끝 4자리",
+      "x": 527.3,
+      "y": 706.0,
+      "w": 33.7,
+      "h": 15.7,
+      "fs": 8.6,
+      "weight": 700,
+      "align": "center"
     },
     {
       "k": "dateY",
       "label": "작성일 연도 끝 2자리",
-      "x": 244.0,
+      "x": 244,
       "y": 726.5,
-      "w": 32.0,
-      "h": 14.0,
-      "fs": 9.0,
+      "w": 32,
+      "h": 14,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "dateM",
       "label": "작성일 월",
-      "x": 299.0,
+      "x": 299,
       "y": 726.5,
-      "w": 29.0,
-      "h": 14.0,
-      "fs": 9.0,
+      "w": 29,
+      "h": 14,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "dateD",
       "label": "작성일 일",
-      "x": 349.0,
+      "x": 349,
       "y": 726.5,
-      "w": 35.0,
-      "h": 14.0,
-      "fs": 9.0,
+      "w": 35,
+      "h": 14,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "beneficiaryFullName",
       "label": "청구자 성명",
-      "x": 82.0,
+      "x": 82,
       "y": 707.5,
-      "w": 48.0,
+      "w": 48,
       "h": 13.5,
       "fs": 9.2,
       "weight": 700
@@ -2982,7 +3126,7 @@ window.CLAIM_COORD_MAPS["im-life"] = {
     {
       "when": "type:입원",
       "label": "청구사유 입원",
-      "x": 181.0,
+      "x": 181,
       "y": 165.8
     },
     {
@@ -3013,14 +3157,14 @@ window.CLAIM_COORD_MAPS["im-life"] = {
       "when": "always",
       "label": "지급내역(지연) 안내방법 — 문자",
       "x": 502.3,
-      "y": 501.0
+      "y": 501
     }
   ],
   "signature": {
     "label": "청구자 서명(인)",
-    "x": 130.0,
-    "y": 706.0,
-    "w": 48.0,
+    "x": 130,
+    "y": 706,
+    "w": 48,
     "h": 15.5
   },
   "previewFile": "im-life-p1.jpg"
@@ -3034,8 +3178,8 @@ window.CLAIM_COORD_MAPS["heungkuk-life"] = {
   "name": "흥국생명",
   "fileLabel": "흥국생명 보험금 청구서(2026.01.02) 6P 스캔본",
   "pdfFile": "official-forms/13_흥국생명_청구서.pdf",
-  "pageW": 2480.0,
-  "pageH": 3463.0,
+  "pageW": 2480,
+  "pageH": 3463,
   "pages": 6,
   "claimPages": [
     0
@@ -3049,80 +3193,108 @@ window.CLAIM_COORD_MAPS["heungkuk-life"] = {
     {
       "k": "insuredName",
       "label": "피보험자 성명",
-      "x": 374.0,
-      "y": 425.0,
-      "w": 282.0,
-      "h": 64.0,
+      "x": 374,
+      "y": 425,
+      "w": 282,
+      "h": 64,
       "fs": 38,
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민번호란)",
-      "x": 1030.0,
+      "k": "insuredRrn",
+      "label": "주민등록번호",
+      "x": 1025.7,
       "y": 425.0,
-      "w": 1300.0,
+      "w": 1297.9,
       "h": 62.0,
-      "fs": 30,
-      "weight": 600
+      "fs": 44,
+      "weight": 700,
+      "xs": [
+        1070.0,
+        1166.4,
+        1262.85,
+        1359.3,
+        1455.7,
+        1552.15,
+        1697.85,
+        1795.0,
+        1890.7,
+        1987.85,
+        2083.6,
+        2180.7,
+        2279.3
+      ]
     },
     {
       "k": "phone",
-      "label": "피보험자 휴대폰",
-      "x": 1145.0,
+      "label": "휴대전화",
+      "x": 1167.9,
       "y": 530.0,
-      "w": 1170.0,
+      "w": 1155.7,
       "h": 62.0,
-      "fs": 32,
-      "weight": 600
+      "fs": 44,
+      "weight": 700,
+      "xs": [
+        1212.15,
+        1308.95,
+        1405.0,
+        1552.15,
+        1648.6,
+        1745.0,
+        1841.4,
+        1989.3,
+        2086.4,
+        2182.15,
+        2279.3
+      ]
     },
     {
       "k": "beneficiaryName",
       "label": "수익자 성명",
-      "x": 374.0,
-      "y": 900.0,
-      "w": 294.0,
-      "h": 66.0,
+      "x": 374,
+      "y": 900,
+      "w": 294,
+      "h": 66,
       "fs": 38,
       "weight": 700
     },
     {
       "k": "bank",
       "label": "은행명",
-      "x": 374.0,
-      "y": 1405.0,
-      "w": 1080.0,
-      "h": 60.0,
+      "x": 374,
+      "y": 1405,
+      "w": 1080,
+      "h": 60,
       "fs": 34,
       "weight": 600
     },
     {
       "k": "accountHolder",
       "label": "예금주명",
-      "x": 1712.0,
-      "y": 1405.0,
-      "w": 580.0,
-      "h": 60.0,
+      "x": 1712,
+      "y": 1405,
+      "w": 580,
+      "h": 60,
       "fs": 34,
       "weight": 600
     },
     {
       "k": "accountNo",
       "label": "계좌번호(숫자만)",
-      "x": 440.0,
-      "y": 1495.0,
-      "w": 1840.0,
-      "h": 70.0,
+      "x": 440,
+      "y": 1495,
+      "w": 1840,
+      "h": 70,
       "fs": 34,
       "weight": 600
     },
     {
       "k": "onsetY",
       "label": "사고일시 연도",
-      "x": 433.0,
-      "y": 2196.0,
-      "w": 377.0,
-      "h": 88.0,
+      "x": 433,
+      "y": 2196,
+      "w": 377,
+      "h": 88,
       "fs": 38,
       "weight": 700,
       "align": "center"
@@ -3130,10 +3302,10 @@ window.CLAIM_COORD_MAPS["heungkuk-life"] = {
     {
       "k": "onsetM",
       "label": "사고일시 월",
-      "x": 861.0,
-      "y": 2196.0,
-      "w": 185.0,
-      "h": 88.0,
+      "x": 861,
+      "y": 2196,
+      "w": 185,
+      "h": 88,
       "fs": 38,
       "weight": 700,
       "align": "center"
@@ -3141,10 +3313,10 @@ window.CLAIM_COORD_MAPS["heungkuk-life"] = {
     {
       "k": "onsetD",
       "label": "사고일시 일",
-      "x": 1099.0,
-      "y": 2196.0,
-      "w": 184.0,
-      "h": 88.0,
+      "x": 1099,
+      "y": 2196,
+      "w": 184,
+      "h": 88,
       "fs": 38,
       "weight": 700,
       "align": "center"
@@ -3152,30 +3324,30 @@ window.CLAIM_COORD_MAPS["heungkuk-life"] = {
     {
       "k": "claimText",
       "label": "사고경위",
-      "x": 374.0,
-      "y": 2310.0,
-      "w": 1910.0,
-      "h": 60.0,
+      "x": 374,
+      "y": 2310,
+      "w": 1910,
+      "h": 60,
       "fs": 32,
       "weight": 500
     },
     {
       "k": "diagnosis",
       "label": "병명",
-      "x": 374.0,
-      "y": 2400.0,
-      "w": 760.0,
-      "h": 80.0,
+      "x": 374,
+      "y": 2400,
+      "w": 760,
+      "h": 80,
       "fs": 36,
       "weight": 600
     },
     {
       "k": "dateY",
       "label": "작성일 연도 끝 2자리",
-      "x": 205.0,
-      "y": 3125.0,
-      "w": 78.0,
-      "h": 62.0,
+      "x": 205,
+      "y": 3125,
+      "w": 78,
+      "h": 62,
       "fs": 38,
       "weight": 700,
       "align": "center"
@@ -3183,10 +3355,10 @@ window.CLAIM_COORD_MAPS["heungkuk-life"] = {
     {
       "k": "dateM",
       "label": "작성일 월",
-      "x": 337.0,
-      "y": 3125.0,
-      "w": 110.0,
-      "h": 62.0,
+      "x": 337,
+      "y": 3125,
+      "w": 110,
+      "h": 62,
       "fs": 38,
       "weight": 700,
       "align": "center"
@@ -3194,10 +3366,10 @@ window.CLAIM_COORD_MAPS["heungkuk-life"] = {
     {
       "k": "dateD",
       "label": "작성일 일",
-      "x": 503.0,
-      "y": 3125.0,
-      "w": 94.0,
-      "h": 62.0,
+      "x": 503,
+      "y": 3125,
+      "w": 94,
+      "h": 62,
       "fs": 38,
       "weight": 700,
       "align": "center"
@@ -3205,10 +3377,10 @@ window.CLAIM_COORD_MAPS["heungkuk-life"] = {
     {
       "k": "beneficiaryFullName",
       "label": "수익자(청구인) 성명",
-      "x": 1602.0,
-      "y": 3125.0,
-      "w": 205.0,
-      "h": 62.0,
+      "x": 1602,
+      "y": 3125,
+      "w": 205,
+      "h": 62,
       "fs": 38,
       "weight": 700
     }
@@ -3217,20 +3389,20 @@ window.CLAIM_COORD_MAPS["heungkuk-life"] = {
     {
       "when": "beneficiarySame",
       "label": "피보험자와의 관계 — 본인",
-      "x": 477.0,
-      "y": 805.0
+      "x": 477,
+      "y": 805
     },
     {
       "when": "cause:질병",
       "label": "청구유형 질병",
-      "x": 477.0,
-      "y": 2048.0
+      "x": 477,
+      "y": 2048
     },
     {
       "when": "cause:상해",
       "label": "청구유형 재해",
-      "x": 754.0,
-      "y": 2048.0
+      "x": 754,
+      "y": 2048
     },
     {
       "when": "type:진단비",
@@ -3265,28 +3437,28 @@ window.CLAIM_COORD_MAPS["heungkuk-life"] = {
     {
       "when": "always",
       "label": "분할보험금 — 일시금 신청",
-      "x": 1840.0,
-      "y": 1652.0
+      "x": 1840,
+      "y": 1652
     },
     {
       "when": "always",
       "label": "진행과정 문자메세지 안내 — 동의",
-      "x": 996.0,
-      "y": 2676.0
+      "x": 996,
+      "y": 2676
     },
     {
       "when": "always",
       "label": "보험금 지급내역 안내 — 문자",
-      "x": 996.0,
-      "y": 2793.0
+      "x": 996,
+      "y": 2793
     }
   ],
   "signature": {
     "label": "수익자(청구인) 서명",
-    "x": 2070.0,
-    "y": 3120.0,
-    "w": 225.0,
-    "h": 68.0
+    "x": 2070,
+    "y": 3120,
+    "w": 225,
+    "h": 68
   },
   "previewFile": "heungkuk-life-p1.jpg"
 };
@@ -3323,13 +3495,13 @@ window.CLAIM_COORD_MAPS["abl-life"] = {
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민등록번호란)",
+      "k": "insuredRrn",
+      "label": "주민등록번호",
       "x": 281.6,
       "y": 94.3,
       "w": 112.8,
       "h": 13.2,
-      "fs": 8.0,
+      "fs": 8,
       "weight": 600
     },
     {
@@ -3396,9 +3568,9 @@ window.CLAIM_COORD_MAPS["abl-life"] = {
     {
       "k": "dateY",
       "label": "접수일자 연도 끝 2자리",
-      "x": 99.0,
+      "x": 99,
       "y": 602.5,
-      "w": 17.0,
+      "w": 17,
       "h": 13.5,
       "fs": 8.2,
       "weight": 700,
@@ -3407,9 +3579,9 @@ window.CLAIM_COORD_MAPS["abl-life"] = {
     {
       "k": "dateM",
       "label": "접수일자 월",
-      "x": 128.0,
+      "x": 128,
       "y": 602.5,
-      "w": 20.0,
+      "w": 20,
       "h": 13.5,
       "fs": 8.6,
       "weight": 700,
@@ -3418,9 +3590,9 @@ window.CLAIM_COORD_MAPS["abl-life"] = {
     {
       "k": "dateD",
       "label": "접수일자 일",
-      "x": 160.0,
+      "x": 160,
       "y": 602.5,
-      "w": 22.0,
+      "w": 22,
       "h": 13.5,
       "fs": 8.6,
       "weight": 700,
@@ -3429,10 +3601,10 @@ window.CLAIM_COORD_MAPS["abl-life"] = {
     {
       "k": "beneficiaryFullName",
       "label": "보험수익자 성명",
-      "x": 313.0,
-      "y": 600.0,
-      "w": 82.0,
-      "h": 22.0,
+      "x": 313,
+      "y": 600,
+      "w": 82,
+      "h": 22,
       "fs": 9.4,
       "weight": 700
     },
@@ -3450,10 +3622,10 @@ window.CLAIM_COORD_MAPS["abl-life"] = {
     {
       "k": "onsetY",
       "label": "사고(발병)일시 연도",
-      "x": 118.0,
+      "x": 118,
       "y": 507.5,
-      "w": 51.0,
-      "h": 16.0,
+      "w": 51,
+      "h": 16,
       "fs": 9.2,
       "weight": 700,
       "align": "center",
@@ -3465,7 +3637,7 @@ window.CLAIM_COORD_MAPS["abl-life"] = {
       "x": 188.5,
       "y": 507.5,
       "w": 31.5,
-      "h": 16.0,
+      "h": 16,
       "fs": 9.2,
       "weight": 700,
       "align": "center",
@@ -3477,7 +3649,7 @@ window.CLAIM_COORD_MAPS["abl-life"] = {
       "x": 239.5,
       "y": 507.5,
       "w": 31.5,
-      "h": 16.0,
+      "h": 16,
       "fs": 9.2,
       "weight": 700,
       "align": "center",
@@ -3486,10 +3658,10 @@ window.CLAIM_COORD_MAPS["abl-life"] = {
     {
       "k": "claimText",
       "label": "사고(발병)경위",
-      "x": 186.0,
-      "y": 550.0,
-      "w": 368.0,
-      "h": 23.0,
+      "x": 186,
+      "y": 550,
+      "w": 368,
+      "h": 23,
       "fs": 8.2,
       "weight": 500,
       "lines": 2,
@@ -3519,7 +3691,7 @@ window.CLAIM_COORD_MAPS["abl-life"] = {
       "when": "cause:질병",
       "label": "사고유형 질병",
       "x": 126.2,
-      "y": 218.0,
+      "y": 218,
       "pageIndex": 1
     },
     {
@@ -3560,10 +3732,10 @@ window.CLAIM_COORD_MAPS["abl-life"] = {
   ],
   "signature": {
     "label": "보험수익자 서명",
-    "x": 472.0,
-    "y": 599.0,
-    "w": 82.0,
-    "h": 24.0
+    "x": 472,
+    "y": 599,
+    "w": 82,
+    "h": 24
   },
   "previewFile": "abl-life-p1.jpg"
 };
@@ -3576,8 +3748,8 @@ window.CLAIM_COORD_MAPS["lina-life"] = {
   "name": "라이나생명",
   "fileLabel": "라이나생명 보험금 청구서(11P)",
   "pdfFile": "official-forms/15_라이나생명_청구서.pdf",
-  "pageW": 595.0,
-  "pageH": 842.0,
+  "pageW": 595,
+  "pageH": 842,
   "pages": 11,
   "claimPages": [
     0
@@ -3591,50 +3763,78 @@ window.CLAIM_COORD_MAPS["lina-life"] = {
     {
       "k": "insuredName",
       "label": "피보험자 성명",
-      "x": 80.0,
-      "y": 189.0,
-      "w": 68.0,
-      "h": 17.0,
+      "x": 80,
+      "y": 189,
+      "w": 68,
+      "h": 17,
       "fs": 9.6,
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민등록번호란)",
-      "x": 208.0,
-      "y": 189.0,
-      "w": 162.0,
-      "h": 17.0,
-      "fs": 8.2,
-      "weight": 600
+      "k": "insuredRrn",
+      "label": "주민등록번호",
+      "x": 206.6,
+      "y": 183.7,
+      "w": 164.3,
+      "h": 22.6,
+      "fs": 10.5,
+      "weight": 700,
+      "xs": [
+        212.55,
+        224.35,
+        236.25,
+        248.15,
+        260.05,
+        271.95,
+        293.65,
+        305.55,
+        317.45,
+        329.3,
+        341.15,
+        353.05,
+        364.95
+      ]
     },
     {
       "k": "phone",
-      "label": "피보험자 연락처",
-      "x": 402.0,
-      "y": 189.0,
-      "w": 150.0,
-      "h": 17.0,
-      "fs": 9.0,
-      "weight": 600
+      "label": "연락처",
+      "x": 401.0,
+      "y": 183.8,
+      "w": 152.4,
+      "h": 23.1,
+      "fs": 10.5,
+      "weight": 700,
+      "xs": [
+        406.95,
+        418.85,
+        430.75,
+        453.6,
+        465.4,
+        477.25,
+        489.15,
+        512.1,
+        523.9,
+        535.7,
+        547.5
+      ]
     },
     {
       "k": "beneficiaryName",
       "label": "보험계약의 수익자 성명",
-      "x": 80.0,
-      "y": 249.0,
-      "w": 68.0,
-      "h": 17.0,
+      "x": 80,
+      "y": 249,
+      "w": 68,
+      "h": 17,
       "fs": 9.6,
       "weight": 700
     },
     {
       "k": "beneficiaryRelation",
       "label": "피보험자 관계 — 그외",
-      "x": 478.0,
-      "y": 312.0,
-      "w": 56.0,
-      "h": 18.0,
+      "x": 478,
+      "y": 312,
+      "w": 56,
+      "h": 18,
       "fs": 8.8,
       "weight": 600,
       "when": "beneficiaryDiff"
@@ -3646,7 +3846,7 @@ window.CLAIM_COORD_MAPS["lina-life"] = {
       "y": 341.6,
       "w": 65.9,
       "h": 21.9,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
@@ -3656,16 +3856,16 @@ window.CLAIM_COORD_MAPS["lina-life"] = {
       "y": 341.6,
       "w": 122.6,
       "h": 21.9,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "accountHolder",
       "label": "실소유주 — 그외",
-      "x": 478.0,
-      "y": 343.0,
-      "w": 56.0,
-      "h": 18.0,
+      "x": 478,
+      "y": 343,
+      "w": 56,
+      "h": 18,
       "fs": 8.8,
       "weight": 600,
       "when": "beneficiaryDiff"
@@ -3674,9 +3874,9 @@ window.CLAIM_COORD_MAPS["lina-life"] = {
       "k": "onsetY",
       "label": "사고일시 연도",
       "x": 159.1,
-      "y": 528.0,
-      "w": 58.0,
-      "h": 18.0,
+      "y": 528,
+      "w": 58,
+      "h": 18,
       "fs": 9.4,
       "weight": 700,
       "align": "center"
@@ -3685,9 +3885,9 @@ window.CLAIM_COORD_MAPS["lina-life"] = {
       "k": "onsetM",
       "label": "사고일시 월",
       "x": 235.6,
-      "y": 528.0,
-      "w": 25.0,
-      "h": 18.0,
+      "y": 528,
+      "w": 25,
+      "h": 18,
       "fs": 9.2,
       "weight": 700,
       "align": "center"
@@ -3696,9 +3896,9 @@ window.CLAIM_COORD_MAPS["lina-life"] = {
       "k": "onsetD",
       "label": "사고일시 일",
       "x": 280.2,
-      "y": 528.0,
-      "w": 29.0,
-      "h": 18.0,
+      "y": 528,
+      "w": 29,
+      "h": 18,
       "fs": 9.2,
       "weight": 700,
       "align": "center"
@@ -3706,10 +3906,10 @@ window.CLAIM_COORD_MAPS["lina-life"] = {
     {
       "k": "claimText",
       "label": "사고경위",
-      "x": 161.0,
-      "y": 549.0,
-      "w": 242.0,
-      "h": 28.0,
+      "x": 161,
+      "y": 549,
+      "w": 242,
+      "h": 28,
       "fs": 8.2,
       "weight": 500,
       "lines": 2
@@ -3717,8 +3917,8 @@ window.CLAIM_COORD_MAPS["lina-life"] = {
     {
       "k": "dateY",
       "label": "작성일 연도 끝 2자리",
-      "x": 444.0,
-      "y": 747.0,
+      "x": 444,
+      "y": 747,
       "w": 22.5,
       "h": 12.5,
       "fs": 8.4,
@@ -3729,8 +3929,8 @@ window.CLAIM_COORD_MAPS["lina-life"] = {
       "k": "dateM",
       "label": "작성일 월",
       "x": 482.4,
-      "y": 747.0,
-      "w": 20.0,
+      "y": 747,
+      "w": 20,
       "h": 12.5,
       "fs": 8.4,
       "weight": 700,
@@ -3740,8 +3940,8 @@ window.CLAIM_COORD_MAPS["lina-life"] = {
       "k": "dateD",
       "label": "작성일 일",
       "x": 515.2,
-      "y": 747.0,
-      "w": 22.0,
+      "y": 747,
+      "w": 22,
       "h": 12.5,
       "fs": 8.4,
       "weight": 700,
@@ -3750,10 +3950,10 @@ window.CLAIM_COORD_MAPS["lina-life"] = {
     {
       "k": "beneficiaryFullName",
       "label": "보험수익자 성명",
-      "x": 110.0,
-      "y": 790.0,
-      "w": 96.0,
-      "h": 15.0,
+      "x": 110,
+      "y": 790,
+      "w": 96,
+      "h": 15,
       "fs": 9.4,
       "weight": 700
     }
@@ -3805,31 +4005,31 @@ window.CLAIM_COORD_MAPS["lina-life"] = {
       "when": "type:진단비",
       "label": "청구유형 진단",
       "x": 177.9,
-      "y": 508.0
+      "y": 508
     },
     {
       "when": "type:수술",
       "label": "청구유형 수술",
       "x": 274.7,
-      "y": 508.0
+      "y": 508
     },
     {
       "when": "type:입원",
       "label": "청구유형 입원",
-      "x": 311.0,
-      "y": 508.0
+      "x": 311,
+      "y": 508
     },
     {
       "when": "type:통원",
       "label": "청구유형 통원",
       "x": 349.1,
-      "y": 508.0
+      "y": 508
     },
     {
       "when": "type:실손",
       "label": "청구유형 실손",
       "x": 385.4,
-      "y": 508.0
+      "y": 508
     },
     {
       "when": "always",
@@ -3841,14 +4041,14 @@ window.CLAIM_COORD_MAPS["lina-life"] = {
       "when": "always",
       "label": "지급절차 안내 동의",
       "x": 533.1,
-      "y": 720.0
+      "y": 720
     }
   ],
   "signature": {
     "label": "보험수익자 서명 또는 날인",
-    "x": 212.0,
-    "y": 789.0,
-    "w": 70.0,
+    "x": 212,
+    "y": 789,
+    "w": 70,
     "h": 15.5
   },
   "previewFile": "lina-life-p1.jpg"
@@ -3880,27 +4080,27 @@ window.CLAIM_COORD_MAPS["shinhan-life"] = {
       "label": "피보험자 성명",
       "x": 172.5,
       "y": 329.6,
-      "w": 92.0,
+      "w": 92,
       "h": 12.1,
       "fs": 9.2,
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민번호란)",
+      "k": "insuredRrn",
+      "label": "주민등록번호",
       "x": 319.6,
       "y": 329.6,
       "w": 101.3,
       "h": 12.1,
-      "fs": 8.0,
+      "fs": 8,
       "weight": 600
     },
     {
       "k": "phone",
       "label": "피보험자 휴대폰",
-      "x": 470.0,
-      "y": 330.0,
-      "w": 96.0,
+      "x": 470,
+      "y": 330,
+      "w": 96,
       "h": 11.5,
       "fs": 8.6,
       "weight": 600
@@ -3909,8 +4109,8 @@ window.CLAIM_COORD_MAPS["shinhan-life"] = {
       "k": "beneficiaryName",
       "label": "수익자 성명",
       "x": 172.5,
-      "y": 377.0,
-      "w": 92.0,
+      "y": 377,
+      "w": 92,
       "h": 12.4,
       "fs": 9.2,
       "weight": 700
@@ -3918,10 +4118,10 @@ window.CLAIM_COORD_MAPS["shinhan-life"] = {
     {
       "k": "beneficiaryRelation",
       "label": "피보험자와 관계 — 기타",
-      "x": 386.0,
-      "y": 361.0,
-      "w": 91.0,
-      "h": 12.0,
+      "x": 386,
+      "y": 361,
+      "w": 91,
+      "h": 12,
       "fs": 8.4,
       "weight": 600,
       "when": "beneficiaryDiff"
@@ -3929,11 +4129,11 @@ window.CLAIM_COORD_MAPS["shinhan-life"] = {
     {
       "k": "onsetY",
       "label": "사고(발병)일시 연도 끝 2자리",
-      "x": 172.0,
-      "y": 155.0,
-      "w": 15.0,
+      "x": 172,
+      "y": 155,
+      "w": 15,
       "h": 11.5,
-      "fs": 8.0,
+      "fs": 8,
       "weight": 700,
       "align": "center"
     },
@@ -3941,10 +4141,10 @@ window.CLAIM_COORD_MAPS["shinhan-life"] = {
       "k": "onsetM",
       "label": "사고(발병)일시 월",
       "x": 197.5,
-      "y": 155.0,
+      "y": 155,
       "w": 16.5,
       "h": 11.5,
-      "fs": 8.0,
+      "fs": 8,
       "weight": 700,
       "align": "center"
     },
@@ -3952,19 +4152,19 @@ window.CLAIM_COORD_MAPS["shinhan-life"] = {
       "k": "onsetD",
       "label": "사고(발병)일시 일",
       "x": 224.5,
-      "y": 155.0,
-      "w": 15.0,
+      "y": 155,
+      "w": 15,
       "h": 11.5,
-      "fs": 8.0,
+      "fs": 8,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "claimText",
       "label": "사고(발병)경위",
-      "x": 160.0,
+      "x": 160,
       "y": 170.5,
-      "w": 148.0,
+      "w": 148,
       "h": 12.5,
       "fs": 8.2,
       "weight": 500
@@ -3972,9 +4172,9 @@ window.CLAIM_COORD_MAPS["shinhan-life"] = {
     {
       "k": "diagnosis",
       "label": "병명",
-      "x": 332.0,
+      "x": 332,
       "y": 170.5,
-      "w": 232.0,
+      "w": 232,
       "h": 12.5,
       "fs": 8.4,
       "weight": 600
@@ -3982,19 +4182,19 @@ window.CLAIM_COORD_MAPS["shinhan-life"] = {
     {
       "k": "bank",
       "label": "은행명",
-      "x": 141.0,
-      "y": 246.0,
-      "w": 36.0,
+      "x": 141,
+      "y": 246,
+      "w": 36,
       "h": 11.5,
-      "fs": 8.0,
+      "fs": 8,
       "weight": 600
     },
     {
       "k": "accountHolder",
       "label": "예금주",
-      "x": 208.0,
-      "y": 246.0,
-      "w": 50.0,
+      "x": 208,
+      "y": 246,
+      "w": 50,
       "h": 11.5,
       "fs": 8.4,
       "weight": 600
@@ -4002,9 +4202,9 @@ window.CLAIM_COORD_MAPS["shinhan-life"] = {
     {
       "k": "accountNo",
       "label": "계좌번호",
-      "x": 297.0,
-      "y": 246.0,
-      "w": 136.0,
+      "x": 297,
+      "y": 246,
+      "w": 136,
       "h": 11.5,
       "fs": 8.4,
       "weight": 600
@@ -4014,9 +4214,9 @@ window.CLAIM_COORD_MAPS["shinhan-life"] = {
       "label": "작성일 연도 끝 2자리",
       "x": 140.5,
       "y": 661.5,
-      "w": 22.0,
+      "w": 22,
       "h": 11.5,
-      "fs": 8.0,
+      "fs": 8,
       "weight": 700,
       "align": "center"
     },
@@ -4025,7 +4225,7 @@ window.CLAIM_COORD_MAPS["shinhan-life"] = {
       "label": "작성일 월",
       "x": 173.5,
       "y": 661.5,
-      "w": 23.0,
+      "w": 23,
       "h": 11.5,
       "fs": 8.4,
       "weight": 700,
@@ -4036,7 +4236,7 @@ window.CLAIM_COORD_MAPS["shinhan-life"] = {
       "label": "작성일 일",
       "x": 207.5,
       "y": 661.5,
-      "w": 21.0,
+      "w": 21,
       "h": 11.5,
       "fs": 8.4,
       "weight": 700,
@@ -4045,11 +4245,11 @@ window.CLAIM_COORD_MAPS["shinhan-life"] = {
     {
       "k": "beneficiaryFullName",
       "label": "보험수익자(청구자) 성명",
-      "x": 353.0,
+      "x": 353,
       "y": 661.5,
-      "w": 45.0,
-      "h": 12.0,
-      "fs": 9.0,
+      "w": 45,
+      "h": 12,
+      "fs": 9,
       "weight": 700
     }
   ],
@@ -4057,7 +4257,7 @@ window.CLAIM_COORD_MAPS["shinhan-life"] = {
     {
       "when": "cause:질병",
       "label": "발생원인 질병",
-      "x": 106.0,
+      "x": 106,
       "y": 95.3
     },
     {
@@ -4106,15 +4306,15 @@ window.CLAIM_COORD_MAPS["shinhan-life"] = {
       "when": "always",
       "label": "심사 진행현황 안내방법 — 문자메세지(알림톡)",
       "x": 108.4,
-      "y": 499.0
+      "y": 499
     }
   ],
   "signature": {
     "label": "보험수익자(청구자) 서명",
-    "x": 400.0,
+    "x": 400,
     "y": 660.5,
-    "w": 51.0,
-    "h": 14.0
+    "w": 51,
+    "h": 14
   },
   "previewFile": "shinhan-life-p1.jpg"
 };
@@ -4150,23 +4350,35 @@ window.CLAIM_COORD_MAPS["chubb-life"] = {
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민등록번호란)",
-      "x": 165.0,
-      "y": 120.0,
-      "w": 175.0,
-      "h": 12.5,
-      "fs": 8.2,
-      "weight": 600
+      "k": "rrn1",
+      "label": "주민등록번호 앞 6자리",
+      "x": 167.4,
+      "y": 117.9,
+      "w": 189.9,
+      "h": 16.8,
+      "fs": 9.0,
+      "weight": 700,
+      "align": "center"
+    },
+    {
+      "k": "rrn2",
+      "label": "주민등록번호 뒤 7자리",
+      "x": 365.8,
+      "y": 117.9,
+      "w": 186.8,
+      "h": 16.8,
+      "fs": 9.0,
+      "weight": 700,
+      "align": "center"
     },
     {
       "k": "phone",
       "label": "피보험자 휴대전화",
-      "x": 405.0,
+      "x": 405,
       "y": 100.5,
-      "w": 148.0,
+      "w": 148,
       "h": 13.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
@@ -4182,41 +4394,41 @@ window.CLAIM_COORD_MAPS["chubb-life"] = {
     {
       "k": "bank",
       "label": "은행명",
-      "x": 148.0,
-      "y": 236.0,
-      "w": 100.0,
+      "x": 148,
+      "y": 236,
+      "w": 100,
       "h": 13.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "accountNo",
       "label": "계좌번호",
-      "x": 304.0,
-      "y": 236.0,
-      "w": 140.0,
+      "x": 304,
+      "y": 236,
+      "w": 140,
       "h": 13.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "accountHolder",
       "label": "예금주",
-      "x": 490.0,
-      "y": 236.0,
-      "w": 62.0,
+      "x": 490,
+      "y": 236,
+      "w": 62,
       "h": 13.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "onsetY",
       "label": "사고일시 연도",
-      "x": 156.0,
+      "x": 156,
       "y": 171.5,
-      "w": 38.0,
+      "w": 38,
       "h": 13.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
@@ -4225,9 +4437,9 @@ window.CLAIM_COORD_MAPS["chubb-life"] = {
       "label": "사고일시 월",
       "x": 205.5,
       "y": 171.5,
-      "w": 38.0,
+      "w": 38,
       "h": 13.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
@@ -4236,18 +4448,18 @@ window.CLAIM_COORD_MAPS["chubb-life"] = {
       "label": "사고일시 일",
       "x": 254.5,
       "y": 171.5,
-      "w": 38.0,
+      "w": 38,
       "h": 13.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "claimText",
       "label": "사고경위",
-      "x": 156.0,
+      "x": 156,
       "y": 185.5,
-      "w": 396.0,
+      "w": 396,
       "h": 13.5,
       "fs": 8.8,
       "weight": 500
@@ -4255,10 +4467,10 @@ window.CLAIM_COORD_MAPS["chubb-life"] = {
     {
       "k": "dateY",
       "label": "작성일 연도 끝 2자리",
-      "x": 228.0,
+      "x": 228,
       "y": 504.5,
-      "w": 38.0,
-      "h": 13.0,
+      "w": 38,
+      "h": 13,
       "fs": 9.2,
       "weight": 700,
       "align": "center"
@@ -4266,10 +4478,10 @@ window.CLAIM_COORD_MAPS["chubb-life"] = {
     {
       "k": "dateM",
       "label": "작성일 월",
-      "x": 280.0,
+      "x": 280,
       "y": 504.5,
-      "w": 38.0,
-      "h": 13.0,
+      "w": 38,
+      "h": 13,
       "fs": 9.2,
       "weight": 700,
       "align": "center"
@@ -4277,10 +4489,10 @@ window.CLAIM_COORD_MAPS["chubb-life"] = {
     {
       "k": "dateD",
       "label": "작성일 일",
-      "x": 331.0,
+      "x": 331,
       "y": 504.5,
-      "w": 38.0,
-      "h": 13.0,
+      "w": 38,
+      "h": 13,
       "fs": 9.2,
       "weight": 700,
       "align": "center"
@@ -4288,9 +4500,9 @@ window.CLAIM_COORD_MAPS["chubb-life"] = {
     {
       "k": "beneficiaryFullName",
       "label": "수익자 성명",
-      "x": 338.0,
-      "y": 527.0,
-      "w": 120.0,
+      "x": 338,
+      "y": 527,
+      "w": 120,
       "h": 13.5,
       "fs": 9.4,
       "weight": 700
@@ -4342,9 +4554,9 @@ window.CLAIM_COORD_MAPS["chubb-life"] = {
   ],
   "signature": {
     "label": "수익자 서명",
-    "x": 472.0,
+    "x": 472,
     "y": 525.5,
-    "w": 80.0,
+    "w": 80,
     "h": 16.5
   },
   "previewFile": "chubb-life-p1.jpg"
@@ -4379,24 +4591,52 @@ window.CLAIM_COORD_MAPS["hana-life"] = {
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민번호란)",
-      "x": 317.0,
-      "y": 236.5,
+      "k": "insuredRrn",
+      "label": "주민등록번호",
+      "x": 316.6,
+      "y": 234.6,
       "w": 212.0,
-      "h": 15.0,
-      "fs": 8.4,
-      "weight": 600
+      "h": 17.0,
+      "fs": 10.8,
+      "weight": 700,
+      "xs": [
+        323.1,
+        339.0,
+        354.85,
+        370.7,
+        386.6,
+        402.5,
+        426.85,
+        442.7,
+        458.6,
+        474.5,
+        490.35,
+        506.2,
+        522.1
+      ]
     },
     {
       "k": "phone",
-      "label": "피보험자 휴대전화",
-      "x": 317.0,
-      "y": 255.5,
-      "w": 188.0,
-      "h": 15.0,
-      "fs": 8.8,
-      "weight": 600
+      "label": "휴대전화",
+      "x": 316.6,
+      "y": 254.3,
+      "w": 188.8,
+      "h": 17.0,
+      "fs": 10.8,
+      "weight": 700,
+      "xs": [
+        323.1,
+        339.0,
+        354.85,
+        379.25,
+        395.1,
+        411.0,
+        426.85,
+        451.25,
+        467.1,
+        483.0,
+        498.85
+      ]
     },
     {
       "k": "beneficiaryName",
@@ -4412,40 +4652,40 @@ window.CLAIM_COORD_MAPS["hana-life"] = {
       "k": "bank",
       "label": "은행명",
       "x": 136.3,
-      "y": 670.0,
+      "y": 670,
       "w": 168.6,
       "h": 15.8,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "accountHolder",
       "label": "예금주",
-      "x": 362.0,
-      "y": 670.0,
-      "w": 130.0,
-      "h": 14.0,
+      "x": 362,
+      "y": 670,
+      "w": 130,
+      "h": 14,
       "fs": 8.6,
       "weight": 600
     },
     {
       "k": "accountNo",
       "label": "계좌번호",
-      "x": 147.0,
-      "y": 690.0,
-      "w": 248.0,
-      "h": 15.0,
+      "x": 147,
+      "y": 690,
+      "w": 248,
+      "h": 15,
       "fs": 8.8,
       "weight": 600
     },
     {
       "k": "onsetY",
       "label": "재해사고 일자 연도",
-      "x": 144.0,
+      "x": 144,
       "y": 308.5,
       "w": 60.5,
       "h": 15.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 700,
       "align": "center",
       "pageIndex": 1
@@ -4453,11 +4693,11 @@ window.CLAIM_COORD_MAPS["hana-life"] = {
     {
       "k": "onsetM",
       "label": "재해사고 일자 월",
-      "x": 216.0,
+      "x": 216,
       "y": 308.5,
-      "w": 29.0,
+      "w": 29,
       "h": 15.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 700,
       "align": "center",
       "pageIndex": 1
@@ -4465,11 +4705,11 @@ window.CLAIM_COORD_MAPS["hana-life"] = {
     {
       "k": "onsetD",
       "label": "재해사고 일자 일",
-      "x": 256.0,
+      "x": 256,
       "y": 308.5,
-      "w": 29.0,
+      "w": 29,
       "h": 15.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 700,
       "align": "center",
       "pageIndex": 1
@@ -4477,9 +4717,9 @@ window.CLAIM_COORD_MAPS["hana-life"] = {
     {
       "k": "claimText",
       "label": "재해사고 경위",
-      "x": 136.0,
+      "x": 136,
       "y": 328.5,
-      "w": 414.0,
+      "w": 414,
       "h": 15.5,
       "fs": 8.6,
       "weight": 500,
@@ -4489,10 +4729,10 @@ window.CLAIM_COORD_MAPS["hana-life"] = {
       "k": "dateY",
       "label": "작성일자 연도",
       "x": 103.5,
-      "y": 614.0,
-      "w": 60.0,
-      "h": 17.0,
-      "fs": 9.0,
+      "y": 614,
+      "w": 60,
+      "h": 17,
+      "fs": 9,
       "weight": 700,
       "align": "center",
       "pageIndex": 1
@@ -4501,10 +4741,10 @@ window.CLAIM_COORD_MAPS["hana-life"] = {
       "k": "dateM",
       "label": "작성일자 월",
       "x": 175.5,
-      "y": 614.0,
+      "y": 614,
       "w": 28.5,
-      "h": 17.0,
-      "fs": 9.0,
+      "h": 17,
+      "fs": 9,
       "weight": 700,
       "align": "center",
       "pageIndex": 1
@@ -4513,10 +4753,10 @@ window.CLAIM_COORD_MAPS["hana-life"] = {
       "k": "dateD",
       "label": "작성일자 일",
       "x": 215.7,
-      "y": 614.0,
+      "y": 614,
       "w": 28.5,
-      "h": 17.0,
-      "fs": 9.0,
+      "h": 17,
+      "fs": 9,
       "weight": 700,
       "align": "center",
       "pageIndex": 1
@@ -4524,10 +4764,10 @@ window.CLAIM_COORD_MAPS["hana-life"] = {
     {
       "k": "beneficiaryFullName",
       "label": "수익자(청구인) 성명",
-      "x": 325.0,
-      "y": 616.0,
-      "w": 82.0,
-      "h": 15.0,
+      "x": 325,
+      "y": 616,
+      "w": 82,
+      "h": 15,
       "fs": 9.2,
       "weight": 700,
       "pageIndex": 1
@@ -4535,10 +4775,10 @@ window.CLAIM_COORD_MAPS["hana-life"] = {
     {
       "k": "beneficiaryRelation",
       "label": "관계",
-      "x": 484.0,
-      "y": 616.0,
-      "w": 66.0,
-      "h": 15.0,
+      "x": 484,
+      "y": 616,
+      "w": 66,
+      "h": 15,
       "fs": 8.8,
       "weight": 600,
       "when": "beneficiaryDiff",
@@ -4576,28 +4816,28 @@ window.CLAIM_COORD_MAPS["hana-life"] = {
       "when": "type:진단비",
       "label": "청구유형 진단",
       "x": 262.2,
-      "y": 217.0,
+      "y": 217,
       "pageIndex": 1
     },
     {
       "when": "type:수술",
       "label": "청구유형 수술",
       "x": 336.9,
-      "y": 217.0,
+      "y": 217,
       "pageIndex": 1
     },
     {
       "when": "type:입원",
       "label": "청구유형 입원",
       "x": 411.5,
-      "y": 217.0,
+      "y": 217,
       "pageIndex": 1
     },
     {
       "when": "type:통원",
       "label": "청구유형 통원",
       "x": 486.2,
-      "y": 217.0,
+      "y": 217,
       "pageIndex": 1
     },
     {
@@ -4618,16 +4858,16 @@ window.CLAIM_COORD_MAPS["hana-life"] = {
       "when": "always",
       "label": "지급내역 결과 안내 — 우편",
       "x": 217.9,
-      "y": 478.0,
+      "y": 478,
       "pageIndex": 1
     }
   ],
   "signature": {
     "label": "수익자(청구인) 서명",
-    "x": 380.0,
-    "y": 615.0,
-    "w": 62.0,
-    "h": 17.0,
+    "x": 380,
+    "y": 615,
+    "w": 62,
+    "h": 17,
     "pageIndex": 1
   },
   "previewFile": "hana-life-p1.jpg"
@@ -4641,8 +4881,8 @@ window.CLAIM_COORD_MAPS["aia-life"] = {
   "name": "AIA생명",
   "fileLabel": "AIA생명 보험금 청구서(인쇄 202611_V1.0) 9P",
   "pdfFile": "official-forms/19_AIA생명_청구서.pdf",
-  "pageW": 595.0,
-  "pageH": 842.0,
+  "pageW": 595,
+  "pageH": 842,
   "pages": 9,
   "claimPages": [
     0
@@ -4653,20 +4893,20 @@ window.CLAIM_COORD_MAPS["aia-life"] = {
     {
       "k": "insuredName",
       "label": "피보험자 성명",
-      "x": 148.0,
-      "y": 158.0,
-      "w": 64.0,
+      "x": 148,
+      "y": 158,
+      "w": 64,
       "h": 20.5,
       "fs": 8.8,
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민등록번호란)",
+      "k": "insuredRrn",
+      "label": "주민등록번호",
       "x": 274.5,
       "y": 158.5,
       "w": 112.5,
-      "h": 20.0,
+      "h": 20,
       "fs": 7.8,
       "weight": 600
     },
@@ -4674,7 +4914,7 @@ window.CLAIM_COORD_MAPS["aia-life"] = {
       "k": "phone",
       "label": "피보험자 휴대폰번호",
       "x": 449.5,
-      "y": 158.0,
+      "y": 158,
       "w": 112.5,
       "h": 20.5,
       "fs": 8.6,
@@ -4683,9 +4923,9 @@ window.CLAIM_COORD_MAPS["aia-life"] = {
     {
       "k": "beneficiaryName",
       "label": "수익자 성명",
-      "x": 148.0,
-      "y": 185.0,
-      "w": 64.0,
+      "x": 148,
+      "y": 185,
+      "w": 64,
       "h": 19.5,
       "fs": 8.8,
       "weight": 700
@@ -4693,9 +4933,9 @@ window.CLAIM_COORD_MAPS["aia-life"] = {
     {
       "k": "bank",
       "label": "은행명",
-      "x": 148.0,
-      "y": 423.0,
-      "w": 64.0,
+      "x": 148,
+      "y": 423,
+      "w": 64,
       "h": 19.5,
       "fs": 8.6,
       "weight": 600
@@ -4703,9 +4943,9 @@ window.CLAIM_COORD_MAPS["aia-life"] = {
     {
       "k": "accountHolder",
       "label": "예금주",
-      "x": 275.0,
-      "y": 423.0,
-      "w": 64.0,
+      "x": 275,
+      "y": 423,
+      "w": 64,
       "h": 19.5,
       "fs": 8.6,
       "weight": 600
@@ -4713,19 +4953,19 @@ window.CLAIM_COORD_MAPS["aia-life"] = {
     {
       "k": "accountNo",
       "label": "계좌번호",
-      "x": 400.0,
+      "x": 400,
       "y": 423.5,
-      "w": 162.0,
-      "h": 18.0,
+      "w": 162,
+      "h": 18,
       "fs": 8.6,
       "weight": 600
     },
     {
       "k": "onsetY",
       "label": "사고일시 연도",
-      "x": 136.0,
+      "x": 136,
       "y": 551.5,
-      "w": 30.0,
+      "w": 30,
       "h": 11.5,
       "fs": 8.2,
       "weight": 700
@@ -4733,9 +4973,9 @@ window.CLAIM_COORD_MAPS["aia-life"] = {
     {
       "k": "onsetM",
       "label": "사고일시 월",
-      "x": 170.0,
+      "x": 170,
       "y": 551.5,
-      "w": 20.0,
+      "w": 20,
       "h": 11.5,
       "fs": 8.2,
       "weight": 700,
@@ -4744,9 +4984,9 @@ window.CLAIM_COORD_MAPS["aia-life"] = {
     {
       "k": "onsetD",
       "label": "사고일시 일",
-      "x": 194.0,
+      "x": 194,
       "y": 551.5,
-      "w": 20.0,
+      "w": 20,
       "h": 11.5,
       "fs": 8.2,
       "weight": 700,
@@ -4755,63 +4995,63 @@ window.CLAIM_COORD_MAPS["aia-life"] = {
     {
       "k": "claimText",
       "label": "사고경위",
-      "x": 136.0,
-      "y": 567.0,
-      "w": 108.0,
-      "h": 12.0,
+      "x": 136,
+      "y": 567,
+      "w": 108,
+      "h": 12,
       "fs": 7.4,
       "weight": 500
     },
     {
       "k": "diagnosis",
       "label": "질병명",
-      "x": 136.0,
-      "y": 583.0,
-      "w": 108.0,
-      "h": 12.0,
+      "x": 136,
+      "y": 583,
+      "w": 108,
+      "h": 12,
       "fs": 7.8,
       "weight": 600
     },
     {
       "k": "dateY",
       "label": "작성일 연도",
-      "x": 415.0,
-      "y": 735.0,
-      "w": 52.0,
-      "h": 14.0,
-      "fs": 9.0,
+      "x": 415,
+      "y": 735,
+      "w": 52,
+      "h": 14,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "dateM",
       "label": "작성일 월",
-      "x": 486.0,
-      "y": 735.0,
-      "w": 25.0,
-      "h": 14.0,
-      "fs": 9.0,
+      "x": 486,
+      "y": 735,
+      "w": 25,
+      "h": 14,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "dateD",
       "label": "작성일 일",
-      "x": 526.0,
-      "y": 735.0,
-      "w": 26.0,
-      "h": 14.0,
-      "fs": 9.0,
+      "x": 526,
+      "y": 735,
+      "w": 26,
+      "h": 14,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "beneficiaryFullName",
       "label": "수익자/청구인 성명",
-      "x": 422.0,
-      "y": 768.0,
-      "w": 74.0,
-      "h": 14.0,
+      "x": 422,
+      "y": 768,
+      "w": 74,
+      "h": 14,
       "fs": 8.8,
       "weight": 700
     }
@@ -4820,63 +5060,63 @@ window.CLAIM_COORD_MAPS["aia-life"] = {
     {
       "when": "cause:질병",
       "label": "청구유형 질병",
-      "x": 103.0,
-      "y": 509.0
+      "x": 103,
+      "y": 509
     },
     {
       "when": "cause:상해",
       "label": "청구유형 재해",
-      "x": 183.0,
-      "y": 509.0
+      "x": 183,
+      "y": 509
     },
     {
       "when": "type:입원",
       "label": "청구사유 입원",
-      "x": 103.0,
+      "x": 103,
       "y": 525.5
     },
     {
       "when": "type:수술",
       "label": "청구사유 수술",
-      "x": 183.0,
+      "x": 183,
       "y": 525.5
     },
     {
       "when": "type:통원",
       "label": "청구사유 통원",
-      "x": 438.0,
+      "x": 438,
       "y": 525.5
     },
     {
       "when": "type:실손",
       "label": "청구사유 실손의료비",
-      "x": 103.0,
+      "x": 103,
       "y": 540.5
     },
     {
       "when": "type:진단비",
       "label": "청구사유 진단",
-      "x": 234.0,
+      "x": 234,
       "y": 540.5
     },
     {
       "when": "always",
       "label": "사고연금 신청 — 일시금",
-      "x": 103.0,
-      "y": 453.0
+      "x": 103,
+      "y": 453
     },
     {
       "when": "always",
       "label": "심사현황 안내신청 — 문자",
-      "x": 153.0,
-      "y": 325.0
+      "x": 153,
+      "y": 325
     }
   ],
   "signature": {
     "label": "수익자/청구인 서명",
-    "x": 505.0,
-    "y": 766.0,
-    "w": 58.0,
+    "x": 505,
+    "y": 766,
+    "w": 58,
     "h": 16.5
   },
   "previewFile": "aia-life-p1.jpg"
@@ -4906,17 +5146,17 @@ window.CLAIM_COORD_MAPS["fubon-hyundai-life"] = {
       "y": 133.1,
       "w": 103.3,
       "h": 12.8,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민등록번호란)",
+      "k": "insuredRrn",
+      "label": "주민등록번호",
       "x": 281.6,
       "y": 133.1,
       "w": 103.3,
       "h": 12.8,
-      "fs": 8.0,
+      "fs": 8,
       "weight": 600
     },
     {
@@ -4936,16 +5176,16 @@ window.CLAIM_COORD_MAPS["fubon-hyundai-life"] = {
       "y": 184.2,
       "w": 103.3,
       "h": 12.8,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 700
     },
     {
       "k": "beneficiaryRelation",
       "label": "피보험자와의 관계 — 기타",
-      "x": 368.0,
-      "y": 218.0,
-      "w": 110.0,
-      "h": 12.0,
+      "x": 368,
+      "y": 218,
+      "w": 110,
+      "h": 12,
       "fs": 8.4,
       "weight": 600,
       "when": "beneficiaryDiff"
@@ -4953,20 +5193,20 @@ window.CLAIM_COORD_MAPS["fubon-hyundai-life"] = {
     {
       "k": "bank",
       "label": "은행명",
-      "x": 136.0,
-      "y": 248.0,
-      "w": 70.0,
-      "h": 13.0,
+      "x": 136,
+      "y": 248,
+      "w": 70,
+      "h": 13,
       "fs": 8.6,
       "weight": 600
     },
     {
       "k": "accountNo",
       "label": "계좌번호",
-      "x": 248.0,
-      "y": 248.0,
-      "w": 137.0,
-      "h": 13.0,
+      "x": 248,
+      "y": 248,
+      "w": 137,
+      "h": 13,
       "fs": 8.6,
       "weight": 600
     },
@@ -4983,52 +5223,52 @@ window.CLAIM_COORD_MAPS["fubon-hyundai-life"] = {
     {
       "k": "onsetY",
       "label": "사고(발병)일시 연도",
-      "x": 161.0,
+      "x": 161,
       "y": 419.5,
-      "w": 29.0,
-      "h": 12.0,
-      "fs": 9.0,
+      "w": 29,
+      "h": 12,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "onsetM",
       "label": "사고(발병)일시 월",
-      "x": 201.0,
+      "x": 201,
       "y": 419.5,
-      "w": 25.0,
-      "h": 12.0,
-      "fs": 9.0,
+      "w": 25,
+      "h": 12,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "onsetD",
       "label": "사고(발병)일시 일",
-      "x": 237.0,
+      "x": 237,
       "y": 419.5,
-      "w": 24.0,
-      "h": 12.0,
-      "fs": 9.0,
+      "w": 24,
+      "h": 12,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "claimText",
       "label": "사고(발병)경위",
-      "x": 162.0,
-      "y": 434.0,
-      "w": 400.0,
+      "x": 162,
+      "y": 434,
+      "w": 400,
       "h": 12.5,
-      "fs": 8.0,
+      "fs": 8,
       "weight": 500
     },
     {
       "k": "diagnosis",
       "label": "병명",
-      "x": 126.0,
-      "y": 464.0,
-      "w": 430.0,
+      "x": 126,
+      "y": 464,
+      "w": 430,
       "h": 12.5,
       "fs": 8.8,
       "weight": 600
@@ -5036,44 +5276,44 @@ window.CLAIM_COORD_MAPS["fubon-hyundai-life"] = {
     {
       "k": "dateY",
       "label": "작성일 연도",
-      "x": 102.0,
-      "y": 616.0,
-      "w": 46.0,
-      "h": 12.0,
-      "fs": 9.0,
+      "x": 102,
+      "y": 616,
+      "w": 46,
+      "h": 12,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "dateM",
       "label": "작성일 월",
-      "x": 160.0,
-      "y": 616.0,
-      "w": 53.0,
-      "h": 12.0,
-      "fs": 9.0,
+      "x": 160,
+      "y": 616,
+      "w": 53,
+      "h": 12,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "dateD",
       "label": "작성일 일",
-      "x": 226.0,
-      "y": 616.0,
-      "w": 52.0,
-      "h": 12.0,
-      "fs": 9.0,
+      "x": 226,
+      "y": 616,
+      "w": 52,
+      "h": 12,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "beneficiaryFullName",
       "label": "청구인 성명",
-      "x": 372.0,
-      "y": 616.0,
-      "w": 90.0,
-      "h": 12.0,
-      "fs": 9.0,
+      "x": 372,
+      "y": 616,
+      "w": 90,
+      "h": 12,
+      "fs": 9,
       "weight": 700
     }
   ],
@@ -5123,7 +5363,7 @@ window.CLAIM_COORD_MAPS["fubon-hyundai-life"] = {
     {
       "when": "type:수술",
       "label": "청구사유 수술",
-      "x": 339.0,
+      "x": 339,
       "y": 392.4
     },
     {
@@ -5147,10 +5387,10 @@ window.CLAIM_COORD_MAPS["fubon-hyundai-life"] = {
   ],
   "signature": {
     "label": "청구인(자필서명)",
-    "x": 480.0,
-    "y": 613.0,
-    "w": 85.0,
-    "h": 16.0
+    "x": 480,
+    "y": 613,
+    "w": 85,
+    "h": 16
   },
   "previewFile": "fubon-hyundai-life-p1.jpg"
 };
@@ -5180,19 +5420,19 @@ window.CLAIM_COORD_MAPS["chubb-general"] = {
     {
       "k": "beneficiaryName",
       "label": "청구자 성명",
-      "x": 145.0,
-      "y": 199.0,
-      "w": 88.0,
+      "x": 145,
+      "y": 199,
+      "w": 88,
       "h": 12.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 700
     },
     {
       "k": "phone",
       "label": "청구자 연락처",
-      "x": 456.0,
-      "y": 199.0,
-      "w": 104.0,
+      "x": 456,
+      "y": 199,
+      "w": 104,
       "h": 12.5,
       "fs": 8.8,
       "weight": 600
@@ -5200,29 +5440,41 @@ window.CLAIM_COORD_MAPS["chubb-general"] = {
     {
       "k": "insuredName",
       "label": "피보험자 성명",
-      "x": 145.0,
-      "y": 223.0,
-      "w": 88.0,
+      "x": 145,
+      "y": 223,
+      "w": 88,
       "h": 12.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민번호 앞자리)",
-      "x": 281.0,
-      "y": 223.0,
-      "w": 61.0,
-      "h": 12.5,
-      "fs": 7.4,
-      "weight": 600
+      "k": "rrn1",
+      "label": "주민등록번호 앞 6자리",
+      "x": 290.7,
+      "y": 217.0,
+      "w": 54.1,
+      "h": 21.4,
+      "fs": 9.2,
+      "weight": 700,
+      "align": "center"
+    },
+    {
+      "k": "rrn2",
+      "label": "주민등록번호 뒤 7자리",
+      "x": 354.2,
+      "y": 217.0,
+      "w": 51.4,
+      "h": 21.4,
+      "fs": 9.2,
+      "weight": 700,
+      "align": "center"
     },
     {
       "k": "phone",
       "label": "피보험자 연락처",
-      "x": 456.0,
-      "y": 223.0,
-      "w": 104.0,
+      "x": 456,
+      "y": 223,
+      "w": 104,
       "h": 12.5,
       "fs": 8.8,
       "weight": 600
@@ -5230,10 +5482,10 @@ window.CLAIM_COORD_MAPS["chubb-general"] = {
     {
       "k": "onsetY",
       "label": "사고일시 연도 끝 2자리",
-      "x": 122.0,
-      "y": 463.0,
-      "w": 26.0,
-      "h": 12.0,
+      "x": 122,
+      "y": 463,
+      "w": 26,
+      "h": 12,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -5242,9 +5494,9 @@ window.CLAIM_COORD_MAPS["chubb-general"] = {
       "k": "onsetM",
       "label": "사고일시 월",
       "x": 160.5,
-      "y": 463.0,
-      "w": 26.0,
-      "h": 12.0,
+      "y": 463,
+      "w": 26,
+      "h": 12,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -5253,9 +5505,9 @@ window.CLAIM_COORD_MAPS["chubb-general"] = {
       "k": "onsetD",
       "label": "사고일시 일",
       "x": 198.5,
-      "y": 463.0,
-      "w": 25.0,
-      "h": 12.0,
+      "y": 463,
+      "w": 25,
+      "h": 12,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -5263,40 +5515,40 @@ window.CLAIM_COORD_MAPS["chubb-general"] = {
     {
       "k": "claimText",
       "label": "사고내용",
-      "x": 100.0,
-      "y": 484.0,
-      "w": 450.0,
-      "h": 44.0,
-      "fs": 9.0,
+      "x": 100,
+      "y": 484,
+      "w": 450,
+      "h": 44,
+      "fs": 9,
       "weight": 500,
       "lines": 3
     },
     {
       "k": "hospital",
       "label": "병원명",
-      "x": 100.0,
+      "x": 100,
       "y": 539.5,
-      "w": 265.0,
-      "h": 13.0,
+      "w": 265,
+      "h": 13,
       "fs": 9.2,
       "weight": 600
     },
     {
       "k": "diagnosis",
       "label": "진단명",
-      "x": 410.0,
+      "x": 410,
       "y": 539.5,
       "w": 144,
-      "h": 13.0,
+      "h": 13,
       "fs": 8.8,
       "weight": 600
     },
     {
       "k": "accountHolder",
       "label": "예금주",
-      "x": 95.0,
+      "x": 95,
       "y": 647.5,
-      "w": 80.0,
+      "w": 80,
       "h": 12.5,
       "fs": 8.8,
       "weight": 600
@@ -5304,9 +5556,9 @@ window.CLAIM_COORD_MAPS["chubb-general"] = {
     {
       "k": "bank",
       "label": "은행명",
-      "x": 95.0,
+      "x": 95,
       "y": 670.5,
-      "w": 95.0,
+      "w": 95,
       "h": 12.5,
       "fs": 8.8,
       "weight": 600
@@ -5314,9 +5566,9 @@ window.CLAIM_COORD_MAPS["chubb-general"] = {
     {
       "k": "accountNo",
       "label": "계좌번호",
-      "x": 245.0,
+      "x": 245,
       "y": 670.5,
-      "w": 180.0,
+      "w": 180,
       "h": 12.5,
       "fs": 8.8,
       "weight": 600
@@ -5324,10 +5576,10 @@ window.CLAIM_COORD_MAPS["chubb-general"] = {
     {
       "k": "dateY",
       "label": "동의일 연도 끝 2자리",
-      "x": 441.0,
-      "y": 705.0,
-      "w": 22.0,
-      "h": 12.0,
+      "x": 441,
+      "y": 705,
+      "w": 22,
+      "h": 12,
       "fs": 8.6,
       "weight": 700,
       "align": "center",
@@ -5336,10 +5588,10 @@ window.CLAIM_COORD_MAPS["chubb-general"] = {
     {
       "k": "dateM",
       "label": "동의일 월",
-      "x": 476.0,
-      "y": 705.0,
-      "w": 25.0,
-      "h": 12.0,
+      "x": 476,
+      "y": 705,
+      "w": 25,
+      "h": 12,
       "fs": 8.6,
       "weight": 700,
       "align": "center",
@@ -5348,10 +5600,10 @@ window.CLAIM_COORD_MAPS["chubb-general"] = {
     {
       "k": "dateD",
       "label": "동의일 일",
-      "x": 514.0,
-      "y": 705.0,
-      "w": 25.0,
-      "h": 12.0,
+      "x": 514,
+      "y": 705,
+      "w": 25,
+      "h": 12,
       "fs": 8.6,
       "weight": 700,
       "align": "center",
@@ -5360,11 +5612,11 @@ window.CLAIM_COORD_MAPS["chubb-general"] = {
     {
       "k": "beneficiaryFullName",
       "label": "본인 성명",
-      "x": 322.0,
-      "y": 722.0,
-      "w": 190.0,
-      "h": 12.0,
-      "fs": 9.0,
+      "x": 322,
+      "y": 722,
+      "w": 190,
+      "h": 12,
+      "fs": 9,
       "weight": 700,
       "pageIndex": 3
     }
@@ -5421,10 +5673,10 @@ window.CLAIM_COORD_MAPS["chubb-general"] = {
   ],
   "signature": {
     "label": "본인 서명(상세 동의서)",
-    "x": 518.0,
+    "x": 518,
     "y": 720.5,
-    "w": 50.0,
-    "h": 15.0,
+    "w": 50,
+    "h": 15,
     "pageIndex": 3
   },
   "previewFile": "chubb-general-p1.jpg"
@@ -5451,61 +5703,89 @@ window.CLAIM_COORD_MAPS["kb-fire"] = {
       "k": "insuredName",
       "label": "피보험자 성명",
       "x": 111.2,
-      "y": 95.0,
+      "y": 95,
       "w": 65.4,
       "h": 25.4,
       "fs": 9.8,
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민번호란)",
-      "x": 232.0,
+      "k": "insuredRrn",
+      "label": "주민등록번호",
+      "x": 227.9,
       "y": 94.5,
-      "w": 330.0,
-      "h": 23.0,
-      "fs": 8.4,
-      "weight": 600
+      "w": 328.9,
+      "h": 21.6,
+      "fs": 14.0,
+      "weight": 700,
+      "xs": [
+        237.4,
+        262.1,
+        286.6,
+        311.0,
+        335.9,
+        360.6,
+        399.1,
+        424.1,
+        448.6,
+        473.4,
+        498.2,
+        523.0,
+        547.2
+      ]
     },
     {
       "k": "phone",
-      "label": "피보험자 휴대전화",
-      "x": 126.0,
-      "y": 126.0,
-      "w": 200.0,
-      "h": 20.0,
-      "fs": 9.2,
-      "weight": 600
+      "label": "휴대전화",
+      "x": 130.2,
+      "y": 125.0,
+      "w": 301.1,
+      "h": 21.6,
+      "fs": 14.0,
+      "weight": 700,
+      "xs": [
+        139.7,
+        164.6,
+        189.1,
+        231.8,
+        256.8,
+        281.2,
+        306.1,
+        347.6,
+        372.6,
+        397.1,
+        421.8
+      ]
     },
     {
       "k": "beneficiaryName",
       "label": "보상안내 받으실 분 — 기타 성명",
-      "x": 389.0,
-      "y": 214.0,
-      "w": 72.0,
-      "h": 18.0,
-      "fs": 9.0,
+      "x": 389,
+      "y": 214,
+      "w": 72,
+      "h": 18,
+      "fs": 9,
       "weight": 600,
       "when": "beneficiaryDiff"
     },
     {
       "k": "beneficiaryRelation",
       "label": "보상안내 받으실 분 — 기타 관계",
-      "x": 488.0,
-      "y": 214.0,
-      "w": 64.0,
-      "h": 18.0,
-      "fs": 9.0,
+      "x": 488,
+      "y": 214,
+      "w": 64,
+      "h": 18,
+      "fs": 9,
       "weight": 600,
       "when": "beneficiaryDiff"
     },
     {
       "k": "onsetY",
       "label": "발병(사고) 연도",
-      "x": 81.0,
+      "x": 81,
       "y": 412.5,
-      "w": 101.0,
-      "h": 24.0,
+      "w": 101,
+      "h": 24,
       "fs": 10,
       "weight": 700,
       "align": "center"
@@ -5515,8 +5795,8 @@ window.CLAIM_COORD_MAPS["kb-fire"] = {
       "label": "발병(사고) 월",
       "x": 206.5,
       "y": 412.5,
-      "w": 48.0,
-      "h": 24.0,
+      "w": 48,
+      "h": 24,
       "fs": 10,
       "weight": 700,
       "align": "center"
@@ -5526,8 +5806,8 @@ window.CLAIM_COORD_MAPS["kb-fire"] = {
       "label": "발병(사고) 일",
       "x": 277.5,
       "y": 412.5,
-      "w": 48.0,
-      "h": 24.0,
+      "w": 48,
+      "h": 24,
       "fs": 10,
       "weight": 700,
       "align": "center"
@@ -5535,10 +5815,10 @@ window.CLAIM_COORD_MAPS["kb-fire"] = {
     {
       "k": "claimText",
       "label": "사고(내원) 경위",
-      "x": 69.0,
+      "x": 69,
       "y": 443.5,
-      "w": 280.0,
-      "h": 26.0,
+      "w": 280,
+      "h": 26,
       "fs": 8.6,
       "weight": 500,
       "lines": 2
@@ -5579,7 +5859,7 @@ window.CLAIM_COORD_MAPS["kb-fire"] = {
       "label": "계좌번호",
       "x": 246.3,
       "y": 652.4,
-      "w": 213.0,
+      "w": 213,
       "h": 22.1,
       "fs": 9.4,
       "weight": 600
@@ -5597,10 +5877,10 @@ window.CLAIM_COORD_MAPS["kb-fire"] = {
     {
       "k": "dateY",
       "label": "작성일자 연도",
-      "x": 22.0,
+      "x": 22,
       "y": 752.5,
-      "w": 44.0,
-      "h": 22.0,
+      "w": 44,
+      "h": 22,
       "fs": 9.6,
       "weight": 700,
       "align": "center"
@@ -5608,10 +5888,10 @@ window.CLAIM_COORD_MAPS["kb-fire"] = {
     {
       "k": "dateM",
       "label": "작성일자 월",
-      "x": 80.0,
+      "x": 80,
       "y": 752.5,
-      "w": 27.0,
-      "h": 22.0,
+      "w": 27,
+      "h": 22,
       "fs": 9.6,
       "weight": 700,
       "align": "center"
@@ -5619,10 +5899,10 @@ window.CLAIM_COORD_MAPS["kb-fire"] = {
     {
       "k": "dateD",
       "label": "작성일자 일",
-      "x": 119.0,
+      "x": 119,
       "y": 752.5,
-      "w": 22.0,
-      "h": 22.0,
+      "w": 22,
+      "h": 22,
       "fs": 9.6,
       "weight": 700,
       "align": "center"
@@ -5630,10 +5910,10 @@ window.CLAIM_COORD_MAPS["kb-fire"] = {
     {
       "k": "beneficiaryFullName",
       "label": "보험금 청구자 성명",
-      "x": 184.0,
+      "x": 184,
       "y": 752.5,
-      "w": 114.0,
-      "h": 22.0,
+      "w": 114,
+      "h": 22,
       "fs": 9.6,
       "weight": 700
     }
@@ -5696,9 +5976,9 @@ window.CLAIM_COORD_MAPS["kb-fire"] = {
   ],
   "signature": {
     "label": "보험금 청구자 서명",
-    "x": 300.0,
+    "x": 300,
     "y": 751.5,
-    "w": 62.0,
+    "w": 62,
     "h": 24.5
   },
   "previewFile": "kb-fire-p1.jpg"
@@ -5712,8 +5992,8 @@ window.CLAIM_COORD_MAPS["meritz-fire"] = {
   "name": "메리츠화재",
   "fileLabel": "메리츠화재 공식 보험금청구서(개인용) 5P",
   "pdfFile": "official-forms/26_메리츠화재_청구서.pdf",
-  "pageW": 595.0,
-  "pageH": 842.0,
+  "pageW": 595,
+  "pageH": 842,
   "pages": 5,
   "claimPages": [
     0
@@ -5724,50 +6004,78 @@ window.CLAIM_COORD_MAPS["meritz-fire"] = {
     {
       "k": "insuredName",
       "label": "피보험자 성명",
-      "x": 98.0,
-      "y": 124.0,
-      "w": 81.0,
+      "x": 98,
+      "y": 124,
+      "w": 81,
       "h": 20.5,
       "fs": 9.8,
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민등록번호란)",
-      "x": 234.0,
-      "y": 123.5,
-      "w": 320.0,
-      "h": 20.0,
-      "fs": 8.2,
-      "weight": 600
+      "k": "insuredRrn",
+      "label": "주민등록번호",
+      "x": 232.0,
+      "y": 122.0,
+      "w": 323.0,
+      "h": 22.0,
+      "fs": 14.5,
+      "weight": 700,
+      "xs": [
+        243.0,
+        267.0,
+        291.0,
+        315.0,
+        339.0,
+        363.0,
+        400.0,
+        424.0,
+        448.0,
+        472.0,
+        496.0,
+        520.0,
+        544.0
+      ]
     },
     {
       "k": "beneficiaryName",
       "label": "보상 안내 받으실 분 성명",
-      "x": 98.0,
-      "y": 205.0,
-      "w": 81.0,
+      "x": 98,
+      "y": 205,
+      "w": 81,
       "h": 20.5,
       "fs": 9.6,
       "weight": 700
     },
     {
       "k": "phone",
-      "label": "보상 안내 받으실 분 연락처(휴대전화)",
-      "x": 234.0,
-      "y": 204.5,
-      "w": 286.0,
-      "h": 19.5,
-      "fs": 9.2,
-      "weight": 600
+      "label": "연락처(휴대전화)",
+      "x": 232.0,
+      "y": 203.0,
+      "w": 290.0,
+      "h": 22.0,
+      "fs": 14.5,
+      "weight": 700,
+      "xs": [
+        243.0,
+        268.0,
+        293.0,
+        330.0,
+        354.0,
+        378.0,
+        402.0,
+        439.0,
+        463.0,
+        487.0,
+        511.0
+      ]
     },
     {
       "k": "claimText",
       "label": "사고경위(내원경위)",
-      "x": 62.0,
-      "y": 433.0,
-      "w": 248.0,
-      "h": 26.0,
+      "x": 62,
+      "y": 433,
+      "w": 248,
+      "h": 26,
       "fs": 8.2,
       "weight": 500,
       "lines": 2
@@ -5775,19 +6083,19 @@ window.CLAIM_COORD_MAPS["meritz-fire"] = {
     {
       "k": "diagnosis",
       "label": "진단명(병명)",
-      "x": 62.0,
-      "y": 463.0,
-      "w": 248.0,
-      "h": 16.0,
+      "x": 62,
+      "y": 463,
+      "w": 248,
+      "h": 16,
       "fs": 9.2,
       "weight": 600
     },
     {
       "k": "hospital",
       "label": "최초 내원 병원/진료과",
-      "x": 359.0,
+      "x": 359,
       "y": 463.5,
-      "w": 209.0,
+      "w": 209,
       "h": 15.5,
       "fs": 8.8,
       "weight": 600
@@ -5795,9 +6103,9 @@ window.CLAIM_COORD_MAPS["meritz-fire"] = {
     {
       "k": "bank",
       "label": "금융기관명",
-      "x": 69.0,
-      "y": 611.0,
-      "w": 76.0,
+      "x": 69,
+      "y": 611,
+      "w": 76,
       "h": 21.5,
       "fs": 9.2,
       "weight": 600
@@ -5805,9 +6113,9 @@ window.CLAIM_COORD_MAPS["meritz-fire"] = {
     {
       "k": "accountHolder",
       "label": "예금주명",
-      "x": 192.0,
-      "y": 611.0,
-      "w": 76.0,
+      "x": 192,
+      "y": 611,
+      "w": 76,
       "h": 21.5,
       "fs": 9.2,
       "weight": 600
@@ -5815,21 +6123,21 @@ window.CLAIM_COORD_MAPS["meritz-fire"] = {
     {
       "k": "accountNo",
       "label": "계좌번호(숫자만 기재)",
-      "x": 80.0,
-      "y": 638.0,
-      "w": 392.0,
-      "h": 21.0,
+      "x": 80,
+      "y": 638,
+      "w": 392,
+      "h": 21,
       "fs": 9.6,
       "weight": 600
     },
     {
       "k": "beneficiaryRelation",
       "label": "피보험자와의 관계(예금주)",
-      "x": 510.0,
-      "y": 610.0,
-      "w": 58.0,
-      "h": 22.0,
-      "fs": 9.0,
+      "x": 510,
+      "y": 610,
+      "w": 58,
+      "h": 22,
+      "fs": 9,
       "weight": 600,
       "when": "beneficiaryDiff"
     },
@@ -5837,9 +6145,9 @@ window.CLAIM_COORD_MAPS["meritz-fire"] = {
       "k": "dateY",
       "label": "작성일자 연도",
       "x": 128,
-      "y": 756.0,
+      "y": 756,
       "w": 40,
-      "h": 17.0,
+      "h": 17,
       "fs": 9.6,
       "weight": 700,
       "align": "center"
@@ -5848,10 +6156,10 @@ window.CLAIM_COORD_MAPS["meritz-fire"] = {
       "k": "dateM",
       "label": "작성일자 월",
       "x": 179.5,
-      "y": 756.0,
-      "w": 21.0,
-      "h": 17.0,
-      "fs": 9.0,
+      "y": 756,
+      "w": 21,
+      "h": 17,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
@@ -5859,19 +6167,19 @@ window.CLAIM_COORD_MAPS["meritz-fire"] = {
       "k": "dateD",
       "label": "작성일자 일",
       "x": 211.5,
-      "y": 756.0,
-      "w": 18.0,
-      "h": 17.0,
-      "fs": 9.0,
+      "y": 756,
+      "w": 18,
+      "h": 17,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "beneficiaryFullName",
       "label": "작성자 성명",
-      "x": 367.0,
-      "y": 755.0,
-      "w": 76.0,
+      "x": 367,
+      "y": 755,
+      "w": 76,
       "h": 18.5,
       "fs": 9.6,
       "weight": 700
@@ -5881,52 +6189,52 @@ window.CLAIM_COORD_MAPS["meritz-fire"] = {
     {
       "when": "cause:질병",
       "label": "사고유형 질병",
-      "x": 86.0,
-      "y": 366.0
+      "x": 86,
+      "y": 366
     },
     {
       "when": "cause:상해",
       "label": "사고유형 상해",
-      "x": 221.0,
-      "y": 366.0
+      "x": 221,
+      "y": 366
     },
     {
       "when": "type:입원",
       "label": "세부유형 입원",
-      "x": 81.0,
-      "y": 389.0
+      "x": 81,
+      "y": 389
     },
     {
       "when": "type:통원",
       "label": "세부유형 통원",
       "x": 130.2,
-      "y": 389.0
+      "y": 389
     },
     {
       "when": "type:수술",
       "label": "세부유형 수술",
       "x": 179.3,
-      "y": 389.0
+      "y": 389
     },
     {
       "when": "type:진단비",
       "label": "세부유형 진단",
       "x": 228.5,
-      "y": 389.0
+      "y": 389
     },
     {
       "when": "always",
       "label": "추가 안내방법 — E-mail",
-      "x": 104.0,
-      "y": 237.0
+      "x": 104,
+      "y": 237
     }
   ],
   "signature": {
     "label": "작성자 서명",
-    "x": 477.0,
-    "y": 754.0,
-    "w": 76.0,
-    "h": 20.0
+    "x": 477,
+    "y": 754,
+    "w": 76,
+    "h": 20
   },
   "previewFile": "meritz-fire-p1.jpg"
 };
@@ -5939,8 +6247,8 @@ window.CLAIM_COORD_MAPS["lotte-general"] = {
   "name": "롯데손해보험",
   "fileLabel": "롯데손해보험 보험금 청구서(2023-10) 9P 스캔본",
   "pdfFile": "official-forms/27_롯데손해보험_청구서.pdf",
-  "pageW": 595.0,
-  "pageH": 842.0,
+  "pageW": 595,
+  "pageH": 842,
   "pages": 9,
   "claimPages": [
     0
@@ -5954,50 +6262,78 @@ window.CLAIM_COORD_MAPS["lotte-general"] = {
     {
       "k": "insuredName",
       "label": "피보험자 성명",
-      "x": 138.0,
-      "y": 215.0,
-      "w": 104.0,
-      "h": 16.0,
+      "x": 138,
+      "y": 215,
+      "w": 104,
+      "h": 16,
       "fs": 9.2,
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민번호란)",
-      "x": 312.0,
-      "y": 215.0,
-      "w": 230.0,
-      "h": 16.0,
-      "fs": 8.6,
-      "weight": 600
+      "k": "insuredRrn",
+      "label": "주민등록번호",
+      "x": 314.0,
+      "y": 212.5,
+      "w": 236.2,
+      "h": 20.8,
+      "fs": 13.5,
+      "weight": 700,
+      "xs": [
+        322.2,
+        339.1,
+        356.65,
+        374.35,
+        392.0,
+        409.1,
+        438.35,
+        455.2,
+        472.7,
+        490.1,
+        507.5,
+        524.95,
+        542.0
+      ]
     },
     {
       "k": "beneficiaryName",
       "label": "보상안내 받으실 분 성명",
-      "x": 138.0,
-      "y": 283.0,
-      "w": 104.0,
-      "h": 16.0,
+      "x": 138,
+      "y": 283,
+      "w": 104,
+      "h": 16,
       "fs": 9.2,
       "weight": 700
     },
     {
       "k": "phone",
-      "label": "보상안내 받으실 분 휴대폰",
-      "x": 312.0,
-      "y": 283.0,
-      "w": 230.0,
-      "h": 16.0,
-      "fs": 9.0,
-      "weight": 600
+      "label": "휴대폰",
+      "x": 314.0,
+      "y": 282.0,
+      "w": 208.5,
+      "h": 19.7,
+      "fs": 13.5,
+      "weight": 700,
+      "xs": [
+        322.2,
+        339.05,
+        355.85,
+        383.85,
+        400.75,
+        418.2,
+        435.1,
+        463.1,
+        479.95,
+        497.45,
+        514.4
+      ]
     },
     {
       "k": "beneficiaryRelation",
       "label": "피보험자 관계",
-      "x": 138.0,
-      "y": 305.0,
-      "w": 104.0,
-      "h": 16.0,
+      "x": 138,
+      "y": 305,
+      "w": 104,
+      "h": 16,
       "fs": 8.8,
       "weight": 600,
       "when": "beneficiaryDiff"
@@ -6005,10 +6341,10 @@ window.CLAIM_COORD_MAPS["lotte-general"] = {
     {
       "k": "onsetY",
       "label": "사고일시 연도",
-      "x": 114.0,
-      "y": 377.0,
-      "w": 49.0,
-      "h": 17.0,
+      "x": 114,
+      "y": 377,
+      "w": 49,
+      "h": 17,
       "fs": 9.2,
       "weight": 700,
       "align": "center"
@@ -6016,52 +6352,52 @@ window.CLAIM_COORD_MAPS["lotte-general"] = {
     {
       "k": "onsetM",
       "label": "사고일시 월",
-      "x": 199.0,
-      "y": 377.0,
-      "w": 22.0,
-      "h": 17.0,
-      "fs": 9.0,
+      "x": 199,
+      "y": 377,
+      "w": 22,
+      "h": 17,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "onsetD",
       "label": "사고일시 일",
-      "x": 256.0,
-      "y": 377.0,
-      "w": 22.0,
-      "h": 17.0,
-      "fs": 9.0,
+      "x": 256,
+      "y": 377,
+      "w": 22,
+      "h": 17,
+      "fs": 9,
       "weight": 700,
       "align": "center"
     },
     {
       "k": "diagnosis",
       "label": "진단명(병명/증상)",
-      "x": 456.0,
-      "y": 378.0,
-      "w": 98.0,
-      "h": 17.0,
+      "x": 456,
+      "y": 378,
+      "w": 98,
+      "h": 17,
       "fs": 8.8,
       "weight": 600
     },
     {
       "k": "hospital",
       "label": "병원명/진료과",
-      "x": 456.0,
-      "y": 400.0,
-      "w": 98.0,
-      "h": 17.0,
+      "x": 456,
+      "y": 400,
+      "w": 98,
+      "h": 17,
       "fs": 8.8,
       "weight": 600
     },
     {
       "k": "claimText",
       "label": "치료경위(사고내용)",
-      "x": 102.0,
-      "y": 422.0,
-      "w": 340.0,
-      "h": 20.0,
+      "x": 102,
+      "y": 422,
+      "w": 340,
+      "h": 20,
       "fs": 8.6,
       "weight": 500,
       "lines": 2
@@ -6069,40 +6405,40 @@ window.CLAIM_COORD_MAPS["lotte-general"] = {
     {
       "k": "accountHolder",
       "label": "예금주명",
-      "x": 102.0,
-      "y": 575.0,
-      "w": 140.0,
-      "h": 16.0,
+      "x": 102,
+      "y": 575,
+      "w": 140,
+      "h": 16,
       "fs": 9.2,
       "weight": 600
     },
     {
       "k": "bank",
       "label": "은행명",
-      "x": 102.0,
-      "y": 597.0,
-      "w": 140.0,
-      "h": 16.0,
+      "x": 102,
+      "y": 597,
+      "w": 140,
+      "h": 16,
       "fs": 9.2,
       "weight": 600
     },
     {
       "k": "accountNo",
       "label": "계좌번호",
-      "x": 312.0,
-      "y": 597.0,
-      "w": 230.0,
-      "h": 16.0,
-      "fs": 9.0,
+      "x": 312,
+      "y": 597,
+      "w": 230,
+      "h": 16,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "dateY",
       "label": "작성일 연도 끝 2자리",
-      "x": 126.0,
-      "y": 720.0,
-      "w": 21.0,
-      "h": 15.0,
+      "x": 126,
+      "y": 720,
+      "w": 21,
+      "h": 15,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -6110,10 +6446,10 @@ window.CLAIM_COORD_MAPS["lotte-general"] = {
     {
       "k": "dateM",
       "label": "작성일 월",
-      "x": 161.0,
-      "y": 720.0,
-      "w": 23.0,
-      "h": 15.0,
+      "x": 161,
+      "y": 720,
+      "w": 23,
+      "h": 15,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -6121,10 +6457,10 @@ window.CLAIM_COORD_MAPS["lotte-general"] = {
     {
       "k": "dateD",
       "label": "작성일 일",
-      "x": 197.0,
-      "y": 720.0,
-      "w": 22.0,
-      "h": 15.0,
+      "x": 197,
+      "y": 720,
+      "w": 22,
+      "h": 15,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -6132,10 +6468,10 @@ window.CLAIM_COORD_MAPS["lotte-general"] = {
     {
       "k": "beneficiaryFullName",
       "label": "청구권자 성명",
-      "x": 358.0,
-      "y": 721.0,
-      "w": 100.0,
-      "h": 14.0,
+      "x": 358,
+      "y": 721,
+      "w": 100,
+      "h": 14,
       "fs": 9.2,
       "weight": 700
     }
@@ -6145,57 +6481,57 @@ window.CLAIM_COORD_MAPS["lotte-general"] = {
       "when": "cause:질병",
       "label": "사고 관련사항 질병",
       "x": 114,
-      "y": 366.0
+      "y": 366
     },
     {
       "when": "cause:상해",
       "label": "사고 관련사항 상해",
       "x": 173,
-      "y": 366.0
+      "y": 366
     },
     {
       "when": "always",
       "label": "추가 안내방법 — 문자",
       "x": 321,
-      "y": 314.0
+      "y": 314
     },
     {
       "when": "always",
       "label": "추가접수 여부 — 아니오",
-      "x": 493.0,
-      "y": 435.0
+      "x": 493,
+      "y": 435
     },
     {
       "when": "type:실손",
       "label": "청구담보 실손의료비",
-      "x": 117.0,
-      "y": 500.0
+      "x": 117,
+      "y": 500
     },
     {
       "when": "type:입원",
       "label": "청구담보 입원",
-      "x": 155.0,
-      "y": 500.0
+      "x": 155,
+      "y": 500
     },
     {
       "when": "type:진단비",
       "label": "청구담보 진단",
-      "x": 186.0,
-      "y": 500.0
+      "x": 186,
+      "y": 500
     },
     {
       "when": "type:수술",
       "label": "청구담보 수술",
-      "x": 215.0,
-      "y": 500.0
+      "x": 215,
+      "y": 500
     }
   ],
   "signature": {
     "label": "청구권자 서명",
-    "x": 472.0,
-    "y": 718.0,
-    "w": 68.0,
-    "h": 18.0
+    "x": 472,
+    "y": 718,
+    "w": 68,
+    "h": 18
   },
   "previewFile": "lotte-general-p1.jpg"
 };
@@ -6228,31 +6564,59 @@ window.CLAIM_COORD_MAPS["hanwha-general"] = {
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민번호란)",
-      "x": 118.0,
-      "y": 122.5,
-      "w": 246.0,
-      "h": 14.5,
-      "fs": 8.2,
-      "weight": 600
+      "k": "insuredRrn",
+      "label": "주민등록번호",
+      "x": 117.8,
+      "y": 122.1,
+      "w": 247.3,
+      "h": 14.9,
+      "fs": 10.0,
+      "weight": 700,
+      "xs": [
+        125.3,
+        143.95,
+        162.6,
+        181.25,
+        199.9,
+        218.55,
+        245.75,
+        264.4,
+        283.05,
+        301.7,
+        320.35,
+        339.0,
+        357.65
+      ]
     },
     {
       "k": "phone",
-      "label": "피보험자 휴대전화",
-      "x": 118.0,
-      "y": 144.2,
-      "w": 218.0,
+      "label": "휴대전화",
+      "x": 117.8,
+      "y": 143.9,
+      "w": 218.6,
       "h": 15.0,
-      "fs": 9.2,
-      "weight": 600
+      "fs": 10.0,
+      "weight": 700,
+      "xs": [
+        125.3,
+        143.95,
+        162.6,
+        189.8,
+        208.45,
+        227.1,
+        245.75,
+        272.95,
+        291.6,
+        310.25,
+        328.9
+      ]
     },
     {
       "k": "onsetY",
       "label": "발병(사고) 연도",
-      "x": 118.0,
-      "y": 279.0,
-      "w": 70.0,
+      "x": 118,
+      "y": 279,
+      "w": 70,
       "h": 14.5,
       "fs": 9.4,
       "weight": 700,
@@ -6262,8 +6626,8 @@ window.CLAIM_COORD_MAPS["hanwha-general"] = {
       "k": "onsetM",
       "label": "발병(사고) 월",
       "x": 206.5,
-      "y": 279.0,
-      "w": 33.0,
+      "y": 279,
+      "w": 33,
       "h": 14.5,
       "fs": 9.4,
       "weight": 700,
@@ -6273,8 +6637,8 @@ window.CLAIM_COORD_MAPS["hanwha-general"] = {
       "k": "onsetD",
       "label": "발병(사고) 일",
       "x": 257.5,
-      "y": 279.0,
-      "w": 33.0,
+      "y": 279,
+      "w": 33,
       "h": 14.5,
       "fs": 9.4,
       "weight": 700,
@@ -6285,7 +6649,7 @@ window.CLAIM_COORD_MAPS["hanwha-general"] = {
       "label": "사고(내원)경위",
       "x": 112.5,
       "y": 359.5,
-      "w": 200.0,
+      "w": 200,
       "h": 16.5,
       "fs": 8.2,
       "weight": 500
@@ -6293,9 +6657,9 @@ window.CLAIM_COORD_MAPS["hanwha-general"] = {
     {
       "k": "hospital",
       "label": "치료병원",
-      "x": 398.0,
-      "y": 360.0,
-      "w": 162.0,
+      "x": 398,
+      "y": 360,
+      "w": 162,
       "h": 16.5,
       "fs": 8.8,
       "weight": 600
@@ -6313,11 +6677,11 @@ window.CLAIM_COORD_MAPS["hanwha-general"] = {
     {
       "k": "accountNo",
       "label": "계좌번호",
-      "x": 299.0,
+      "x": 299,
       "y": 479.3,
-      "w": 259.0,
+      "w": 259,
       "h": 14.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
@@ -6326,7 +6690,7 @@ window.CLAIM_COORD_MAPS["hanwha-general"] = {
       "x": 110.7,
       "y": 498.2,
       "w": 104.6,
-      "h": 15.0,
+      "h": 15,
       "fs": 9.2,
       "weight": 600
     },
@@ -6334,8 +6698,8 @@ window.CLAIM_COORD_MAPS["hanwha-general"] = {
       "k": "dateY",
       "label": "작성일 연도",
       "x": 108.5,
-      "y": 687.0,
-      "w": 59.0,
+      "y": 687,
+      "w": 59,
       "h": 18.5,
       "fs": 9.4,
       "weight": 700,
@@ -6344,9 +6708,9 @@ window.CLAIM_COORD_MAPS["hanwha-general"] = {
     {
       "k": "dateM",
       "label": "작성일 월",
-      "x": 179.0,
-      "y": 687.0,
-      "w": 31.0,
+      "x": 179,
+      "y": 687,
+      "w": 31,
       "h": 18.5,
       "fs": 9.4,
       "weight": 700,
@@ -6356,8 +6720,8 @@ window.CLAIM_COORD_MAPS["hanwha-general"] = {
       "k": "dateD",
       "label": "작성일 일",
       "x": 221.5,
-      "y": 687.0,
-      "w": 31.0,
+      "y": 687,
+      "w": 31,
       "h": 18.5,
       "fs": 9.4,
       "weight": 700,
@@ -6366,9 +6730,9 @@ window.CLAIM_COORD_MAPS["hanwha-general"] = {
     {
       "k": "beneficiaryFullName",
       "label": "보험금청구권자(피보험자) 성명",
-      "x": 399.0,
+      "x": 399,
       "y": 687.5,
-      "w": 62.0,
+      "w": 62,
       "h": 18.5,
       "fs": 9.4,
       "weight": 700
@@ -6385,50 +6749,50 @@ window.CLAIM_COORD_MAPS["hanwha-general"] = {
       "when": "cause:질병",
       "label": "사고유형 질병",
       "x": 123.8,
-      "y": 314.0
+      "y": 314
     },
     {
       "when": "cause:상해",
       "label": "사고유형 일반상해",
-      "x": 188.0,
+      "x": 188,
       "y": 313.9
     },
     {
       "when": "type:실손",
       "label": "청구담보 실손의료비(입,통원)",
-      "x": 123.0,
-      "y": 349.0
+      "x": 123,
+      "y": 349
     },
     {
       "when": "type:통원",
       "label": "청구담보 실손의료비(입,통원)",
-      "x": 123.0,
-      "y": 349.0
+      "x": 123,
+      "y": 349
     },
     {
       "when": "type:입원",
       "label": "청구담보 일당",
       "x": 235.4,
-      "y": 349.0
+      "y": 349
     },
     {
       "when": "type:수술",
       "label": "청구담보 수술비",
-      "x": 280.0,
-      "y": 349.0
+      "x": 280,
+      "y": 349
     },
     {
       "when": "type:진단비",
       "label": "청구담보 진단비",
       "x": 333.4,
-      "y": 349.0
+      "y": 349
     }
   ],
   "signature": {
     "label": "보험금청구권자(피보험자) 서명",
-    "x": 463.0,
+    "x": 463,
     "y": 686.5,
-    "w": 59.0,
+    "w": 59,
     "h": 20.5
   },
   "previewFile": "hanwha-general-p1.jpg"
@@ -6461,17 +6825,17 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
       "x": 181.9,
       "y": 180.7,
       "w": 74.3,
-      "h": 9.0,
+      "h": 9,
       "fs": 8.6,
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민번호란)",
-      "x": 331.0,
+      "k": "insuredRrn",
+      "label": "주민등록번호",
+      "x": 331,
       "y": 180.7,
       "w": 214.8,
-      "h": 9.0,
+      "h": 9,
       "fs": 8.2,
       "weight": 600
     },
@@ -6481,7 +6845,7 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
       "x": 444.4,
       "y": 203.6,
       "w": 101.4,
-      "h": 9.0,
+      "h": 9,
       "fs": 8.8,
       "weight": 600
     },
@@ -6491,17 +6855,17 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
       "x": 181.9,
       "y": 226.5,
       "w": 74.3,
-      "h": 9.0,
+      "h": 9,
       "fs": 8.6,
       "weight": 700
     },
     {
       "k": "beneficiaryRelation",
       "label": "피보험자와의 관계",
-      "x": 331.0,
+      "x": 331,
       "y": 226.5,
-      "w": 74.0,
-      "h": 9.0,
+      "w": 74,
+      "h": 9,
       "fs": 8.4,
       "weight": 600,
       "when": "beneficiaryDiff"
@@ -6509,10 +6873,10 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
     {
       "k": "onsetY",
       "label": "사고(발병)일시 연도 끝 2자리",
-      "x": 155.0,
+      "x": 155,
       "y": 384.5,
-      "w": 21.0,
-      "h": 12.0,
+      "w": 21,
+      "h": 12,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -6523,7 +6887,7 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
       "x": 187.5,
       "y": 384.5,
       "w": 20.5,
-      "h": 12.0,
+      "h": 12,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -6534,7 +6898,7 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
       "x": 219.5,
       "y": 384.5,
       "w": 18.5,
-      "h": 12.0,
+      "h": 12,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -6542,11 +6906,11 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
     {
       "k": "claimText",
       "label": "사고(내원)경위",
-      "x": 122.0,
-      "y": 414.0,
-      "w": 422.0,
-      "h": 30.0,
-      "fs": 9.0,
+      "x": 122,
+      "y": 414,
+      "w": 422,
+      "h": 30,
+      "fs": 9,
       "weight": 500,
       "lines": 2
     },
@@ -6557,7 +6921,7 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
       "y": 460.3,
       "w": 221.6,
       "h": 10.3,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
@@ -6565,9 +6929,9 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
       "label": "진단명",
       "x": 395.2,
       "y": 460.3,
-      "w": 151.0,
+      "w": 151,
       "h": 10.3,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
@@ -6576,7 +6940,7 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
       "x": 181.1,
       "y": 547.1,
       "w": 63.1,
-      "h": 11.0,
+      "h": 11,
       "fs": 8.8,
       "weight": 600
     },
@@ -6586,7 +6950,7 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
       "x": 301.6,
       "y": 547.1,
       "w": 126.9,
-      "h": 11.0,
+      "h": 11,
       "fs": 8.8,
       "weight": 600
     },
@@ -6596,7 +6960,7 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
       "x": 478.7,
       "y": 547.1,
       "w": 63.2,
-      "h": 11.0,
+      "h": 11,
       "fs": 8.8,
       "weight": 600
     },
@@ -6604,9 +6968,9 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
       "k": "dateY",
       "label": "청구일자 연도 끝 2자리",
       "x": 130.5,
-      "y": 683.0,
-      "w": 21.0,
-      "h": 12.0,
+      "y": 683,
+      "w": 21,
+      "h": 12,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -6615,9 +6979,9 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
       "k": "dateM",
       "label": "청구일자 월",
       "x": 162.5,
-      "y": 683.0,
+      "y": 683,
       "w": 18.5,
-      "h": 12.0,
+      "h": 12,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -6625,10 +6989,10 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
     {
       "k": "dateD",
       "label": "청구일자 일",
-      "x": 193.0,
-      "y": 683.0,
-      "w": 20.0,
-      "h": 12.0,
+      "x": 193,
+      "y": 683,
+      "w": 20,
+      "h": 12,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -6636,10 +7000,10 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
     {
       "k": "beneficiaryFullName",
       "label": "보험금 청구인 성명",
-      "x": 306.0,
-      "y": 683.0,
-      "w": 48.0,
-      "h": 12.0,
+      "x": 306,
+      "y": 683,
+      "w": 48,
+      "h": 12,
       "fs": 8.6,
       "weight": 700
     }
@@ -6684,9 +7048,9 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
   ],
   "signature": {
     "label": "보험금 청구인 (인)",
-    "x": 432.0,
+    "x": 432,
     "y": 681.5,
-    "w": 96.0,
+    "w": 96,
     "h": 14.5
   },
   "previewFile": "heungkuk-fire-p1.jpg"
@@ -6712,27 +7076,42 @@ window.CLAIM_COORD_MAPS["nh-fire"] = {
     {
       "k": "insuredName",
       "label": "피보험자 성명",
-      "x": 151.0,
-      "y": 164.0,
+      "x": 151,
+      "y": 164,
       "w": 119.7,
       "h": 22.1,
       "fs": 9.6,
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민등록번호란)",
-      "x": 352.0,
-      "y": 165.0,
-      "w": 208.0,
-      "h": 20.0,
-      "fs": 9.0,
-      "weight": 600
+      "k": "insuredRrn",
+      "label": "주민등록번호",
+      "x": 351.4,
+      "y": 163.5,
+      "w": 209.2,
+      "h": 23.1,
+      "fs": 11.5,
+      "weight": 700,
+      "xs": [
+        358.45,
+        373.95,
+        389.55,
+        405.25,
+        421.05,
+        436.65,
+        460.15,
+        475.7,
+        491.25,
+        507.05,
+        522.75,
+        538.45,
+        553.55
+      ]
     },
     {
       "k": "beneficiaryName",
       "label": "보상안내 받으실 분 성명",
-      "x": 151.0,
+      "x": 151,
       "y": 267.2,
       "w": 119.7,
       "h": 23.3,
@@ -6741,21 +7120,34 @@ window.CLAIM_COORD_MAPS["nh-fire"] = {
     },
     {
       "k": "phone",
-      "label": "보상안내 받으실 분 연락처(휴대전화)",
-      "x": 351.0,
-      "y": 269.0,
-      "w": 195.0,
-      "h": 19.0,
-      "fs": 9.2,
-      "weight": 600
+      "label": "연락처(휴대전화)",
+      "x": 350.6,
+      "y": 266.8,
+      "w": 195.6,
+      "h": 23.7,
+      "fs": 11.5,
+      "weight": 700,
+      "xs": [
+        357.65,
+        373.15,
+        388.75,
+        417.15,
+        432.75,
+        448.25,
+        464.05,
+        492.25,
+        507.85,
+        523.35,
+        539.15
+      ]
     },
     {
       "k": "beneficiaryRelation",
       "label": "피보험자와 관계",
-      "x": 525.0,
-      "y": 587.0,
-      "w": 34.0,
-      "h": 12.0,
+      "x": 525,
+      "y": 587,
+      "w": 34,
+      "h": 12,
       "fs": 7.4,
       "weight": 600,
       "when": "beneficiaryDiff"
@@ -6763,10 +7155,10 @@ window.CLAIM_COORD_MAPS["nh-fire"] = {
     {
       "k": "onsetY",
       "label": "사고일시 연도",
-      "x": 116.0,
-      "y": 457.0,
+      "x": 116,
+      "y": 457,
       "w": 65.8,
-      "h": 17.0,
+      "h": 17,
       "fs": 9.2,
       "weight": 700,
       "align": "center"
@@ -6775,9 +7167,9 @@ window.CLAIM_COORD_MAPS["nh-fire"] = {
       "k": "onsetM",
       "label": "사고일시 월",
       "x": 201.6,
-      "y": 457.0,
+      "y": 457,
       "w": 31.4,
-      "h": 17.0,
+      "h": 17,
       "fs": 9.2,
       "weight": 700,
       "align": "center"
@@ -6786,9 +7178,9 @@ window.CLAIM_COORD_MAPS["nh-fire"] = {
       "k": "onsetD",
       "label": "사고일시 일",
       "x": 251.9,
-      "y": 457.0,
+      "y": 457,
       "w": 31.4,
-      "h": 17.0,
+      "h": 17,
       "fs": 9.2,
       "weight": 700,
       "align": "center"
@@ -6796,10 +7188,10 @@ window.CLAIM_COORD_MAPS["nh-fire"] = {
     {
       "k": "claimText",
       "label": "사고경위(내원경위)",
-      "x": 99.0,
-      "y": 479.0,
-      "w": 197.0,
-      "h": 25.0,
+      "x": 99,
+      "y": 479,
+      "w": 197,
+      "h": 25,
       "fs": 8.8,
       "weight": 500,
       "lines": 2
@@ -6809,7 +7201,7 @@ window.CLAIM_COORD_MAPS["nh-fire"] = {
       "label": "진단명(병명)",
       "x": 99.2,
       "y": 508.7,
-      "w": 196.0,
+      "w": 196,
       "h": 22.5,
       "fs": 9.4,
       "weight": 600
@@ -6817,7 +7209,7 @@ window.CLAIM_COORD_MAPS["nh-fire"] = {
     {
       "k": "hospital",
       "label": "최초내원 병원/진료과 중 병원",
-      "x": 368.0,
+      "x": 368,
       "y": 508.7,
       "w": 85.5,
       "h": 22.5,
@@ -6831,7 +7223,7 @@ window.CLAIM_COORD_MAPS["nh-fire"] = {
       "y": 584.9,
       "w": 54.5,
       "h": 17.4,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
@@ -6841,26 +7233,26 @@ window.CLAIM_COORD_MAPS["nh-fire"] = {
       "y": 584.9,
       "w": 55.8,
       "h": 17.4,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "accountNo",
       "label": "계좌번호",
-      "x": 116.0,
+      "x": 116,
       "y": 606.5,
-      "w": 295.0,
-      "h": 18.0,
+      "w": 295,
+      "h": 18,
       "fs": 9.2,
       "weight": 600
     },
     {
       "k": "dateY",
       "label": "작성일자 연도",
-      "x": 100.0,
-      "y": 700.0,
-      "w": 34.0,
-      "h": 13.0,
+      "x": 100,
+      "y": 700,
+      "w": 34,
+      "h": 13,
       "fs": 9.2,
       "weight": 700,
       "align": "center"
@@ -6869,9 +7261,9 @@ window.CLAIM_COORD_MAPS["nh-fire"] = {
       "k": "dateM",
       "label": "작성일자 월",
       "x": 147.5,
-      "y": 700.0,
+      "y": 700,
       "w": 21.5,
-      "h": 13.0,
+      "h": 13,
       "fs": 9.2,
       "weight": 700,
       "align": "center"
@@ -6880,9 +7272,9 @@ window.CLAIM_COORD_MAPS["nh-fire"] = {
       "k": "dateD",
       "label": "작성일자 일",
       "x": 181.5,
-      "y": 700.0,
-      "w": 20.0,
-      "h": 13.0,
+      "y": 700,
+      "w": 20,
+      "h": 13,
       "fs": 9.2,
       "weight": 700,
       "align": "center"
@@ -6890,10 +7282,10 @@ window.CLAIM_COORD_MAPS["nh-fire"] = {
     {
       "k": "beneficiaryRelation",
       "label": "작성자 — 피보험자와의 관계",
-      "x": 410.0,
+      "x": 410,
       "y": 700.5,
-      "w": 28.0,
-      "h": 12.0,
+      "w": 28,
+      "h": 12,
       "fs": 6.8,
       "weight": 600,
       "when": "beneficiaryDiff"
@@ -6901,10 +7293,10 @@ window.CLAIM_COORD_MAPS["nh-fire"] = {
     {
       "k": "beneficiaryFullName",
       "label": "작성자 성명",
-      "x": 458.0,
+      "x": 458,
       "y": 700.5,
-      "w": 57.0,
-      "h": 13.0,
+      "w": 57,
+      "h": 13,
       "fs": 8.4,
       "weight": 700
     }
@@ -6925,9 +7317,9 @@ window.CLAIM_COORD_MAPS["nh-fire"] = {
   ],
   "signature": {
     "label": "작성자 서명",
-    "x": 527.0,
-    "y": 699.0,
-    "w": 32.0,
+    "x": 527,
+    "y": 699,
+    "w": 32,
     "h": 15.5
   },
   "previewFile": "nh-fire-p1.jpg"
@@ -6941,8 +7333,8 @@ window.CLAIM_COORD_MAPS["aig-general"] = {
   "name": "AIG손해보험",
   "fileLabel": "AIG손해보험 보험금 신청서(스캔 이미지) 10P",
   "pdfFile": "official-forms/31_AIG손해보험_청구서.pdf",
-  "pageW": 595.0,
-  "pageH": 841.0,
+  "pageW": 595,
+  "pageH": 841,
   "pages": 10,
   "claimPages": [
     0
@@ -6953,50 +7345,62 @@ window.CLAIM_COORD_MAPS["aig-general"] = {
     {
       "k": "insuredName",
       "label": "피보험자 성명",
-      "x": 115.0,
-      "y": 114.0,
-      "w": 162.0,
-      "h": 16.0,
+      "x": 115,
+      "y": 114,
+      "w": 162,
+      "h": 16,
       "fs": 9.4,
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민번호란)",
-      "x": 348.0,
-      "y": 114.5,
-      "w": 210.0,
-      "h": 15.5,
-      "fs": 8.4,
-      "weight": 600
+      "k": "rrn1",
+      "label": "주민등록번호 앞 6자리",
+      "x": 354.3,
+      "y": 114.4,
+      "w": 101.5,
+      "h": 17.0,
+      "fs": 9.4,
+      "weight": 700,
+      "align": "center"
+    },
+    {
+      "k": "rrn2",
+      "label": "주민등록번호 뒤 7자리",
+      "x": 463.7,
+      "y": 114.4,
+      "w": 100.2,
+      "h": 17.0,
+      "fs": 9.4,
+      "weight": 700,
+      "align": "center"
     },
     {
       "k": "phone",
       "label": "피보험자 연락처",
-      "x": 115.0,
+      "x": 115,
       "y": 136.5,
-      "w": 162.0,
-      "h": 15.0,
+      "w": 162,
+      "h": 15,
       "fs": 9.2,
       "weight": 600
     },
     {
       "k": "beneficiaryName",
       "label": "보험금 수익자 성명",
-      "x": 115.0,
-      "y": 182.0,
-      "w": 133.0,
-      "h": 15.0,
+      "x": 115,
+      "y": 182,
+      "w": 133,
+      "h": 15,
       "fs": 9.2,
       "weight": 700
     },
     {
       "k": "beneficiaryRelation",
       "label": "수익자 관계",
-      "x": 498.0,
-      "y": 182.0,
-      "w": 64.0,
-      "h": 15.0,
+      "x": 498,
+      "y": 182,
+      "w": 64,
+      "h": 15,
       "fs": 8.4,
       "weight": 600,
       "when": "beneficiaryDiff"
@@ -7004,20 +7408,20 @@ window.CLAIM_COORD_MAPS["aig-general"] = {
     {
       "k": "phone",
       "label": "보상안내 받을분 연락처",
-      "x": 362.0,
-      "y": 202.0,
-      "w": 70.0,
-      "h": 15.0,
+      "x": 362,
+      "y": 202,
+      "w": 70,
+      "h": 15,
       "fs": 8.6,
       "weight": 600
     },
     {
       "k": "onsetY",
       "label": "사고(발병)일시 연도",
-      "x": 120.0,
-      "y": 339.0,
-      "w": 68.0,
-      "h": 15.0,
+      "x": 120,
+      "y": 339,
+      "w": 68,
+      "h": 15,
       "fs": 9.4,
       "weight": 700,
       "align": "center"
@@ -7026,9 +7430,9 @@ window.CLAIM_COORD_MAPS["aig-general"] = {
       "k": "onsetM",
       "label": "사고(발병)일시 월",
       "x": 207,
-      "y": 339.0,
+      "y": 339,
       "w": 24,
-      "h": 15.0,
+      "h": 15,
       "fs": 9.2,
       "weight": 700,
       "align": "center"
@@ -7037,9 +7441,9 @@ window.CLAIM_COORD_MAPS["aig-general"] = {
       "k": "onsetD",
       "label": "사고(발병)일시 일",
       "x": 248,
-      "y": 339.0,
+      "y": 339,
       "w": 24,
-      "h": 15.0,
+      "h": 15,
       "fs": 9.2,
       "weight": 700,
       "align": "center"
@@ -7047,41 +7451,41 @@ window.CLAIM_COORD_MAPS["aig-general"] = {
     {
       "k": "claimText",
       "label": "사고경위(내원경위)",
-      "x": 105.0,
-      "y": 359.0,
-      "w": 192.0,
-      "h": 30.0,
-      "fs": 9.0,
+      "x": 105,
+      "y": 359,
+      "w": 192,
+      "h": 30,
+      "fs": 9,
       "weight": 500,
       "lines": 2
     },
     {
       "k": "diagnosis",
       "label": "진단명",
-      "x": 303.0,
-      "y": 372.0,
-      "w": 137.0,
-      "h": 18.0,
+      "x": 303,
+      "y": 372,
+      "w": 137,
+      "h": 18,
       "fs": 9.2,
       "weight": 600
     },
     {
       "k": "hospital",
       "label": "치료병원",
-      "x": 105.0,
-      "y": 395.0,
-      "w": 190.0,
-      "h": 17.0,
-      "fs": 9.0,
+      "x": 105,
+      "y": 395,
+      "w": 190,
+      "h": 17,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "bank",
       "label": "은행명",
-      "x": 80.0,
-      "y": 509.0,
-      "w": 105.0,
-      "h": 16.0,
+      "x": 80,
+      "y": 509,
+      "w": 105,
+      "h": 16,
       "fs": 9.2,
       "weight": 600
     },
@@ -7089,19 +7493,19 @@ window.CLAIM_COORD_MAPS["aig-general"] = {
       "k": "accountHolder",
       "label": "예금주",
       "x": 236,
-      "y": 509.0,
+      "y": 509,
       "w": 114,
-      "h": 16.0,
+      "h": 16,
       "fs": 9.2,
       "weight": 600
     },
     {
       "k": "accountNo",
       "label": "계좌번호",
-      "x": 397.0,
-      "y": 509.0,
-      "w": 166.0,
-      "h": 16.0,
+      "x": 397,
+      "y": 509,
+      "w": 166,
+      "h": 16,
       "fs": 9.2,
       "weight": 600
     },
@@ -7109,9 +7513,9 @@ window.CLAIM_COORD_MAPS["aig-general"] = {
       "k": "dateY",
       "label": "작성일자 연도",
       "x": 88,
-      "y": 792.0,
+      "y": 792,
       "w": 46,
-      "h": 15.0,
+      "h": 15,
       "fs": 9.6,
       "weight": 700,
       "align": "center"
@@ -7120,9 +7524,9 @@ window.CLAIM_COORD_MAPS["aig-general"] = {
       "k": "dateM",
       "label": "작성일자 월",
       "x": 147,
-      "y": 792.0,
+      "y": 792,
       "w": 34,
-      "h": 15.0,
+      "h": 15,
       "fs": 9.2,
       "weight": 700,
       "align": "center"
@@ -7131,9 +7535,9 @@ window.CLAIM_COORD_MAPS["aig-general"] = {
       "k": "dateD",
       "label": "작성일자 일",
       "x": 194,
-      "y": 792.0,
+      "y": 792,
       "w": 21,
-      "h": 15.0,
+      "h": 15,
       "fs": 9.2,
       "weight": 700,
       "align": "center"
@@ -7141,10 +7545,10 @@ window.CLAIM_COORD_MAPS["aig-general"] = {
     {
       "k": "beneficiaryFullName",
       "label": "보험금 수익자 성명",
-      "x": 456.0,
-      "y": 792.0,
-      "w": 72.0,
-      "h": 15.0,
+      "x": 456,
+      "y": 792,
+      "w": 72,
+      "h": 15,
       "fs": 9.2,
       "weight": 700
     }
@@ -7153,52 +7557,52 @@ window.CLAIM_COORD_MAPS["aig-general"] = {
     {
       "when": "cause:질병",
       "label": "사고유형 질병",
-      "x": 104.0,
-      "y": 289.0
+      "x": 104,
+      "y": 289
     },
     {
       "when": "cause:상해",
       "label": "사고유형 상해",
-      "x": 234.0,
-      "y": 289.0
+      "x": 234,
+      "y": 289
     },
     {
       "when": "type:입원",
       "label": "세부유형 입원",
-      "x": 108.0,
-      "y": 327.0
+      "x": 108,
+      "y": 327
     },
     {
       "when": "type:통원",
       "label": "세부유형 통원",
-      "x": 146.0,
-      "y": 327.0
+      "x": 146,
+      "y": 327
     },
     {
       "when": "type:수술",
       "label": "세부유형 수술",
-      "x": 184.0,
-      "y": 327.0
+      "x": 184,
+      "y": 327
     },
     {
       "when": "type:진단비",
       "label": "세부유형 진단",
-      "x": 223.0,
-      "y": 327.0
+      "x": 223,
+      "y": 327
     },
     {
       "when": "always",
       "label": "안내 수신 동의",
-      "x": 513.0,
-      "y": 778.0
+      "x": 513,
+      "y": 778
     }
   ],
   "signature": {
     "label": "보험금 수익자 서명",
-    "x": 508.0,
-    "y": 790.0,
-    "w": 49.0,
-    "h": 17.0
+    "x": 508,
+    "y": 790,
+    "w": 49,
+    "h": 17
   },
   "previewFile": "aig-general-p1.jpg"
 };
@@ -7226,50 +7630,50 @@ window.CLAIM_COORD_MAPS["hana-insurance"] = {
     {
       "k": "insuredName",
       "label": "피보험자 성명",
-      "x": 145.0,
-      "y": 182.0,
-      "w": 136.0,
-      "h": 14.0,
+      "x": 145,
+      "y": 182,
+      "w": 136,
+      "h": 14,
       "fs": 9.4,
       "weight": 700
     },
     {
-      "k": "insuredBirth",
-      "label": "피보험자 생년월일(주민등록번호란)",
-      "x": 357.0,
-      "y": 185.0,
-      "w": 200.0,
-      "h": 13.0,
+      "k": "insuredRrn",
+      "label": "주민등록번호",
+      "x": 357,
+      "y": 185,
+      "w": 200,
+      "h": 13,
       "fs": 8.2,
       "weight": 600
     },
     {
       "k": "beneficiaryName",
       "label": "보상안내 받으실 분 성명",
-      "x": 145.0,
-      "y": 233.0,
-      "w": 136.0,
-      "h": 13.0,
+      "x": 145,
+      "y": 233,
+      "w": 136,
+      "h": 13,
       "fs": 9.2,
       "weight": 700
     },
     {
       "k": "phone",
       "label": "보상안내 받으실 분 휴대폰",
-      "x": 357.0,
-      "y": 233.0,
-      "w": 200.0,
-      "h": 13.0,
-      "fs": 9.0,
+      "x": 357,
+      "y": 233,
+      "w": 200,
+      "h": 13,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "onsetY",
       "label": "사고(발병)일 연도",
-      "x": 120.0,
+      "x": 120,
       "y": 363.5,
-      "w": 45.0,
-      "h": 13.0,
+      "w": 45,
+      "h": 13,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -7277,10 +7681,10 @@ window.CLAIM_COORD_MAPS["hana-insurance"] = {
     {
       "k": "onsetM",
       "label": "사고(발병)일 월",
-      "x": 175.0,
+      "x": 175,
       "y": 363.5,
-      "w": 30.0,
-      "h": 13.0,
+      "w": 30,
+      "h": 13,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -7288,10 +7692,10 @@ window.CLAIM_COORD_MAPS["hana-insurance"] = {
     {
       "k": "onsetD",
       "label": "사고(발병)일 일",
-      "x": 210.0,
+      "x": 210,
       "y": 363.5,
-      "w": 30.0,
-      "h": 13.0,
+      "w": 30,
+      "h": 13,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -7299,70 +7703,70 @@ window.CLAIM_COORD_MAPS["hana-insurance"] = {
     {
       "k": "claimText",
       "label": "사고(내원)경위",
-      "x": 102.0,
-      "y": 380.0,
-      "w": 450.0,
-      "h": 15.0,
+      "x": 102,
+      "y": 380,
+      "w": 450,
+      "h": 15,
       "fs": 8.8,
       "weight": 500
     },
     {
       "k": "hospital",
       "label": "병원명(진료과)",
-      "x": 102.0,
-      "y": 398.0,
-      "w": 165.0,
+      "x": 102,
+      "y": 398,
+      "w": 165,
       "h": 12.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "diagnosis",
       "label": "진단명",
-      "x": 342.0,
-      "y": 398.0,
-      "w": 215.0,
+      "x": 342,
+      "y": 398,
+      "w": 215,
       "h": 12.5,
-      "fs": 9.0,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "accountNo",
       "label": "계좌번호",
-      "x": 146.0,
-      "y": 505.0,
-      "w": 166.0,
-      "h": 13.0,
-      "fs": 9.0,
+      "x": 146,
+      "y": 505,
+      "w": 166,
+      "h": 13,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "bank",
       "label": "은행명",
-      "x": 345.0,
-      "y": 505.0,
-      "w": 111.0,
-      "h": 13.0,
-      "fs": 9.0,
+      "x": 345,
+      "y": 505,
+      "w": 111,
+      "h": 13,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "accountHolder",
       "label": "예금주",
-      "x": 489.0,
-      "y": 505.0,
-      "w": 69.0,
-      "h": 13.0,
-      "fs": 9.0,
+      "x": 489,
+      "y": 505,
+      "w": 69,
+      "h": 13,
+      "fs": 9,
       "weight": 600
     },
     {
       "k": "dateY",
       "label": "작성일 연도 끝 2자리",
-      "x": 89.0,
-      "y": 738.0,
-      "w": 37.0,
-      "h": 13.0,
+      "x": 89,
+      "y": 738,
+      "w": 37,
+      "h": 13,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -7370,10 +7774,10 @@ window.CLAIM_COORD_MAPS["hana-insurance"] = {
     {
       "k": "dateM",
       "label": "작성일 월",
-      "x": 140.0,
-      "y": 738.0,
-      "w": 42.0,
-      "h": 13.0,
+      "x": 140,
+      "y": 738,
+      "w": 42,
+      "h": 13,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -7381,10 +7785,10 @@ window.CLAIM_COORD_MAPS["hana-insurance"] = {
     {
       "k": "dateD",
       "label": "작성일 일",
-      "x": 196.0,
-      "y": 738.0,
-      "w": 38.0,
-      "h": 13.0,
+      "x": 196,
+      "y": 738,
+      "w": 38,
+      "h": 13,
       "fs": 8.8,
       "weight": 700,
       "align": "center"
@@ -7392,10 +7796,10 @@ window.CLAIM_COORD_MAPS["hana-insurance"] = {
     {
       "k": "beneficiaryFullName",
       "label": "청구권자 성명",
-      "x": 417.0,
-      "y": 738.0,
-      "w": 88.0,
-      "h": 13.0,
+      "x": 417,
+      "y": 738,
+      "w": 88,
+      "h": 13,
       "fs": 9.2,
       "weight": 700
     }
@@ -7404,7 +7808,7 @@ window.CLAIM_COORD_MAPS["hana-insurance"] = {
     {
       "when": "always",
       "label": "다른 보험사 계약사항 — 없음",
-      "x": 220.0,
+      "x": 220,
       "y": 309.2
     },
     {
@@ -7446,13 +7850,14 @@ window.CLAIM_COORD_MAPS["hana-insurance"] = {
   ],
   "signature": {
     "label": "청구권자 서명",
-    "x": 513.0,
-    "y": 734.0,
-    "w": 53.0,
+    "x": 513,
+    "y": 734,
+    "w": 53,
     "h": 16.5
   },
   "previewFile": "hana-insurance-p1.jpg"
 };
+
 
 /* ── 보험사 목록(formId) 자동 연결 — 좌표 맵이 있는 보험사는 검토 화면에서 자동 기입으로 동작 ── */
 (function () {

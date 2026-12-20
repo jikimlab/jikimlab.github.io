@@ -25,7 +25,7 @@ window.CLAIM_COORD_MAPS['db-fire'] = {
     sourceUrl: 'https://www.idbins.com/pcweb/bizxpress/ct/dc/__etc/',
     fields: [
       { k: 'insuredName', label: '피보험자 성명', x: 147.5, y: 132.5, w: 88, h: 20, fs: 10.5, weight: 700 },
-      { k: 'insuredBirth', label: '생년월일(주민번호란)', x: 287, y: 133.5, w: 132, h: 19, fs: 8.6, weight: 600 },
+      { k: 'insuredRrn', label: '주민등록번호', x: 287, y: 133.5, w: 132, h: 19, fs: 8.6, weight: 600 },
       { k: 'phone', label: '연락처', x: 147.5, y: 226.5, w: 88, h: 17, fs: 9.6, weight: 600 },
       { k: 'beneficiaryName', label: '수익자 성명', when: 'beneficiaryDiff', x: 268, y: 203.8, w: 84, h: 16, fs: 9, weight: 600 },
       { k: 'beneficiaryRelation', label: '피보험자와의 관계', when: 'beneficiaryDiff', x: 432.5, y: 203.8, w: 66, h: 16, fs: 9, weight: 600 },
@@ -71,7 +71,8 @@ window.CLAIM_COORD_MAPS['samsung-fire'] = {
     sourceUrl: 'https://www.samsungfire.com/download/claim/claim_new.pdf',
     fields: [
       { k: 'insuredName', label: '피보험자 성명', x: 123.5, y: 166.8, w: 82, h: 15.5, fs: 9.8, weight: 700 },
-      { k: 'insuredBirth', label: '생년월일(주민등록번호란)', x: 270.5, y: 167, w: 126, h: 15, fs: 8.2, weight: 600 },
+      { k: 'rrn1', label: '주민등록번호 앞 6자리', x: 270.2, y: 165.7, w: 61, h: 15.4, fs: 8.8, weight: 700, align: 'center' },
+      { k: 'rrn2', label: '주민등록번호 뒤 7자리', x: 338.6, y: 165.7, w: 57.9, h: 15.4, fs: 8.8, weight: 700, align: 'center' },
       { k: 'beneficiaryName', label: '보험금 수령인 성명', x: 190, y: 206.8, w: 74, h: 15, fs: 9.2, weight: 600 },
       { k: 'phone', label: '휴대폰', x: 311.5, y: 206.8, w: 85, h: 15, fs: 9.2, weight: 600 },
       { k: 'onsetY', label: '사고(발병) 연도 끝 2자리', x: 143, y: 326.5, w: 24, h: 14, fs: 9.2, weight: 700, align: 'center' },
@@ -112,9 +113,9 @@ window.CLAIM_COORD_MAPS['hyundai-marine'] = {
     /* 좌표는 2026-04-27 8P 개정본(official-forms/23_현대해상_청구서.pdf) 1쪽 기준으로 재보정 */
     fields: [
       { k: 'insuredName', label: '피보험자 성명', x: 123.5, y: 223.4, w: 78, h: 16, fs: 10, weight: 700 },
-      { k: 'insuredBirth', label: '생년월일(주민번호란)', x: 254, y: 223.4, w: 190, h: 16, fs: 8.6, weight: 600 },
+      { k: 'insuredRrn', label: '주민등록번호', x: 254.7, y: 220.8, w: 309, h: 19.9, fs: 13.5, weight: 700, xs: [264.2, 288, 312, 335.65, 359.65, 383.35, 411, 435, 458.65, 482.5, 506.35, 530.2, 554.2] },
       { k: 'beneficiaryName', label: '보험금 처리안내 성명', x: 123.5, y: 291.1, w: 78, h: 16, fs: 9.4, weight: 600 },
-      { k: 'phone', label: '연락처', x: 254, y: 291.1, w: 146, h: 16, fs: 9.4, weight: 600 },
+      { k: 'phone', label: '연락처', x: 254.3, y: 288.5, w: 270, h: 19.8, fs: 13.5, weight: 700, xs: [264, 287.5, 311.35, 341.8, 365.65, 389.65, 413.35, 443.35, 467.35, 491.2, 514.8] },
       { k: 'onsetY', label: '발병(사고) 연도 끝 2자리', x: 106, y: 395.1, w: 34, h: 15, fs: 9.4, weight: 700, align: 'center' },
       { k: 'onsetM', label: '발병(사고) 월', x: 154, y: 395.1, w: 37, h: 15, fs: 9.4, weight: 700, align: 'center' },
       { k: 'onsetD', label: '발병(사고) 일', x: 205, y: 395.1, w: 40, h: 15, fs: 9.4, weight: 700, align: 'center' },
@@ -166,6 +167,20 @@ window.buildFormValues = function (record) {
     return m ? (m[1] + '.' + m[2] + '.' + m[3]) : b;
   }
 
+  // 주민등록번호(고유식별정보) 13자리 — 있으면 그대로, 없는 예전 접수 건은 생년월일로 대체 표시
+  var digits = C.digits || function (s) { return String(s == null ? '' : s).replace(/[^0-9]/g, ''); };
+  var rrnDigits = digits(ins.rrn);
+  if (rrnDigits.length > 13) rrnDigits = rrnDigits.slice(0, 13);
+  var rrn1 = rrnDigits.length === 13 ? rrnDigits.slice(0, 6) : '';
+  var rrn2 = rrnDigits.length === 13 ? rrnDigits.slice(6) : '';
+  var insuredRrn = rrnDigits.length === 13 ? (rrn1 + '-' + rrn2) : (birthOf(ins) ? ('생년월일 ' + birthOf(ins)) : '');
+
+  // 휴대전화 — '010-2741-8830' 한 칸용 / 3칸 분리용 phone1~3
+  var phoneRaw = raw(ins.phone);
+  var phoneFmt = C.maskPhone ? C.maskPhone(phoneRaw) : phoneRaw;
+  var phoneParts = String(phoneFmt || '').split('-');
+  var phone1 = phoneParts[0] || '', phone2 = phoneParts[1] || '', phone3 = phoneParts.slice(2).join('') || '';
+
   var others = [];
   var onset = raw(claim.onsetDate).match(/^(\d{4})-?(\d{2})?-?(\d{2})?/) || [];
   var created = new Date(record.createdAt || Date.now());
@@ -173,10 +188,13 @@ window.buildFormValues = function (record) {
 
   return {
     insuredName: nameOnly(ins.name),
-    insuredBirth: birthOf(ins) ? ('생년월일 ' + birthOf(ins)) : '',
-    phone: C.maskPhone ? C.maskPhone(ins.phone) : raw(ins.phone),
+    insuredRrn: insuredRrn,
+    rrn1: rrn1, rrn2: rrn2,
+    insuredBirth: birthOf(ins),                // 생년월일만 필요할 때(참고용)
+    phone: phoneFmt,
+    phone1: phone1, phone2: phone2, phone3: phone3,
     beneficiaryName: nameOnly(benName),
-    beneficiaryFullName: diff ? nameOnly(benName) : '상동',
+    beneficiaryFullName: nameOnly(benName),    // 수익자·청구인이 피보험자와 같아도 '상동' 대신 실제 성명
     beneficiaryRelation: ben.relation || '',
     other1: others[0] || '', other2: others[1] || '', other3: others[2] || '',
     onsetY: onset[1] || '', onsetM: onset[2] ? String(Number(onset[2])) : '', onsetD: onset[3] ? String(Number(onset[3])) : '',
