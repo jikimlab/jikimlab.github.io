@@ -806,11 +806,11 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
 
     /* ---------- 왼쪽 열: 고객 정보 / 청구 내용 / 계좌·서명 ---------- */
     var rrnDigits = C.digits ? C.digits(ins.rrn) : String(ins.rrn || '').replace(/[^0-9]/g, '');
-    var rrnMasked = rrnDigits.length === 13 ? (rrnDigits.slice(0, 6) + '-*******') : '';
-    var rrnFull = rrnDigits.length === 13 ? C.formatRrn(rrnDigits) : '';
-    var rrnHtml = rrnDigits.length === 13
-      ? '<div class="rrn-view"><span class="rrn-view__label">주민등록번호</span> <b class="rrn-view__val">' + C.esc(rrnMasked) + '</b>' +
-        '<button type="button" class="btn btn--ghost btn--sm rrn-view__btn" data-rrn-toggle data-rrn-mask="' + C.esc(rrnMasked) + '" data-rrn-full="' + C.esc(rrnFull) + '" aria-pressed="false">전체 보기</button></div>'
+    var rrnHasFull = rrnDigits.length === 13;
+    var rrnMasked = rrnDigits.length >= 6 ? (rrnDigits.slice(0, 6) + '-*******') : '';
+    var rrnHtml = rrnMasked
+      ? '<div class="rrn-view"><span class="rrn-view__label">주민등록번호</span> <b class="rrn-view__val" data-rrn-val>' + C.esc(rrnMasked) + '</b>' +
+        (rrnHasFull ? '<button type="button" class="btn btn--ghost btn--sm rrn-view__btn" data-rrn-toggle data-rrn-mask="' + C.esc(rrnMasked) + '" aria-pressed="false">전체 보기</button>' : '') + '</div>'
       : '';
     var colInfo = '<div class="card"><div class="card__head"><div class="card__no">1</div><div><h2 class="card__title">고객 입력 정보</h2><p class="card__sub">접수 화면에서 고객이 작성한 내용입니다.</p></div></div>' +
       '<dl class="kvs">' +
@@ -930,11 +930,37 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     $$('#rv-main [data-rrn-toggle]').forEach(function (b) {
       b.addEventListener('click', function () {
         var on = b.getAttribute('aria-pressed') === 'true';
-        var next = !on;
-        b.setAttribute('aria-pressed', next ? 'true' : 'false');
-        var valEl = b.parentNode.querySelector('.rrn-view__val');
-        if (valEl) valEl.textContent = next ? b.getAttribute('data-rrn-full') : b.getAttribute('data-rrn-mask');
-        b.textContent = next ? '숨기기' : '전체 보기';
+        var valEl = b.parentNode.querySelector('[data-rrn-val]');
+        if (on) {
+          if (valEl) valEl.textContent = b.getAttribute('data-rrn-mask');
+          b.setAttribute('aria-pressed', 'false');
+          b.textContent = '전체 보기';
+          return;
+        }
+        var cur = getRecord(r.id) || r;
+        var curDigits = C.digits(((cur && cur.insured) || {}).rrn);
+        if (curDigits.length !== 13) { toast('주민등록번호 뒷자리가 없습니다'); return; }
+        C.promptPassword({
+          title: '주민등록번호 뒷자리 보기',
+          desc: '주민등록번호 뒷자리를 보려면 보호 비밀번호를 입력해 주세요.',
+          label: '비밀번호',
+          placeholder: '비밀번호를 입력하세요',
+          confirmText: '확인',
+          note: '잘못된 비밀번호는 표시되지 않습니다.',
+          verify: function (pw) {
+            return C.verifyRrnViewPassword(pw).then(function (ok) {
+              return ok ? { ok: true } : { ok: false, error: '비밀번호가 맞지 않습니다. 다시 입력해 주세요.' };
+            });
+          }
+        }).then(function (res) {
+          if (!res || !res.ok) return;
+          var rec = getRecord(r.id) || r;
+          var d = C.digits(((rec && rec.insured) || {}).rrn);
+          if (d.length !== 13) return;
+          if (valEl) valEl.textContent = C.formatRrn(d);
+          b.setAttribute('aria-pressed', 'true');
+          b.textContent = '숨기기';
+        });
       });
     });
     bindPdfCard(r);

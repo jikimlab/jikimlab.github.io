@@ -111,8 +111,8 @@
       <label class="btn btn--ghost btn--sm savebar__load">저장한 내역 불러오기<input type="file" id="file-load-customer" accept=".json,application/json" hidden></label>
       <button type="button" class="btn btn--ghost btn--sm" id="btn-clear-all">입력 모두 지우기</button>
     </div>
-    <label class="inline-check"><input type="checkbox" id="save-rrn-full"> 저장 파일에 주민등록번호 뒷자리도 포함 <small>(기본은 뒷자리 제외)</small></label>
-    <p class="field__hint" id="save-rrn-warn" hidden style="margin-top:4px;color:var(--gold-ink);font-weight:700">주민등록번호 전체가 파일에 저장됩니다 — 본인 기기에만 보관하세요.</p>
+    <label class="inline-check"><input type="checkbox" id="save-rrn-full"> 저장 파일에 주민등록번호 뒷자리도 포함 <small>(기본은 뒷자리 제외 · 포함 시 비밀번호로 암호화)</small></label>
+    <p class="field__hint" id="save-rrn-warn" hidden style="margin-top:4px;color:var(--gold-ink);font-weight:700">주민등록번호 뒷자리는 비밀번호로 암호화되어 파일에 저장됩니다 — 본인 기기에만 보관하고, 비밀번호를 잊으면 뒷자리를 복원할 수 없습니다.</p>
     <p class="savebar__notice"><b>입력값과 저장 파일은 이 기기에만 남습니다. 서버로 보내지 않습니다.</b><br>서명 이미지와 첨부 서류 파일은 저장하지 않습니다.</p>
     <div id="customer-history" hidden></div>
   </section>
@@ -1284,11 +1284,10 @@
     var minorOn = $('#f-minor').checked;
     var isLia = state.cause === '배상책임';
     var liaDamage = ($('input[name="lia-damage"]:checked') || {}).value || '';
-    var includeRrn = $('#save-rrn-full').checked;
     var dc = {};
     Object.keys(state.docChecked).forEach(function (k) { if (state.docChecked[k]) dc[k] = true; });
     return {
-      insured: { name: val('#f-ins-name'), birth: rrnBirth(), rrn: C.rrnForFile(rrnDigits(), includeRrn), phone: val('#f-ins-phone'), minor: minorOn },
+      insured: { name: val('#f-ins-name'), birth: rrnBirth(), rrn: C.rrnForFile(rrnDigits(), false), phone: val('#f-ins-phone'), minor: minorOn },
       business: bizOn ? { active: true, name: val('#f-biz-name'), regNo: val('#f-biz-no') } : { active: false, name: '', regNo: '' },
       beneficiary: state.beneficiaryDiff ? { different: true, name: val('#f-ben-name'), relation: val('#f-ben-rel'), phone: val('#f-ben-phone') } : { different: false, name: '', relation: '', phone: '' },
       account: { autoTransfer: autoAcct, bank: autoAcct ? '' : val('#f-bank'), number: autoAcct ? '' : val('#f-acct'), holder: val('#f-holder') },
@@ -1324,22 +1323,48 @@
   function downloadCustomerFile() {
     var name = val('#f-ins-name');
     if (!name) { toast('피보험자 이름을 먼저 입력해 주세요'); try { $('#f-ins-name').focus(); } catch (e) {} return; }
-    if (state.cause || state.types.length) state.history.push(historyEntry());
-    var file = C.buildCustomerFile(currentCustomer(), state.history);
-    C.downloadJsonFile(C.customerFileName(name), file);
-    renderHistory();
-    toast('고객 내역을 이 기기에 파일로 저장했습니다');
+    if (document.getElementById('pw-prompt-modal')) return;
+    var includeRrn = $('#save-rrn-full').checked;
+    var rrnD = rrnDigits();
+    function doSave(rrnEnc) {
+      if (state.cause || state.types.length) state.history.push(historyEntry());
+      var customer = currentCustomer();
+      if (rrnEnc) customer.insured.rrnEnc = rrnEnc;
+      var file = C.buildCustomerFile(customer, state.history);
+      C.downloadJsonFile(C.customerFileName(name), file);
+      renderHistory();
+      toast(rrnEnc ? '고객 내역을 비밀번호로 암호화해 저장했습니다' : '고객 내역을 이 기기에 파일로 저장했습니다');
+    }
+    if (!includeRrn) { doSave(null); return; }
+    if (rrnD.length !== 13) { toast('주민등록번호 13자리를 먼저 입력해 주세요'); try { $('#f-ins-rrn1').focus(); } catch (e) {} return; }
+    if (!C.cryptoAvailable()) { toast('이 브라우저에서는 암호화 기능을 사용할 수 없습니다 — HTTPS 주소에서 다시 시도해 주세요'); return; }
+    C.promptPassword({
+      title: '주민등록번호 보호',
+      desc: '저장 파일에 주민등록번호 뒷자리도 함께 담습니다. 파일을 다시 불러올 때 사용할 비밀번호를 입력해 주세요.',
+      label: '비밀번호',
+      placeholder: '주민등록번호 보호 비밀번호를 입력하세요',
+      confirmText: '암호화해 저장',
+      note: '비밀번호는 저장 파일에 기록되지 않습니다. 잊으면 뒷자리를 복원할 수 없습니다.',
+      verify: function (pw) {
+        return C.encryptRrn(rrnD, pw).then(function (enc) { return { ok: true, value: enc }; })
+          .catch(function (err) { return { ok: false, error: (err && err.message) || '암호화에 실패했습니다.' }; });
+      }
+    }).then(function (res) {
+      if (!res || !res.ok) return;
+      doSave(res.value);
+    });
   }
   $('#btn-save-customer').addEventListener('click', downloadCustomerFile);
   $('#save-rrn-full').addEventListener('change', function () { $('#save-rrn-warn').hidden = !this.checked; });
 
-  function applyLoadedCustomer(c) {
+  function applyLoadedCustomer(c, rrnOverride) {
     c = c || {};
     state.insurers = (c.insurers || []).filter(function (id) { return !!C.getInsurer(id); });
     var ins = c.insured || {};
     setVal('#f-ins-name', ins.name || ''); setVal('#f-ins-phone', ins.phone || '');
-    var rrnD = C.digits(ins.rrn || '');
+    var rrnD = C.digits(rrnOverride || ins.rrn || '');
     setVal('#f-ins-rrn1', rrnD.length >= 6 ? rrnD.slice(0, 6) : ''); setVal('#f-ins-rrn2', rrnD.length === 13 ? rrnD.slice(6) : '');
+    $('#f-ins-rrn2').type = 'password'; var eye = $('#rrn-eye'); if (eye) { eye.textContent = '보기'; eye.setAttribute('aria-pressed', 'false'); }
     updateRrnHint();
     $('#f-minor').checked = !!ins.minor; syncMinorUI();
     var biz = c.business || {};
@@ -1390,11 +1415,38 @@
         var parsed = C.parseCustomerFile(String(fr.result || ''));
         var hasInput = !!(val('#f-ins-name') || state.attachments.length || !pad.isEmpty());
         if (hasInput && !window.confirm('저장한 내역을 불러오면 지금 입력한 내용과 첨부·서명이 지워집니다. 계속할까요?')) return;
-        state.history = parsed.history.slice();
-        applyLoadedCustomer(parsed.customer);
-        renderHistory();
-        toast('저장한 내역을 불러왔습니다 — 서명과 첨부 서류는 새로 받아 주세요');
-        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+        function finish(rrnOverride, msg) {
+          state.history = parsed.history.slice();
+          applyLoadedCustomer(parsed.customer, rrnOverride);
+          renderHistory();
+          toast(msg);
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+        }
+        var enc = parsed.customer && parsed.customer.insured && parsed.customer.insured.rrnEnc;
+        if (enc) {
+          if (!C.cryptoAvailable()) {
+            finish('', '이 브라우저에서는 복호화할 수 없어 주민등록번호 뒷자리만 비운 채 불러왔습니다');
+            return;
+          }
+          C.promptPassword({
+            title: '주민등록번호 보호',
+            desc: '이 저장 파일에는 암호화된 주민등록번호 뒷자리가 있습니다. 뒷자리까지 복원하려면 비밀번호를 입력해 주세요.',
+            label: '비밀번호',
+            placeholder: '주민등록번호 보호 비밀번호를 입력하세요',
+            confirmText: '확인',
+            cancelText: '뒷자리 없이 불러오기',
+            note: '비밀번호가 맞지 않으면 오류를 안내하고, 취소하면 주민등록번호 뒷자리만 비운 채 나머지 내용을 불러옵니다.',
+            verify: function (pw) {
+              return C.decryptRrn(enc, pw).then(function (fullDigits) { return { ok: true, value: fullDigits }; })
+                .catch(function () { return { ok: false, error: '비밀번호가 맞지 않습니다. 다시 입력해 주세요.' }; });
+            }
+          }).then(function (res) {
+            if (res && res.ok && res.value) finish(res.value, '저장한 내역을 불러왔습니다 — 주민등록번호 뒷자리까지 복호화했습니다. 서명과 첨부 서류는 새로 받아 주세요');
+            else finish('', '주민등록번호 뒷자리만 비운 채 나머지 내용을 불러왔습니다 — 서명과 첨부 서류는 새로 받아 주세요');
+          });
+          return;
+        }
+        finish('', '저장한 내역을 불러왔습니다 — 서명과 첨부 서류는 새로 받아 주세요');
       } catch (err) {
         toast('불러오지 못했습니다: ' + ((err && err.message) || '파일 오류'));
       }

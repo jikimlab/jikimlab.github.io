@@ -1,6 +1,6 @@
 /* ==========================================================================
    지킴컨설팅 보험금 청구 접수·검토 — 공통 데이터
-   - claim-request.html / claim-review.html 이 함께 읽는다.
+   - 고객 접수 화면과 담당자 검토 화면이 함께 읽는다.
    - 제출 기록은 localStorage에 백업 + 구글 Apps Script(Code.gs)로 전송.
    ========================================================================== */
 (function (global) {
@@ -14,7 +14,7 @@
        'verify'   : 공개된 고정 번호가 없어 고객센터·ARS에서 가상팩스 번호를 받는 경우 (20곳) → '공식 번호 확인 필요'
      확인 기준일: 2026-12-20 (각 사 공식 페이지·공식 청구서 PDF 대조) */
   /* ▼ 32개 원수사 — official-forms/insurers_meta.json(2026-12-20)과 1:1 일치 (생명 20 · 손해 12)
-     · form.file : 라이브 /secret395/claim-forms/ 에 탑재된 공식 청구서 PDF
+     · form.file : 배포된 공식 청구서 PDF 파일명
      · formId    : 좌표 자동 기입 매핑이 등록된 보험사 (32개사 전체 — claim-coords-all.js 좌표 매핑과 같은 id)
      · fax.status: official(공식 공개 번호 12곳) / verify(고정 번호 미게시 20곳, 사유·고객센터 안내) */
   var INSURERS = [
@@ -553,16 +553,42 @@
     });
   }
 
-  /* ---------- 저장소 ---------- */
+  /* ---------- 저장소 ----------
+     localStorage에는 주민등록번호 뒷자리를 평문으로 남기지 않는다(앞 6자리만 남기고 마스킹). */
+  function sanitizeRecordForStorage(rec) {
+    if (!rec || typeof rec !== 'object') return rec;
+    var out = {};
+    Object.keys(rec).forEach(function (k) { out[k] = rec[k]; });
+    if (rec.insured && typeof rec.insured === 'object') {
+      var ins = {};
+      Object.keys(rec.insured).forEach(function (k) { ins[k] = rec.insured[k]; });
+      var d = digits(ins.rrn);
+      if (d.length >= 6) ins.rrn = d.slice(0, 6) + '-*******';
+      delete ins.rrn2;
+      out.insured = ins;
+    }
+    return out;
+  }
+  function needsStorageMask(rec) {
+    return !!(rec && rec.insured && rec.insured.rrn && digits(rec.insured.rrn).length > 6);
+  }
   function loadSubmissions() {
     try {
       var raw = localStorage.getItem(STORE_KEY);
       var arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr) ? arr : [];
+      if (!Array.isArray(arr)) arr = [];
+      /* 이전 버전에서 평문으로 저장된 뒷자리가 있으면 즉시 마스킹해 다시 저장한다. */
+      var changed = false;
+      for (var i = 0; i < arr.length; i++) {
+        if (needsStorageMask(arr[i])) { arr[i] = sanitizeRecordForStorage(arr[i]); changed = true; }
+      }
+      if (changed) { try { localStorage.setItem(STORE_KEY, JSON.stringify(arr)); } catch (e2) {} }
+      return arr;
     } catch (e) { return []; }
   }
   function saveSubmissions(arr) {
-    localStorage.setItem(STORE_KEY, JSON.stringify(arr));
+    var safe = (Array.isArray(arr) ? arr : []).map(sanitizeRecordForStorage);
+    localStorage.setItem(STORE_KEY, JSON.stringify(safe));
   }
   function addSubmission(rec) {
     var arr = loadSubmissions();
@@ -742,11 +768,202 @@
     document.body.appendChild(a); a.click();
     setTimeout(function () { try { a.remove(); URL.revokeObjectURL(url); } catch (e) {} }, 5000);
   }
-  /* 주민등록번호를 저장 파일용으로 정리 — 기본은 뒷자리 제외(앞 6자리 + *******) */
+  /* 주민등록번호를 저장 파일용으로 정리 — 항상 뒷자리 제외(앞 6자리 + *******).
+     뒷자리 포함 저장은 평문이 아니라 encryptRrn()의 rrnEnc(암호문)로만 한다. */
   function rrnForFile(v, includeFull) {
     var d = digits(v);
     if (d.length !== 13) return '';
-    return includeFull ? (d.slice(0, 6) + '-' + d.slice(6)) : (d.slice(0, 6) + '-*******');
+    return d.slice(0, 6) + '-*******';
+  }
+
+  /* ---------- 주민등록번호 보호: 비밀번호 확인 · 암호화 저장 ----------
+     · 화면·소스에 평문 비밀번호를 두지 않는다. 확인은 솔트가 붙은 SHA-256 해시 비교로만 한다.
+     · 저장 파일의 주민등록번호는 Web Crypto(PBKDF2 + AES-GCM)로 암호화한다. */
+  var RRN_VIEW_AUTH = {
+    salt: '13621696fa1ad217c094f242d44c4233',
+    hash: '329d5a33b3b49e364327c504765b0868dd42a55d60c39df2dcc4a64b151ca91d'
+  };
+  var RRN_ENC_ITER = 150000;
+  var RRN_ENC_ALG = 'PBKDF2-SHA256+AES-GCM';
+
+  function cryptoAvailable() {
+    return !!(global.crypto && global.crypto.subtle && global.TextEncoder && global.TextDecoder);
+  }
+  function utf8Bytes(s) { return new TextEncoder().encode(String(s == null ? '' : s)); }
+  function bytesToHex(bytes) {
+    var out = '';
+    for (var i = 0; i < bytes.length; i++) out += ('0' + bytes[i].toString(16)).slice(-2);
+    return out;
+  }
+  function bytesToB64(bytes) {
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64ToBytes(b64) {
+    var bin = atob(String(b64 || ''));
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function randomBytes(n) {
+    var a = new Uint8Array(n);
+    global.crypto.getRandomValues(a);
+    return a;
+  }
+  function sha256Hex(text) {
+    return global.crypto.subtle.digest('SHA-256', utf8Bytes(text)).then(function (buf) {
+      return bytesToHex(new Uint8Array(buf));
+    });
+  }
+  function safeEqual(a, b) {
+    a = String(a || ''); b = String(b || '');
+    if (a.length !== b.length) return false;
+    var diff = 0;
+    for (var i = 0; i < a.length; i++) diff |= (a.charCodeAt(i) ^ b.charCodeAt(i));
+    return diff === 0;
+  }
+  function verifyRrnViewPassword(password) {
+    if (!cryptoAvailable()) return Promise.resolve(false);
+    return sha256Hex(RRN_VIEW_AUTH.salt + ':' + String(password == null ? '' : password))
+      .then(function (h) { return safeEqual(h, RRN_VIEW_AUTH.hash); })
+      .catch(function () { return false; });
+  }
+  function deriveRrnKey(password, saltBytes, iterations) {
+    return global.crypto.subtle.importKey('raw', utf8Bytes(password), 'PBKDF2', false, ['deriveKey']).then(function (baseKey) {
+      return global.crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: saltBytes, iterations: iterations, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    });
+  }
+  function encryptRrn(plain, password) {
+    if (!cryptoAvailable()) return Promise.reject(new Error('이 브라우저에서는 암호화 기능을 사용할 수 없습니다. HTTPS 주소에서 다시 시도해 주세요.'));
+    var d = digits(plain);
+    if (d.length !== 13) return Promise.reject(new Error('주민등록번호 13자리를 먼저 입력해 주세요.'));
+    if (!password) return Promise.reject(new Error('암호화 비밀번호를 입력해 주세요.'));
+    var salt = randomBytes(16), iv = randomBytes(12);
+    return deriveRrnKey(password, salt, RRN_ENC_ITER).then(function (key) {
+      return global.crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv, tagLength: 128 }, key, utf8Bytes(d));
+    }).then(function (cipher) {
+      return {
+        v: 1, alg: RRN_ENC_ALG, kdf: 'PBKDF2', hash: 'SHA-256', cipher: 'AES-GCM',
+        iter: RRN_ENC_ITER, salt: bytesToB64(salt), iv: bytesToB64(iv), ct: bytesToB64(new Uint8Array(cipher))
+      };
+    });
+  }
+  function decryptRrn(enc, password) {
+    if (!cryptoAvailable()) return Promise.reject(new Error('이 브라우저에서는 복호화 기능을 사용할 수 없습니다. HTTPS 주소에서 다시 시도해 주세요.'));
+    if (!enc || typeof enc !== 'object' || !enc.salt || !enc.iv || !enc.ct) {
+      return Promise.reject(new Error('암호화된 주민등록번호 형식이 올바르지 않습니다.'));
+    }
+    var iter = Number(enc.iter) || RRN_ENC_ITER;
+    var salt, iv, ct;
+    try {
+      salt = b64ToBytes(enc.salt); iv = b64ToBytes(enc.iv); ct = b64ToBytes(enc.ct);
+    } catch (e) { return Promise.reject(new Error('암호화된 주민등록번호 형식이 올바르지 않습니다.')); }
+    return deriveRrnKey(password, salt, iter).then(function (key) {
+      return global.crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv, tagLength: 128 }, key, ct);
+    }).then(function (plain) {
+      var d = digits(new TextDecoder().decode(plain));
+      if (d.length !== 13) throw new Error('복호화된 주민등록번호가 올바르지 않습니다.');
+      return d;
+    });
+  }
+
+  /* 비밀번호 입력 모달. opts.verify(password) → Promise<{ok:true, value?} | {ok:false, error?}> */
+  function promptPassword(opts) {
+    opts = opts || {};
+    return new Promise(function (resolve) {
+      var prev = document.getElementById('pw-prompt-modal');
+      if (prev && prev.parentNode) prev.parentNode.removeChild(prev);
+      if (!document.getElementById('pw-prompt-style')) {
+        var st = document.createElement('style');
+        st.id = 'pw-prompt-style';
+        st.textContent = '.pw-prompt__desc{font-size:13px;line-height:1.65;color:var(--body,#2B3A34)}' +
+          '.pw-prompt__msg{margin:8px 0 0;font-size:12.5px;font-weight:700;color:var(--danger,#B3261E)}' +
+          '.pw-prompt__note{margin:10px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted,#68766F)}';
+        document.head.appendChild(st);
+      }
+      var wrap = document.createElement('div');
+      wrap.className = 'modal';
+      wrap.id = 'pw-prompt-modal';
+      wrap.setAttribute('role', 'dialog');
+      wrap.setAttribute('aria-modal', 'true');
+      wrap.setAttribute('aria-labelledby', 'pw-prompt-title');
+      var title = opts.title || '비밀번호 확인';
+      var desc = opts.desc || '';
+      var label = opts.label || '비밀번호';
+      var placeholder = opts.placeholder || '비밀번호를 입력하세요';
+      var note = opts.note || '';
+      wrap.innerHTML =
+        '<div class="modal__back" data-pw-cancel></div>' +
+        '<div class="modal__win" style="max-width:420px">' +
+          '<div class="modal__head"><span class="modal__title" id="pw-prompt-title">' + esc(title) + '</span>' +
+            '<button type="button" class="modal__x" data-pw-cancel aria-label="닫기">✕</button></div>' +
+          '<form id="pw-prompt-form" autocomplete="off" novalidate style="display:flex;flex-direction:column;min-height:0;flex:1">' +
+            '<div class="modal__body">' +
+              (desc ? '<p class="pw-prompt__desc">' + esc(desc) + '</p>' : '') +
+              '<label class="field__label" for="pw-prompt-input" style="margin-top:12px">' + esc(label) + '</label>' +
+              '<input class="input" id="pw-prompt-input" type="password" autocomplete="off" placeholder="' + esc(placeholder) + '" aria-label="' + esc(label) + '">' +
+              '<p class="pw-prompt__msg" id="pw-prompt-msg" role="alert" hidden></p>' +
+              (note ? '<p class="pw-prompt__note">' + esc(note) + '</p>' : '') +
+            '</div>' +
+            '<div class="modal__foot" style="justify-content:flex-end;gap:8px">' +
+              '<button type="button" class="btn btn--ghost btn--sm" id="pw-prompt-cancel" data-pw-cancel>' + esc(opts.cancelText || '취소') + '</button>' +
+              '<button type="submit" class="btn btn--primary btn--sm" id="pw-prompt-ok">' + esc(opts.confirmText || '확인') + '</button>' +
+            '</div>' +
+          '</form>' +
+        '</div>';
+      document.body.appendChild(wrap);
+      var prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      var input = wrap.querySelector('#pw-prompt-input');
+      var msgEl = wrap.querySelector('#pw-prompt-msg');
+      var okBtn = wrap.querySelector('#pw-prompt-ok');
+      var formEl = wrap.querySelector('#pw-prompt-form');
+      var busy = false, done = false;
+      function setMsg(t) {
+        if (!msgEl) return;
+        if (t) { msgEl.textContent = t; msgEl.hidden = false; } else { msgEl.textContent = ''; msgEl.hidden = true; }
+      }
+      function close(result) {
+        if (done) return;
+        done = true;
+        document.removeEventListener('keydown', onKey, true);
+        if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+        document.body.style.overflow = prevOverflow;
+        resolve(result);
+      }
+      function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close({ ok: false, canceled: true }); } }
+      document.addEventListener('keydown', onKey, true);
+      Array.prototype.slice.call(wrap.querySelectorAll('[data-pw-cancel]')).forEach(function (el) {
+        el.addEventListener('click', function () { close({ ok: false, canceled: true }); });
+      });
+      formEl.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (busy) return;
+        var pw = String(input.value || '');
+        if (!pw) { setMsg('비밀번호를 입력해 주세요.'); try { input.focus(); } catch (err) {} return; }
+        busy = true; okBtn.disabled = true; setMsg('');
+        Promise.resolve().then(function () {
+          return opts.verify ? opts.verify(pw) : { ok: false, error: '비밀번호를 확인할 수 없습니다.' };
+        }).then(function (res) {
+          busy = false; okBtn.disabled = false;
+          if (res && res.ok) { close({ ok: true, password: pw, value: res.value }); return; }
+          setMsg((res && res.error) || '비밀번호가 맞지 않습니다.');
+          input.value = '';
+          try { input.focus(); } catch (err) {}
+        }).catch(function (err) {
+          busy = false; okBtn.disabled = false;
+          setMsg((err && err.message) || '확인 중 오류가 발생했습니다.');
+        });
+      });
+      setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
+    });
   }
 
   /* ---------- 첨부 사진 보정 (흑백 선명화 · 90° 회전 · 자동/수동 테두리 자르기 · 기울기 보정) ----------
@@ -1392,6 +1609,8 @@
     CUSTOMER_FILE_SCHEMA: CUSTOMER_FILE_SCHEMA, CUSTOMER_FILE_NOTICE: CUSTOMER_FILE_NOTICE,
     buildCustomerFile: buildCustomerFile, parseCustomerFile: parseCustomerFile,
     customerFileName: customerFileName, downloadJsonFile: downloadJsonFile, rrnForFile: rrnForFile,
+    cryptoAvailable: cryptoAvailable, verifyRrnViewPassword: verifyRrnViewPassword,
+    encryptRrn: encryptRrn, decryptRrn: decryptRrn, promptPassword: promptPassword,
     openImageFixer: openImageFixer,
     MAX_EDGE: MAX_EDGE, MAX_WIDTH: MAX_WIDTH
   };
