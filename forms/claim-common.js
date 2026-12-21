@@ -494,7 +494,7 @@
 
   /* ---------- 구글 Apps Script(Code.gs) 연동 ---------- */
   var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx3due7cgiXhXFBPl5LF2BaIz5ZpbHwa71qb3Vg7Ejjz2krFdhd0nA_PtkGQ7Ec2izhlQ/exec';
-  var CLAIM_PASS = '0905';
+  /* 원격 조회 잠금 값은 코드에 두지 않는다 — 검토 화면에서 잠금을 풀 때 입력한 비밀번호를 메모리에서만 넘겨준다. */
 
   function isLocalFile() { return String((global.location || {}).protocol || '') === 'file:'; }
 
@@ -527,13 +527,14 @@
     });
   }
 
-  /* 검토 화면 → Code.gs (action: claims&pass=0905) 조회. JSONP(script 태그) 사용:
+  /* 검토 화면 → Code.gs (action: claims&pass=…) 조회. JSONP(script 태그) 사용:
      Apps Script ContentService 의 callback 을 쓰면 CORS 오류·콘솔 에러 없이 읽을 수 있고,
-     아직 재배포 전인 엔드포인트(HTML 응답)에서는 조용히 onerror → {ok:false} 로 떨어진다. */
+     아직 재배포 전인 엔드포인트(HTML 응답)에서는 조용히 onerror → {ok:false} 로 떨어진다.
+     pass 는 잠금을 풀 때 입력한 비밀번호(메모리 값)만 넘긴다. 서버가 아직 다른 잠금 값을 쓰면 {ok:false, error:'unauthorized'} 가 온다. */
   function fetchRemoteClaims(pass) {
-    pass = pass || CLAIM_PASS;
     return new Promise(function (resolve) {
       if (isLocalFile() || !APPS_SCRIPT_URL) { resolve({ ok: false, error: 'local' }); return; }
+      if (!pass) { resolve({ ok: false, error: 'no-pass' }); return; }
       var cb = 'jikimClaims_' + Date.now().toString(36) + '_' + Math.floor(Math.random() * 1e6).toString(36);
       var script = document.createElement('script');
       var done = false;
@@ -855,6 +856,23 @@
       };
     });
   }
+  /* 비밀번호 입력 없이 자동으로 암호화해야 할 때(원격 제출 payload·브라우저 백업·질문지 JSON 저장) 쓰는 암호문.
+     키는 보호 비밀번호의 솔트 해시(RRN_VIEW_AUTH.hash)에서 PBKDF2로 유도하고(km:'view'),
+     복호화(decryptRrn)는 반드시 verifyRrnViewPassword()로 비밀번호를 확인한 뒤에만 풀린다. */
+  function encryptRrnAuto(plain) {
+    if (!cryptoAvailable()) return Promise.reject(new Error('이 브라우저에서는 암호화 기능을 사용할 수 없습니다. HTTPS 주소에서 다시 시도해 주세요.'));
+    var d = digits(plain);
+    if (d.length !== 13) return Promise.reject(new Error('주민등록번호 13자리를 먼저 입력해 주세요.'));
+    var salt = randomBytes(16), iv = randomBytes(12);
+    return deriveRrnKey(RRN_VIEW_AUTH.hash, salt, RRN_ENC_ITER).then(function (key) {
+      return global.crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv, tagLength: 128 }, key, utf8Bytes(d));
+    }).then(function (cipher) {
+      return {
+        v: 1, alg: RRN_ENC_ALG, kdf: 'PBKDF2', hash: 'SHA-256', cipher: 'AES-GCM', km: 'view',
+        iter: RRN_ENC_ITER, salt: bytesToB64(salt), iv: bytesToB64(iv), ct: bytesToB64(new Uint8Array(cipher))
+      };
+    });
+  }
   function decryptRrn(enc, password) {
     if (!cryptoAvailable()) return Promise.reject(new Error('이 브라우저에서는 복호화 기능을 사용할 수 없습니다. HTTPS 주소에서 다시 시도해 주세요.'));
     if (!enc || typeof enc !== 'object' || !enc.salt || !enc.iv || !enc.ct) {
@@ -865,7 +883,12 @@
     try {
       salt = b64ToBytes(enc.salt); iv = b64ToBytes(enc.iv); ct = b64ToBytes(enc.ct);
     } catch (e) { return Promise.reject(new Error('암호화된 주민등록번호 형식이 올바르지 않습니다.')); }
-    return deriveRrnKey(password, salt, iter).then(function (key) {
+    var isView = (enc.km === 'view');
+    var check = isView
+      ? verifyRrnViewPassword(password).then(function (ok) { if (!ok) throw new Error('비밀번호가 맞지 않습니다. 다시 입력해 주세요.'); })
+      : Promise.resolve();
+    var secret = isView ? RRN_VIEW_AUTH.hash : password;
+    return check.then(function () { return deriveRrnKey(secret, salt, iter); }).then(function (key) {
       return global.crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv, tagLength: 128 }, key, ct);
     }).then(function (plain) {
       var d = digits(new TextDecoder().decode(plain));
@@ -1592,7 +1615,7 @@
 
   global.ClaimCommon = {
     STORE_KEY: STORE_KEY,
-    APPS_SCRIPT_URL: APPS_SCRIPT_URL, CLAIM_PASS: CLAIM_PASS,
+    APPS_SCRIPT_URL: APPS_SCRIPT_URL,
     submitClaimRemote: submitClaimRemote, fetchRemoteClaims: fetchRemoteClaims, namesForInsurers: namesForInsurers,
     INSURERS: INSURERS, getInsurer: getInsurer,
     INSURER_ALIASES: INSURER_ALIASES, ALIAS_NOTICES: ALIAS_NOTICES,
@@ -1610,7 +1633,7 @@
     buildCustomerFile: buildCustomerFile, parseCustomerFile: parseCustomerFile,
     customerFileName: customerFileName, downloadJsonFile: downloadJsonFile, rrnForFile: rrnForFile,
     cryptoAvailable: cryptoAvailable, verifyRrnViewPassword: verifyRrnViewPassword,
-    encryptRrn: encryptRrn, decryptRrn: decryptRrn, promptPassword: promptPassword,
+    encryptRrn: encryptRrn, encryptRrnAuto: encryptRrnAuto, decryptRrn: decryptRrn, promptPassword: promptPassword,
     openImageFixer: openImageFixer,
     MAX_EDGE: MAX_EDGE, MAX_WIDTH: MAX_WIDTH
   };

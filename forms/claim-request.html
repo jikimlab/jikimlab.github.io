@@ -1173,20 +1173,36 @@
         signature: { dataUrl: pad.dataURL(), at: nowIso },
         writer: { name: val('#f-writer'), relation: val('#f-relation') }
       };
-      /* 1) 이 기기에 먼저 백업 저장 (서버 전송 성공·실패와 무관) */
-      C.addSubmission(record);
-      currentRecord = record;
-      // 완료 모달
-      $('#done-no').textContent = record.id;
-      var names = record.insurerNames.join(' · ');
-      $('#done-lead').innerHTML = C.esc(record.insured.name) + ' 님의 청구 접수(' + C.esc(names) + ')를 저장했습니다.<br>담당 설계사가 내용을 확인한 뒤, 선택하신 보험사의 <b>공식 청구서 양식</b>으로 접수를 진행합니다.';
-      $('#done-modal').hidden = false;
-      document.body.style.overflow = 'hidden';
-      /* 2) 구글 시트·드라이브(Code.gs)로 전송 — 실패해도 화면은 깨지지 않음 */
-      sendRemote(record);
+      /* 주민등록번호는 암호문(rrnEnc)으로도 함께 담는다 — 저장소·전송 기록에 뒷자리 평문이 남지 않게.
+         (기존 구글 시트·Code.gs 호환을 위해 평문 필드는 그대로 두고 rrnEnc를 함께 보낸다) */
+      var finishSubmit = function (rrnEnc) {
+        try {
+          if (rrnEnc) record.insured.rrnEnc = rrnEnc;
+          /* 1) 이 기기에 먼저 백업 저장 (서버 전송 성공·실패와 무관) */
+          C.addSubmission(record);
+          currentRecord = record;
+          // 완료 모달
+          $('#done-no').textContent = record.id;
+          var names = record.insurerNames.join(' · ');
+          $('#done-lead').innerHTML = C.esc(record.insured.name) + ' 님의 청구 접수(' + C.esc(names) + ')를 저장했습니다.<br>담당 설계사가 내용을 확인한 뒤, 선택하신 보험사의 <b>공식 청구서 양식</b>으로 접수를 진행합니다.';
+          $('#done-modal').hidden = false;
+          document.body.style.overflow = 'hidden';
+          /* 2) 구글 시트·드라이브(Code.gs)로 전송 — 실패해도 화면은 깨지지 않음 */
+          sendRemote(record);
+        } catch (e2) {
+          toast('저장에 실패했습니다: ' + (e2 && e2.message ? e2.message : '용량 초과'));
+        } finally {
+          submitting = false; btn.disabled = false; btn.innerHTML = old;
+        }
+      };
+      var rrnPlain = C.digits(rrnDigits());
+      if (rrnPlain.length === 13 && C.cryptoAvailable && C.cryptoAvailable()) {
+        C.encryptRrnAuto(rrnPlain).then(finishSubmit, function () { finishSubmit(null); });
+      } else {
+        finishSubmit(null);
+      }
     } catch (err) {
       toast('저장에 실패했습니다: ' + (err && err.message ? err.message : '용량 초과'));
-    } finally {
       submitting = false; btn.disabled = false; btn.innerHTML = old;
     }
   });
@@ -1340,14 +1356,17 @@
     if (!C.cryptoAvailable()) { toast('이 브라우저에서는 암호화 기능을 사용할 수 없습니다 — HTTPS 주소에서 다시 시도해 주세요'); return; }
     C.promptPassword({
       title: '주민등록번호 보호',
-      desc: '저장 파일에 주민등록번호 뒷자리도 함께 담습니다. 파일을 다시 불러올 때 사용할 비밀번호를 입력해 주세요.',
-      label: '비밀번호',
-      placeholder: '주민등록번호 보호 비밀번호를 입력하세요',
+      desc: '저장 파일에 주민등록번호 뒷자리도 함께 담습니다. 주민등록번호 보호 비밀번호를 입력해 주세요.',
+      label: '보호 비밀번호',
+      placeholder: '보호 비밀번호를 입력하세요',
       confirmText: '암호화해 저장',
       note: '비밀번호는 저장 파일에 기록되지 않습니다. 잊으면 뒷자리를 복원할 수 없습니다.',
       verify: function (pw) {
-        return C.encryptRrn(rrnD, pw).then(function (enc) { return { ok: true, value: enc }; })
-          .catch(function (err) { return { ok: false, error: (err && err.message) || '암호화에 실패했습니다.' }; });
+        return C.verifyRrnViewPassword(pw).then(function (ok) {
+          if (!ok) return { ok: false, error: '비밀번호가 맞지 않습니다. 다시 입력해 주세요.' };
+          return C.encryptRrn(rrnD, pw).then(function (enc) { return { ok: true, value: enc }; })
+            .catch(function (err) { return { ok: false, error: (err && err.message) || '암호화에 실패했습니다.' }; });
+        });
       }
     }).then(function (res) {
       if (!res || !res.ok) return;
@@ -1430,9 +1449,9 @@
           }
           C.promptPassword({
             title: '주민등록번호 보호',
-            desc: '이 저장 파일에는 암호화된 주민등록번호 뒷자리가 있습니다. 뒷자리까지 복원하려면 비밀번호를 입력해 주세요.',
-            label: '비밀번호',
-            placeholder: '주민등록번호 보호 비밀번호를 입력하세요',
+            desc: '이 저장 파일에는 암호화된 주민등록번호 뒷자리가 있습니다. 뒷자리까지 복원하려면 주민등록번호 보호 비밀번호를 입력해 주세요.',
+            label: '보호 비밀번호',
+            placeholder: '보호 비밀번호를 입력하세요',
             confirmText: '확인',
             cancelText: '뒷자리 없이 불러오기',
             note: '비밀번호가 맞지 않으면 오류를 안내하고, 취소하면 주민등록번호 뒷자리만 비운 채 나머지 내용을 불러옵니다.',

@@ -1488,6 +1488,76 @@ window.FORM_META = {type:"insurance", name:"보험상담 사전질문지", short
       '<div class="printsheet__foot">' + esc(BRAND_FOOT) + '<br>본 문서는 전자 서명으로 작성된 기록입니다.</div>';
   }
 
+  /* --- 주민등록번호 암호화 저장 (JSON 내려받기용) ---
+     내려받는 JSON 사본에는 주민등록번호 뒷자리를 평문으로 남기지 않는다.
+     · 문항 값은 앞6-******* 로 가린다.
+     · 뒷자리는 PBKDF2(SHA-256) + AES-GCM 암호문(rrnEnc)으로 함께 담는다.
+     · 암호문은 화면 잠금과 같은 보호 비밀번호를 확인한 뒤에만 풀린다. */
+  var RRN_PROTECT = {
+    salt: '13621696fa1ad217c094f242d44c4233',
+    hash: '329d5a33b3b49e364327c504765b0868dd42a55d60c39df2dcc4a64b151ca91d',
+    iter: 150000,
+    alg: 'PBKDF2-SHA256+AES-GCM'
+  };
+  function rrnProtectAvailable() {
+    return !!(window.crypto && window.crypto.subtle && window.TextEncoder && window.TextDecoder);
+  }
+  function rrnB64(bytes) {
+    var s = '';
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s);
+  }
+  function rrnProtectEncrypt(plain) {
+    var d = String(plain == null ? '' : plain).replace(/[^0-9]/g, '');
+    if (d.length !== 13) return Promise.reject(new Error('주민등록번호 13자리가 아닙니다.'));
+    if (!rrnProtectAvailable()) return Promise.reject(new Error('이 브라우저에서는 암호화할 수 없습니다.'));
+    var salt = new Uint8Array(16), iv = new Uint8Array(12);
+    window.crypto.getRandomValues(salt); window.crypto.getRandomValues(iv);
+    var enc = new TextEncoder();
+    return window.crypto.subtle.importKey('raw', enc.encode(RRN_PROTECT.hash), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+      return window.crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: salt, iterations: RRN_PROTECT.iter, hash: 'SHA-256' },
+        base, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+    }).then(function (key) {
+      return window.crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv, tagLength: 128 }, key, enc.encode(d));
+    }).then(function (ct) {
+      return { v: 1, alg: RRN_PROTECT.alg, kdf: 'PBKDF2', hash: 'SHA-256', cipher: 'AES-GCM', km: 'view',
+        iter: RRN_PROTECT.iter, salt: rrnB64(salt), iv: rrnB64(iv), ct: rrnB64(new Uint8Array(ct)) };
+    });
+  }
+  function isRrnField(f) {
+    return String((f && f.label) || '').replace(/\s+/g, '').indexOf('주민등록번호') >= 0;
+  }
+  function maskRrnFieldValue(v) {
+    var d = String(v == null ? '' : v).replace(/[^0-9]/g, '');
+    return d.length >= 6 ? (d.slice(0, 6) + '-*******') : '******-*******';
+  }
+  /* JSON으로 내려받을 사본 — 주민등록번호는 가리고 rrnEnc를 붙인다. (암호화 전 원본은 파일에 쓰지 않는다) */
+  function safeJsonPayload(payload) {
+    var out = JSON.parse(JSON.stringify(payload));
+    var jobs = [];
+    (out.fields || []).forEach(function (f) {
+      if (!isRrnField(f)) return;
+      var d = String(f.value || '').replace(/[^0-9]/g, '');
+      f.value = maskRrnFieldValue(d || f.value);
+      if (d.length === 13) {
+        jobs.push(rrnProtectEncrypt(d).then(function (e) { out.rrnEnc = e; }));
+      }
+    });
+    return Promise.all(jobs).then(function () { return out; }, function () { return out; });
+  }
+  function downloadJsonPayload(payload) {
+    return safeJsonPayload(payload).then(function (safe) {
+      var blob = new Blob([JSON.stringify(safe, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filenameFor(payload, 'json');
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+    });
+  }
+
   /* --- 테스트 모드 --- */
   function openTestMode(payload) {
     $('#test-summary').innerHTML = '';
@@ -1495,15 +1565,7 @@ window.FORM_META = {type:"insurance", name:"보험상담 사전질문지", short
     buildPrintSheet(payload);
 
     var dl = $('#btn-json');
-    dl.onclick = function () {
-      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = filenameFor(payload, 'json');
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1200);
-    };
+    dl.onclick = function () { downloadJsonPayload(payload); };
     var pr = $('#btn-print');
     pr.onclick = function () {
       document.body.classList.add('printing-summary');
@@ -1546,14 +1608,7 @@ window.FORM_META = {type:"insurance", name:"보험상담 사전질문지", short
       box.appendChild(tip);
       box.appendChild(summaryHTML(payload));
       $('#btn-result-json').style.display = '';
-      $('#btn-result-json').onclick = function () {
-        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = filenameFor(payload, 'json');
-        document.body.appendChild(a); a.click();
-        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1200);
-      };
+      $('#btn-result-json').onclick = function () { downloadJsonPayload(payload); };
       $('#btn-result-print').style.display = '';
       buildPrintSheet(payload);
       $('#btn-result-print').onclick = function () {

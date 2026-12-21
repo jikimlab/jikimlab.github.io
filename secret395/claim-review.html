@@ -257,7 +257,7 @@
   @media (max-width: 420px) { .fax-card__val { font-size: 14px; } .fax-kind { min-width: 0; width: 100%; } }
   .lb-foot__right { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 
-  /* 잠금 화면 (4자리 코드 0905) */
+  /* 잠금 화면 (숫자 잠금 코드) */
   #app[hidden], .lock[hidden] { display: none !important; }
   .lock { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: radial-gradient(1100px 560px at 50% -8%, #2A6B58 0%, #1E4D40 46%, #0D2B23 100%); }
   .lock__card { width: 100%; max-width: 392px; background: #fff; border: 1px solid var(--bd-gold); border-radius: 22px; padding: 30px 24px 22px; text-align: center; box-shadow: 0 34px 70px -30px rgba(0, 0, 0, .6); }
@@ -416,19 +416,19 @@
 </div>
 </div><!-- /#app -->
 
-<!-- 잠금 화면 (4자리 코드) -->
+<!-- 잠금 화면 (숫자 잠금 코드) -->
 <div class="lock" id="lock-screen" hidden>
   <div class="lock__card" id="lock-card">
     <div class="lock__mark" aria-hidden="true">JIKIM</div>
     <div class="lock__kicker">JIKIM CLAIM DESK · REVIEW</div>
     <h1 class="lock__title">보험금 청구 검토</h1>
-    <p class="lock__desc">지아님 전용 검토 화면입니다.<br>4자리 잠금 코드를 입력해 주세요.</p>
+    <p class="lock__desc">지아님 전용 검토 화면입니다.<br>잠금 코드를 입력해 주세요.</p>
     <form class="lock__form" id="lock-form" autocomplete="off" novalidate>
-      <input class="lock__code" id="lock-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off" aria-label="4자리 잠금 코드">
+      <input class="lock__code" id="lock-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••••" autocomplete="off" aria-label="숫자 잠금 코드">
       <button type="submit" class="btn btn--primary btn--lg" id="lock-btn">잠금 해제</button>
     </form>
     <p class="lock__msg" id="lock-msg" role="alert" hidden></p>
-    <p class="lock__foot">잠금 해제 상태는 이 탭을 닫을 때까지 유지됩니다.</p>
+    <p class="lock__foot">잠금 해제 상태는 이 화면에서만 유지되며, 새로고침하면 다시 입력해야 합니다.</p>
   </div>
 </div>
 
@@ -461,10 +461,17 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
   var generating = false;
   var remoteClaims = [];      // Code.gs ?action=claims 로 받은 원격 접수
   var remoteStatus = 'idle';  // idle | loading | ok | fail
+  var remoteError = '';       // 마지막 원격 조회 실패 사유 (unauthorized 등)
   var remoteUpdatedAt = null;
   var appStarted = false;
   var activeTab = 'review';
   var faxKind = '';
+  /* 보호 비밀번호·복호화한 주민등록번호는 메모리에만 둔다 (localStorage·sessionStorage에 저장하지 않음).
+     잠금 화면으로 돌아가거나 화면을 닫으면 지워진다. */
+  var unlockPassword = '';
+  var legacyRemotePass = '';
+  var legacyPromptShown = false;
+  var decryptedRrn = {};      // recordId -> 주민등록번호 13자리
 
   /* ================= 상단 탭: 1 청구 검토 / 2 보험사 팩스번호 ================= */
   function switchTab(tab) {
@@ -655,6 +662,7 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
           if (!ex.claim || !ex.claim.text) ex.claim = r.claim;
           if (!ex.beneficiary || !ex.beneficiary.different) ex.beneficiary = r.beneficiary;
           if (!ex.writer || !ex.writer.name) ex.writer = r.writer;
+          if (r.insured && r.insured.rrnEnc && ex.insured && !ex.insured.rrnEnc) ex.insured.rrnEnc = r.insured.rrnEnc;
         }
         return;
       }
@@ -679,24 +687,56 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     if (btn) btn.disabled = (remoteStatus === 'loading');
     if (remoteStatus === 'loading') txt.textContent = '원격 접수 불러오는 중…';
     else if (remoteStatus === 'ok') txt.textContent = '원격 접수 ' + remoteClaims.length + '건' + (remoteUpdatedAt ? ' · ' + fmtClock(remoteUpdatedAt) + ' 갱신' : '');
-    else if (remoteStatus === 'fail') txt.textContent = '원격 연동 대기 · 이 브라우저 저장분만 표시';
+    else if (remoteStatus === 'fail') txt.textContent = (remoteError === 'unauthorized') ? '원격 잠금 코드 확인 필요 · 이 브라우저 저장분만 표시' : '원격 연동 대기 · 이 브라우저 저장분만 표시';
     else txt.textContent = '원격 목록 불러오기 전';
+  }
+  function applyRemoteResult(res, announce) {
+    if (res && res.ok && Array.isArray(res.claims)) {
+      remoteClaims = res.claims.map(normalizeRemoteClaim).filter(function (x) { return !!x && !!x.id; });
+      remoteStatus = 'ok'; remoteError = '';
+      if (announce) toast('원격 접수 ' + remoteClaims.length + '건을 새로고침했습니다');
+    } else {
+      remoteStatus = 'fail';
+      remoteError = (res && res.error) || 'error';
+      if (announce) toast((res && (res.error === 'network' || res.error === 'timeout')) ? '원격 목록에 연결하지 못했습니다 — 이 브라우저 저장분만 표시합니다' : (remoteError === 'unauthorized' ? '원격 잠금 코드가 서버와 다릅니다 — 이 브라우저 저장분만 표시합니다' : '원격 목록을 아직 불러올 수 없습니다 — 이 브라우저 저장분만 표시합니다'));
+    }
+    remoteUpdatedAt = new Date();
+    refreshRecords();
+    return res;
+  }
+  /* 서버(App Apps Script)가 아직 새 잠금 코드로 바뀌기 전이면 이전 잠금 코드를 한 번만 물어 원격 목록을 불러온다.
+     입력받은 값은 저장하지 않고 이 화면 메모리에만 둔다. */
+  function promptLegacyRemotePass(origRes, announce) {
+    return C.promptPassword({
+      title: '원격 목록 잠금 코드',
+      desc: '구글 시트(App Apps Script)가 아직 새 잠금 코드로 바뀌지 않았습니다. 원격 접수 목록을 불러오려면 지금 쓰고 있는 이전 잠금 코드를 입력해 주세요.',
+      label: '이전 잠금 코드',
+      placeholder: '이전 잠금 코드를 입력하세요',
+      confirmText: '불러오기',
+      cancelText: '건너뛰기',
+      note: 'Apps Script에서 잠금 코드를 새 값으로 바꾸고 다시 배포하면 이 창은 더 이상 뜨지 않습니다. 입력값은 저장하지 않습니다.',
+      verify: function (pw) {
+        return C.fetchRemoteClaims(pw).then(function (r) {
+          if (r && r.ok) { legacyRemotePass = pw; return { ok: true, value: r }; }
+          return { ok: false, error: '잠금 코드가 맞지 않거나 원격 목록을 불러오지 못했습니다.' };
+        });
+      }
+    }).then(function (res) {
+      if (res && res.ok && res.value) return applyRemoteResult(res.value, announce);
+      return applyRemoteResult(origRes, announce);
+    });
   }
   function loadRemote(announce) {
     if (remoteStatus === 'loading') return Promise.resolve(null);
-    remoteStatus = 'loading'; renderRemoteBar();
-    return C.fetchRemoteClaims(C.CLAIM_PASS).then(function (res) {
-      if (res && res.ok && Array.isArray(res.claims)) {
-        remoteClaims = res.claims.map(normalizeRemoteClaim).filter(function (x) { return !!x && !!x.id; });
-        remoteStatus = 'ok';
-        if (announce) toast('원격 접수 ' + remoteClaims.length + '건을 새로고침했습니다');
-      } else {
-        remoteStatus = 'fail';
-        if (announce) toast((res && (res.error === 'network' || res.error === 'timeout')) ? '원격 목록에 연결하지 못했습니다 — 이 브라우저 저장분만 표시합니다' : '원격 목록을 아직 불러올 수 없습니다 — 이 브라우저 저장분만 표시합니다');
+    if (!unlockPassword) return Promise.resolve(null);
+    remoteStatus = 'loading'; remoteError = ''; renderRemoteBar();
+    return C.fetchRemoteClaims(unlockPassword).then(function (res) {
+      if (res && res.ok) return applyRemoteResult(res, announce);
+      if (res && res.error === 'unauthorized') {
+        if (legacyRemotePass) return C.fetchRemoteClaims(legacyRemotePass).then(function (r2) { return applyRemoteResult(r2, announce); });
+        if (!legacyPromptShown) { legacyPromptShown = true; return promptLegacyRemotePass(res, announce); }
       }
-      remoteUpdatedAt = new Date();
-      refreshRecords();
-      return res;
+      return applyRemoteResult(res, announce);
     });
   }
   function renderStats() {
@@ -761,6 +801,62 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     return req.filter(function (d) { return !d.auto && !(have[d.key] && have[d.key].length) && !chk[d.key]; });
   }
 
+  /* ================= 주민등록번호 표시 · 복호화 =================
+     · 화면에는 앞 6자리만 보여준다 (뒤 7자리는 *******).
+     · 뒤 7자리는 평문(13자리)이 들어 있거나, 암호문(rrnEnc)을 보호 비밀번호로 풀었을 때만 보여준다.
+     · 풀어 낸 값은 이 화면 메모리(decryptedRrn)에만 두고, 잠그거나 닫으면 지워진다. */
+  function rrnInfoOf(r, ins) {
+    ins = ins || (r && r.insured) || {};
+    var d = C.digits(ins.rrn || '');
+    var plain = d.length === 13 ? d : '';
+    var cache = (r && r.id && decryptedRrn[r.id]) || '';
+    var enc = (ins.rrnEnc && typeof ins.rrnEnc === 'object') ? ins.rrnEnc : null;
+    var front = plain || cache || d;
+    var masked = front.length >= 6 ? (front.slice(0, 6) + '-*******') : (enc ? '******-*******' : '');
+    return { plain: plain, cached: cache, enc: enc, masked: masked, canReveal: !!(plain || cache || enc) };
+  }
+  function digitsOfRecordRrn(r) {
+    var ins = (r && r.insured) || {};
+    var d = C.digits(ins.rrn || '');
+    if (d.length === 13) return d;
+    return (r && r.id && decryptedRrn[r.id]) || '';
+  }
+  /* PDF·좌표 미리보기에 넣을 주민등록번호를 확보한다. 평문이 없고 암호문이 있으면 보호 비밀번호를 묻는다.
+     취소하면 빈 값('')으로 진행하고 주민등록번호 칸을 비워 둔다. */
+  function ensureRrnDigits(r) {
+    var ready = digitsOfRecordRrn(r);
+    if (ready) return Promise.resolve(ready);
+    var ins = (r && r.insured) || {};
+    if (!ins.rrnEnc || typeof ins.rrnEnc !== 'object') return Promise.resolve('');
+    if (!C.cryptoAvailable || !C.cryptoAvailable()) return Promise.resolve('');
+    return C.promptPassword({
+      title: '주민등록번호 복호화',
+      desc: '암호화되어 저장된 주민등록번호를 청구서 PDF에 넣으려면 보호 비밀번호를 입력해 주세요.',
+      label: '보호 비밀번호',
+      placeholder: '보호 비밀번호를 입력하세요',
+      confirmText: '복호화',
+      cancelText: '주민번호 없이 진행',
+      note: '취소하면 주민등록번호 칸을 비운 채 PDF를 만듭니다.',
+      verify: function (pw) {
+        return C.verifyRrnViewPassword(pw).then(function (ok) {
+          if (!ok) return { ok: false, error: '비밀번호가 맞지 않습니다. 다시 입력해 주세요.' };
+          return C.decryptRrn(ins.rrnEnc, pw).then(function (d) { decryptedRrn[r.id] = d; return { ok: true, value: d }; })
+            .catch(function () { return { ok: false, error: '암호화된 주민등록번호를 풀지 못했습니다. 다시 시도해 주세요.' }; });
+        });
+      }
+    }).then(function (res) { return (res && res.ok && res.value) ? res.value : ''; });
+  }
+  function recordWithRrn(r, digits) {
+    if (!digits) return r;
+    var copy = {};
+    Object.keys(r).forEach(function (k) { copy[k] = r[k]; });
+    var ins = {};
+    Object.keys(r.insured || {}).forEach(function (k) { ins[k] = r.insured[k]; });
+    ins.rrn = digits;
+    copy.insured = ins;
+    return copy;
+  }
+
   /* ================= 메인 패널 ================= */
   function renderMain() {
     var main = $('#rv-main');
@@ -805,12 +901,11 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
       '</div></div>';
 
     /* ---------- 왼쪽 열: 고객 정보 / 청구 내용 / 계좌·서명 ---------- */
-    var rrnDigits = C.digits ? C.digits(ins.rrn) : String(ins.rrn || '').replace(/[^0-9]/g, '');
-    var rrnHasFull = rrnDigits.length === 13;
-    var rrnMasked = rrnDigits.length >= 6 ? (rrnDigits.slice(0, 6) + '-*******') : '';
+    var rrnInfo = rrnInfoOf(r, ins);
+    var rrnMasked = rrnInfo.masked;
     var rrnHtml = rrnMasked
       ? '<div class="rrn-view"><span class="rrn-view__label">주민등록번호</span> <b class="rrn-view__val" data-rrn-val>' + C.esc(rrnMasked) + '</b>' +
-        (rrnHasFull ? '<button type="button" class="btn btn--ghost btn--sm rrn-view__btn" data-rrn-toggle data-rrn-mask="' + C.esc(rrnMasked) + '" aria-pressed="false">전체 보기</button>' : '') + '</div>'
+        (rrnInfo.canReveal ? '<button type="button" class="btn btn--ghost btn--sm rrn-view__btn" data-rrn-toggle data-rrn-mask="' + C.esc(rrnMasked) + '" aria-pressed="false">전체 보기</button>' : '') + '</div>'
       : '';
     var colInfo = '<div class="card"><div class="card__head"><div class="card__no">1</div><div><h2 class="card__title">고객 입력 정보</h2><p class="card__sub">접수 화면에서 고객이 작성한 내용입니다.</p></div></div>' +
       '<dl class="kvs">' +
@@ -938,26 +1033,36 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
           return;
         }
         var cur = getRecord(r.id) || r;
-        var curDigits = C.digits(((cur && cur.insured) || {}).rrn);
-        if (curDigits.length !== 13) { toast('주민등록번호 뒷자리가 없습니다'); return; }
+        var curIns = (cur && cur.insured) || {};
+        var curDigits = C.digits(curIns.rrn || '');
+        var hasEnc = !!(curIns.rrnEnc && typeof curIns.rrnEnc === 'object');
+        if (curDigits.length !== 13 && !hasEnc) { toast('주민등록번호 뒷자리가 없습니다'); return; }
         C.promptPassword({
           title: '주민등록번호 뒷자리 보기',
           desc: '주민등록번호 뒷자리를 보려면 보호 비밀번호를 입력해 주세요.',
-          label: '비밀번호',
-          placeholder: '비밀번호를 입력하세요',
+          label: '보호 비밀번호',
+          placeholder: '보호 비밀번호를 입력하세요',
           confirmText: '확인',
           note: '잘못된 비밀번호는 표시되지 않습니다.',
           verify: function (pw) {
             return C.verifyRrnViewPassword(pw).then(function (ok) {
-              return ok ? { ok: true } : { ok: false, error: '비밀번호가 맞지 않습니다. 다시 입력해 주세요.' };
+              if (!ok) return { ok: false, error: '비밀번호가 맞지 않습니다. 다시 입력해 주세요.' };
+              var rec0 = getRecord(r.id) || r;
+              var ins0 = (rec0 && rec0.insured) || {};
+              var d0 = C.digits(ins0.rrn || '');
+              if (d0.length === 13) return { ok: true, value: d0 };
+              if (ins0.rrnEnc && typeof ins0.rrnEnc === 'object') {
+                return C.decryptRrn(ins0.rrnEnc, pw).then(function (d) {
+                  decryptedRrn[r.id] = d;
+                  return { ok: true, value: d };
+                }).catch(function () { return { ok: false, error: '암호화된 주민등록번호를 풀지 못했습니다. 다시 시도해 주세요.' }; });
+              }
+              return { ok: false, error: '주민등록번호 뒷자리가 없습니다.' };
             });
           }
         }).then(function (res) {
-          if (!res || !res.ok) return;
-          var rec = getRecord(r.id) || r;
-          var d = C.digits(((rec && rec.insured) || {}).rrn);
-          if (d.length !== 13) return;
-          if (valEl) valEl.textContent = C.formatRrn(d);
+          if (!res || !res.ok || !res.value) return;
+          if (valEl) valEl.textContent = C.formatRrn(res.value);
           b.setAttribute('aria-pressed', 'true');
           b.textContent = '숨기기';
         });
@@ -1444,7 +1549,9 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     if (generating) { toast('PDF를 만드는 중입니다…'); return Promise.reject(new Error('busy')); }
     generating = true;
     var st = rs(r.id);
-    return buildFormPdf(r, insurerId, st.pdfMode).then(function (bytes) {
+    return ensureRrnDigits(r).then(function (rrnDigits) {
+      return buildFormPdf(recordWithRrn(r, rrnDigits), insurerId, st.pdfMode);
+    }).then(function (bytes) {
       generating = false;
       if (!opts.noDownload) {
         downloadBytes(bytes, pdfFileName(r, insurerId), 'application/pdf');
@@ -1504,6 +1611,9 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
 
   /* ================= 좌표 매핑 프리뷰 ================= */
   function openCoordPreview(r, insurerId) {
+    return ensureRrnDigits(r).then(function (rrnDigits) { openCoordPreviewNow(recordWithRrn(r, rrnDigits), insurerId); });
+  }
+  function openCoordPreviewNow(r, insurerId) {
     var ins = C.getInsurer(insurerId); var cfg = ins && ins.formId ? CFG[ins.formId] : null;
     if (!cfg) { toast('이 보험사는 좌표 매핑이 등록되지 않았습니다'); return; }
     var values = window.resolveFormValues(r, cfg.id);
@@ -1605,11 +1715,15 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
   function recordToCustomer(r) {
     var ins = r.insured || {}, ben = r.beneficiary || {}, acct = r.account || {}, claim = r.claim || {}, ag = r.agent || {}, wr = r.writer || {}, biz = r.business || {}, lia = r.liability || null;
     var rrnD = C.digits(ins.rrn || '');
+    var rrnMask = rrnD.length >= 6 ? (rrnD.slice(0, 6) + '-*******') : '';
+    var insOut = { name: ins.name || '', birth: ins.birth || '', rrn: rrnMask, phone: ins.phone || '', minor: !!r.minor };
+    /* 암호문이 있으면 함께 담는다 — 불러올 때 보호 비밀번호로만 풀린다 */
+    if (ins.rrnEnc && typeof ins.rrnEnc === 'object') insOut.rrnEnc = ins.rrnEnc;
     var dc = {};
     var st = rs(r.id).docChecked || {};
     Object.keys(st).forEach(function (k) { if (st[k]) dc[k] = true; });
     return {
-      insured: { name: ins.name || '', birth: ins.birth || '', rrn: rrnD.length === 13 ? (rrnD.slice(0, 6) + '-*******') : '', phone: ins.phone || '', minor: !!r.minor },
+      insured: insOut,
       business: biz.active ? { active: true, name: biz.name || '', regNo: biz.regNo || '' } : { active: false, name: '', regNo: '' },
       beneficiary: ben.different ? { different: true, name: ben.name || '', relation: ben.relation || '', phone: ben.phone || '' } : { different: false, name: '', relation: '', phone: '' },
       account: { autoTransfer: !!acct.autoTransfer, bank: acct.autoTransfer ? '' : (acct.bank || ''), number: acct.autoTransfer ? '' : (acct.number || ''), holder: acct.holder || '' },
@@ -1628,7 +1742,7 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
       .slice().sort(function (a, b) { return String(a.createdAt || '').localeCompare(String(b.createdAt || '')); })
       .map(function (x) { var c = x.claim || {}; return { at: x.createdAt || '', id: x.id, cause: c.cause || '', types: c.types || [], additional: !!c.additional, diagnosis: c.diagnosis || '', hospital: c.hospital || '', onsetDate: c.onsetDate || '', insurers: insurerNames(x) }; });
     C.downloadJsonFile(C.customerFileName(name), C.buildCustomerFile(recordToCustomer(r), hist));
-    toast('고객 내역을 JSON 파일로 저장했습니다 (서명·첨부 제외 · 주민번호 뒷자리 제외)');
+    toast('고객 내역을 JSON 파일로 저장했습니다 (서명·첨부 제외 · 주민번호는 암호문으로만 담김)');
   }
 
   /* ================= 모달 공통 ================= */
@@ -1644,19 +1758,26 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     if (!$('#lightbox').hidden && e.key === 'ArrowRight') { var n = $('#lb-next'); if (n) n.click(); }
   });
 
-  /* ================= 잠금 (4자리 코드 0905) ================= */
-  var LOCK_KEY = 'jikim_claim_review_unlocked';
+  /* ================= 잠금 (숫자 잠금 코드 · 솔트 SHA-256 해시 비교) =================
+     · 잠금 코드는 소스에 적지 않고, 솔트가 붙은 SHA-256 해시와 비교한다 (C.verifyRrnViewPassword).
+     · 잠금을 풀 때 입력한 비밀번호는 메모리(unlockPassword)에만 두고 원격 조회·암호문 복호화에 쓴다.
+     · 잠금 화면으로 돌아가거나 화면을 닫으면 메모리의 비밀번호·복호화 값은 지워진다. */
+  var LOCK_LEN = 6;
   var lockEl = $('#lock-screen'), appEl = $('#app'), lockCard = $('#lock-card'), lockCode = $('#lock-code'), lockMsg = $('#lock-msg');
+  var lockBusy = false;
 
-  function isSessionUnlocked() { try { return sessionStorage.getItem(LOCK_KEY) === '1'; } catch (e) { return false; } }
-  function setSessionUnlocked(on) {
-    try { if (on) sessionStorage.setItem(LOCK_KEY, '1'); else sessionStorage.removeItem(LOCK_KEY); } catch (e) {}
-  }
   function focusLockCode() { setTimeout(function () { try { lockCode.focus(); } catch (e) {} }, 60); }
 
+  function clearSecrets() {
+    unlockPassword = '';
+    legacyRemotePass = '';
+    legacyPromptShown = false;
+    decryptedRrn = {};
+  }
   function showLock() {
+    clearSecrets();
     records = []; selectedId = null; reviewState = {}; preparedCache = {}; formBytesCache = {};
-    remoteClaims = []; remoteStatus = 'idle'; remoteUpdatedAt = null; appStarted = false;
+    remoteClaims = []; remoteStatus = 'idle'; remoteError = ''; remoteUpdatedAt = null; appStarted = false;
     activeTab = 'review'; faxKind = '';
     closeModals();
     switchTab('review');
@@ -1677,40 +1798,44 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     startApp();
   }
   function tryUnlock(code) {
-    if (String(code) === String(C.CLAIM_PASS)) {
-      setSessionUnlocked(true);
-      if (lockMsg) lockMsg.hidden = true;
-      if (lockCode) lockCode.value = '';
-      unlockApp();
-      return true;
+    if (lockBusy) return;
+    code = String(code == null ? '' : code).replace(/[^0-9]/g, '');
+    if (!code) return;
+    if (!C.cryptoAvailable || !C.cryptoAvailable()) {
+      if (lockMsg) { lockMsg.textContent = '이 브라우저에서는 잠금 확인을 할 수 없습니다. HTTPS 주소에서 다시 열어 주세요.'; lockMsg.hidden = false; }
+      return;
     }
-    if (lockMsg) { lockMsg.textContent = '잠금 코드가 맞지 않습니다. 다시 입력해 주세요.'; lockMsg.hidden = false; }
-    if (lockCode) lockCode.value = '';
-    if (lockCard) { lockCard.classList.remove('is-shake'); void lockCard.offsetWidth; lockCard.classList.add('is-shake'); }
-    focusLockCode();
-    return false;
+    lockBusy = true;
+    C.verifyRrnViewPassword(code).then(function (ok) {
+      lockBusy = false;
+      if (ok) {
+        unlockPassword = code;   // 메모리에만 유지 (저장하지 않음)
+        if (lockMsg) lockMsg.hidden = true;
+        if (lockCode) lockCode.value = '';
+        unlockApp();
+        return;
+      }
+      if (lockMsg) { lockMsg.textContent = '잠금 코드가 맞지 않습니다. 다시 입력해 주세요.'; lockMsg.hidden = false; }
+      if (lockCode) lockCode.value = '';
+      if (lockCard) { lockCard.classList.remove('is-shake'); void lockCard.offsetWidth; lockCard.classList.add('is-shake'); }
+      focusLockCode();
+    });
   }
   function lockNow() {
-    setSessionUnlocked(false);
     showLock();
   }
 
   $('#lock-form').addEventListener('submit', function (e) { e.preventDefault(); tryUnlock(lockCode.value); });
   lockCode.addEventListener('input', function (e) {
-    var v = String(e.target.value || '').replace(/[^0-9]/g, '').slice(0, 4);
+    var v = String(e.target.value || '').replace(/[^0-9]/g, '').slice(0, LOCK_LEN);
     e.target.value = v;
-    if (v.length === 4) tryUnlock(v);
+    if (v.length === LOCK_LEN) tryUnlock(v);
   });
   $('#btn-lock').addEventListener('click', function () { lockNow(); });
 
   /* ================= 시작 ================= */
   $('#link-request').setAttribute('href', requestHref());
-  if (isSessionUnlocked()) {
-    lockEl.hidden = true; appEl.hidden = false;
-    startApp();
-  } else {
-    showLock();
-  }
+  showLock();
 
   // 외부에서 테스트/검증 스크립트가 접근할 수 있는 핸들
   window.ClaimReview = {
@@ -1722,7 +1847,7 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     refreshRemote: function () { return loadRemote(false); },
     lock: lockNow,
     isUnlocked: function () { return !appEl.hidden; },
-    buildPdfBytes: function (r, insurerId, mode) { var old = rs(r.id).pdfMode; rs(r.id).pdfMode = mode || old; return buildFormPdf(r, insurerId, rs(r.id).pdfMode).finally(function () { rs(r.id).pdfMode = old; }); }
+    buildPdfBytes: function (r, insurerId, mode) { var old = rs(r.id).pdfMode; rs(r.id).pdfMode = mode || old; return ensureRrnDigits(r).then(function (rrnDigits) { return buildFormPdf(recordWithRrn(r, rrnDigits), insurerId, rs(r.id).pdfMode); }).finally(function () { rs(r.id).pdfMode = old; }); }
   };
 })();
 </script>
