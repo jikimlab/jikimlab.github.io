@@ -218,6 +218,45 @@
   .topbar__lock:hover { background: var(--gold-tint); }
   .badge--remote { color: #1B4FB0; background: #EEF3FF; border: 1px solid rgba(27, 79, 176, .25); }
 
+  /* 상단 탭: 1 청구 검토 / 2 보험사 팩스번호 */
+  .rv-tabs { display: flex; gap: 6px; padding: 4px; margin: 2px 0 14px; background: #fff; border: 1px solid var(--bd-gold-soft); border-radius: 14px; box-shadow: var(--shadow); width: fit-content; max-width: 100%; }
+  .rv-tab { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid transparent; background: transparent; font-size: 13.5px; font-weight: 800; color: var(--body); white-space: nowrap; }
+  .rv-tab__no { display: inline-grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; background: var(--gold-tint); border: 1px solid var(--bd-gold); color: var(--gold-ink); font-family: var(--serif); font-size: 12.5px; font-weight: 600; line-height: 1; }
+  .rv-tab.is-on { background: var(--green); border-color: var(--green); color: #fff; box-shadow: 0 12px 22px -16px rgba(30, 77, 64, .9); }
+  .rv-tab.is-on .rv-tab__no { background: #fff; border-color: #fff; color: var(--green); }
+  .rv-tab:not(.is-on):hover { background: var(--gold-tint); }
+  @media (max-width: 640px) { .rv-tabs { width: 100%; } .rv-tab { flex: 1; justify-content: center; padding: 0 8px; font-size: 13px; } }
+
+  /* 2 보험사 팩스번호 탭 */
+  .fax-tools { padding: 14px 15px 13px; }
+  .fax-tools__row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .fax-tools__row .ins-search { flex: 1; min-width: 220px; }
+  .fax-kind { margin-bottom: 0; flex: none; min-width: 250px; }
+  .fax-kind button { height: 36px; padding: 0 12px; }
+  .fax-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; margin-top: 11px; font-size: 11.5px; color: var(--body); line-height: 1.5; }
+  .fax-count { margin-top: 9px; font-size: 12px; font-weight: 800; color: var(--green); }
+  .fax-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; align-items: start; }
+  @media (max-width: 860px) { .fax-grid { grid-template-columns: minmax(0, 1fr); } }
+  .fax-card { background: #fff; border: 1px solid var(--bd-gold-soft); border-radius: 16px; padding: 14px 14px 12px; box-shadow: var(--shadow); min-width: 0; }
+  .fax-card__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .fax-card__name { font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+  .fax-card__kind { font-size: 10.5px; font-weight: 700; color: var(--muted); margin-left: 5px; }
+  .fax-card__badges { display: flex; gap: 4px; flex-wrap: wrap; }
+  .fax-card__nums { margin-top: 9px; display: grid; gap: 6px; }
+  .fax-card__num { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--tint); border: 1px solid var(--bd-gold-soft); border-radius: 10px; padding: 7px 8px 7px 11px; }
+  .fax-card__num--hot { background: var(--gold-tint); border-color: var(--bd-gold); }
+  .fax-card__label { font-size: 11px; font-weight: 700; color: var(--muted); min-width: 56px; }
+  .fax-card__val { font-size: 15px; font-weight: 800; color: var(--green-deep); font-variant-numeric: tabular-nums; white-space: nowrap; flex: 1; }
+  .fax-card__note { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--warn-bg); border: 1px dashed rgba(212, 170, 79, .7); font-size: 11.5px; line-height: 1.6; color: #6B4E12; }
+  .fax-card__note b { color: #8A5A0B; }
+  .fax-card__note--ok { background: var(--tint); border-style: solid; border-color: var(--bd-gold-soft); color: var(--body); }
+  .fax-card__note--ok b { color: var(--green); }
+  .fax-card__proxy { margin-top: 7px; font-size: 10.5px; color: var(--gold-ink); line-height: 1.5; }
+  .fax-card__src { margin-top: 5px; font-size: 10.5px; color: var(--muted); line-height: 1.55; }
+  .fax-card__src a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 420px) { .fax-card__val { font-size: 14px; } .fax-kind { min-width: 0; width: 100%; } }
+  .lb-foot__right { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+
   /* 잠금 화면 (4자리 코드 0905) */
   #app[hidden], .lock[hidden] { display: none !important; }
   .lock { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: radial-gradient(1100px 560px at 50% -8%, #2A6B58 0%, #1E4D40 46%, #0D2B23 100%); }
@@ -276,6 +315,12 @@
 </header>
 
 <main class="rv">
+  <nav class="rv-tabs" role="tablist" aria-label="화면 전환">
+    <button type="button" class="rv-tab is-on" id="tabbtn-review" role="tab" aria-selected="true" aria-controls="tab-review" data-tab="review"><span class="rv-tab__no">1</span> 청구 검토</button>
+    <button type="button" class="rv-tab" id="tabbtn-fax" role="tab" aria-selected="false" aria-controls="tab-fax" data-tab="fax"><span class="rv-tab__no">2</span> 보험사 팩스번호</button>
+  </nav>
+
+  <div id="tab-review" role="tabpanel" aria-labelledby="tabbtn-review">
   <div class="rv__head">
     <div>
       <div class="rv__kicker">JIKIM CLAIM DESK · REVIEW</div>
@@ -302,6 +347,50 @@
     </aside>
     <section class="rv__main" id="rv-main" aria-live="polite"></section>
   </div>
+  </div><!-- /#tab-review -->
+
+  <div id="tab-fax" role="tabpanel" aria-labelledby="tabbtn-fax" hidden>
+    <div class="rv__head">
+      <div>
+        <div class="rv__kicker">JIKIM CLAIM DESK · FAX</div>
+        <h1 class="rv__title">보험사별 보험금 청구 팩스번호</h1>
+        <p class="rv__lead">32개 원수사의 <b>공식 청구 팩스번호 · 콜센터 · 금액 한도</b>를 한곳에 모았습니다. <b>확인</b>은 공식 안내·공식 청구서에서 확인한 번호, <b>미확인</b>은 공식 안내에 고정 팩스번호가 없어 <b>전송 전 콜센터 확인</b>이 필요한 보험사입니다.</p>
+      </div>
+      <div class="rv__stats" id="fax-stats"></div>
+    </div>
+    <div class="card fax-tools">
+      <div class="fax-tools__row">
+        <div class="ins-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+          <input class="input" id="fax-search" type="search" placeholder="보험사 이름 · 옛 이름 검색 (예: 동부화재, LIG, 알리안츠)" autocomplete="off" aria-label="보험사 이름과 옛 이름 검색">
+        </div>
+        <div class="side-filter fax-kind" id="fax-kind" role="tablist" aria-label="손해·생명 구분">
+          <button type="button" data-kind="" class="is-on">전체</button>
+          <button type="button" data-kind="nonlife">손해보험</button>
+          <button type="button" data-kind="life">생명보험</button>
+        </div>
+      </div>
+      <div id="fax-alias-notice" hidden></div>
+      <div class="fax-legend">
+        <span class="badge badge--ok">확인</span> 공식 안내·청구서에서 확인한 번호
+        <span class="badge badge--warn">미확인</span> 고정 번호 없음 — 전송 전 콜센터 확인
+        <span class="badge badge--gray">변경</span> 예전 번호에서 바뀌었거나 없어진 번호
+        <span class="badge badge--new">모바일 청구</span> 모바일·앱 접수 안내
+      </div>
+      <div class="notice notice--green"><b>설계사 대리접수 안내</b> · 설계사 대리접수 가능 여부와 인정 조건은 보험사마다 다릅니다. 등록 정보(이름·휴대폰·코드)가 해당 보험사 등록 정보와 일치해야 하며, 접수 전 해당 보험사 기준을 확인하세요.</div>
+      <p class="fax-count" id="fax-count"></p>
+    </div>
+    <div class="fax-grid" id="fax-grid"></div>
+    <div class="card" style="margin-top:12px">
+      <div class="card__head" style="margin-bottom:8px"><div class="card__no">i</div><div><h2 class="card__title">팩스 전송 전 확인사항</h2><p class="card__sub">보험사별 접수 기준은 바뀔 수 있으니 전송 전에 한 번 더 확인하세요.</p></div></div>
+      <ul class="notice__list" style="font-size:12.5px;line-height:1.7;color:var(--body);margin:0">
+        <li><b>미확인</b> 보험사는 공식 안내에 고정 팩스번호가 없습니다. 콜센터·앱에서 <b>가상팩스 번호</b>를 발급받거나 콜센터로 접수 방법을 확인하세요.</li>
+        <li>팩스 접수는 보험사마다 <b>금액 한도</b>(대개 100만~1,000만원)와 <b>제외 항목</b>(사망·후유장해·진단비 등)이 있습니다. 각 카드의 접수 안내를 확인하세요.</li>
+        <li><b>설계사 대리접수</b>는 보험사마다 가능 여부와 인정 조건이 다릅니다. 등록된 이름·휴대폰·코드와 일치해야 하며, 수익자의 대리접수·지급 결과 공유 동의를 받은 뒤 진행하세요.</li>
+        <li>확인 기준일 2026-12-20 · 각 사 공식 홈페이지와 공식 청구서 PDF를 대조한 내용입니다.</li>
+      </ul>
+    </div>
+  </div><!-- /#tab-fax -->
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -312,7 +401,7 @@
   <div class="modal__win" style="max-width:900px">
     <div class="modal__head"><span class="modal__title" id="lb-title">첨부 서류</span><button type="button" class="modal__x" data-close aria-label="닫기">✕</button></div>
     <div class="modal__body modal__body--dark" id="lb-body"></div>
-    <div class="modal__foot"><span id="lb-meta"></span><span id="lb-count"></span></div>
+    <div class="modal__foot"><span id="lb-meta"></span><span class="lb-foot__right"><button type="button" class="btn btn--ghost btn--sm" id="lb-fix" hidden>✎ 이 사진 보정</button><span id="lb-count"></span></span></div>
   </div>
 </div>
 
@@ -374,6 +463,88 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
   var remoteStatus = 'idle';  // idle | loading | ok | fail
   var remoteUpdatedAt = null;
   var appStarted = false;
+  var activeTab = 'review';
+  var faxKind = '';
+
+  /* ================= 상단 탭: 1 청구 검토 / 2 보험사 팩스번호 ================= */
+  function switchTab(tab) {
+    if (tab !== 'fax') tab = 'review';
+    activeTab = tab;
+    $$('.rv-tab').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === tab;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var tr = $('#tab-review'), tf = $('#tab-fax');
+    if (tr) tr.hidden = tab !== 'review';
+    if (tf) tf.hidden = tab !== 'fax';
+    if (tab === 'fax') renderFaxTab();
+  }
+  $$('.rv-tab').forEach(function (b) { b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); }); });
+
+  /* ================= 2 보험사 팩스번호 탭 ================= */
+  function renderFaxCardHtml(i) {
+    var f = i.fax || {};
+    var badge = C.faxBadge(i);
+    var badgeCls = badge.key === 'ok' ? 'badge--ok' : (badge.key === 'changed' ? 'badge--gray' : 'badge--warn');
+    var badgeHtml = '<span class="badge ' + badgeCls + '">' + C.esc(badge.label) + '</span>' +
+      (badge.sub ? '<span class="badge badge--new">' + C.esc(badge.sub) + '</span>' : '');
+    var nums = '';
+    (f.numbers || []).forEach(function (n) {
+      nums += '<div class="fax-card__num"><span class="fax-card__label">' + C.esc(n.label) + '</span><span class="fax-card__val">' + C.esc(n.value) + '</span>' +
+        '<button type="button" class="btn btn--ghost btn--sm fax-copy" data-copy="' + C.esc(n.value) + '" data-copy-label="팩스번호">복사</button></div>';
+    });
+    if (f.hotline) {
+      nums += '<div class="fax-card__num fax-card__num--hot"><span class="fax-card__label">' + (badge.key === 'ok' ? '고객센터' : '콜센터 · 번호 문의') + '</span><span class="fax-card__val">' + C.esc(f.hotline) + '</span>' +
+        '<button type="button" class="btn btn--ghost btn--sm fax-copy" data-copy="' + C.esc(f.hotline) + '" data-copy-label="콜센터 번호">복사</button></div>';
+    }
+    if (!nums) nums = '<div class="att-empty" style="padding:10px">등록된 번호 정보가 없습니다.</div>';
+    var note;
+    if (badge.key === 'ok') {
+      var parts = [];
+      if (f.limit) parts.push('금액 한도: ' + f.limit);
+      if (f.note) parts.push(f.note);
+      note = '<div class="fax-card__note fax-card__note--ok"><b>접수 안내</b> · ' + C.esc(parts.join(' · ') || '공식 안내를 확인해 주세요.') + '</div>';
+    } else {
+      note = '<div class="fax-card__note"><b>전송 전 콜센터 확인</b> · ' + C.esc(f.note || '공식 안내에 고정 팩스번호가 없습니다.') + (f.limit ? '<br>금액 한도·조건: ' + C.esc(f.limit) : '') + '</div>';
+    }
+    return '<article class="fax-card" data-fax="' + C.esc(i.id) + '">' +
+      '<div class="fax-card__head"><div><span class="fax-card__name">' + C.esc(i.name) + '</span><span class="fax-card__kind">' + (i.kind === 'life' ? '생명보험' : '손해보험') + '</span></div><div class="fax-card__badges">' + badgeHtml + '</div></div>' +
+      '<div class="fax-card__nums">' + nums + '</div>' + note +
+      '<div class="fax-card__proxy">대리접수 : 설계사 대리접수 가능 여부·인정 조건은 해당 보험사 기준 확인</div>' +
+      '<p class="fax-card__src">출처: ' + C.esc(f.source || '') + ' · 확인 2026-12-20' + (f.sourceUrl ? ' · <a href="' + C.esc(f.sourceUrl) + '" target="_blank" rel="noopener">공식 안내 ↗</a>' : '') + '</p></article>';
+  }
+  function renderFaxTab() {
+    var sEl = $('#fax-search');
+    var q = sEl ? String(sEl.value || '').trim() : '';
+    var res = C.searchInsurers(q, faxKind || null);
+    var total = C.INSURERS.length;
+    var okN = C.INSURERS.filter(function (i) { return C.faxBadge(i).key === 'ok'; }).length;
+    var statsEl = $('#fax-stats');
+    if (statsEl) statsEl.innerHTML = '<div class="stat"><b>' + total + '</b><span>원수사</span></div><div class="stat"><b>' + okN + '</b><span>공식 번호 확인</span></div><div class="stat stat--gold"><b>' + (total - okN) + '</b><span>전송 전 확인 필요</span></div>';
+    var nEl = $('#fax-alias-notice');
+    var aliasHits = res.list.filter(function (x) { return x.alias; }).map(function (x) { return x.alias + ' → ' + x.ins.name; });
+    var nHtml = '';
+    if (aliasHits.length) nHtml += '<div class="notice notice--green" style="margin-top:10px"><b>옛 이름·별칭으로 찾음</b> · ' + C.esc(aliasHits.join(' / ')) + '</div>';
+    res.notices.forEach(function (n) { nHtml += '<div class="notice notice--warn" style="margin-top:10px"><b>' + C.esc(n.title) + '</b><br>' + C.esc(n.text) + '</div>'; });
+    if (nEl) { nEl.innerHTML = nHtml; nEl.hidden = !nHtml; }
+    var cntEl = $('#fax-count');
+    if (cntEl) cntEl.textContent = (q ? '‘' + q + '’ 검색 결과 ' : '') + res.list.length + '곳 / 전체 ' + total + '곳';
+    var grid = $('#fax-grid');
+    if (!grid) return;
+    if (!res.list.length) { grid.innerHTML = '<div class="att-empty" style="grid-column:1/-1">검색 결과가 없습니다. 보험사 이름 또는 옛 이름을 다시 확인해 주세요.</div>'; return; }
+    grid.innerHTML = res.list.map(function (x) { return renderFaxCardHtml(x.ins); }).join('');
+    $$('#fax-grid [data-copy]').forEach(function (b) { b.addEventListener('click', function () { copyFax(b.getAttribute('data-copy'), b.getAttribute('data-copy-label')); }); });
+  }
+  var faxSearchInput = $('#fax-search');
+  if (faxSearchInput) faxSearchInput.addEventListener('input', function () { if (activeTab === 'fax') renderFaxTab(); });
+  $$('#fax-kind button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      faxKind = b.getAttribute('data-kind') || '';
+      $$('#fax-kind button').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+      renderFaxTab();
+    });
+  });
 
   function toast(msg) {
     var t = $('#toast'); t.textContent = msg; t.classList.add('is-show');
@@ -622,6 +793,7 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
         }).join('') : (r.insurerNames || []).map(function (n) { return '<span class="pill pill--ins">' + C.esc(n) + '</span>'; }).join('')) + types.map(function (t) { return '<span class="pill pill--type">' + C.esc(t) + '</span>'; }).join('') + '</div></div>' +
         '<div class="case-head__actions">' +
           (r.folderUrl ? '<a class="btn btn--ghost btn--sm" href="' + C.esc(r.folderUrl) + '" target="_blank" rel="noopener">드라이브 폴더 열기 ↗</a>' : '') +
+          '<button type="button" class="btn btn--ghost btn--sm" id="btn-export-customer">고객 내역 저장(JSON)</button>' +
           (r.demo || r.source === 'remote' ? '' : '<button type="button" class="btn btn--ghost btn--sm" id="btn-del-case">이 접수 삭제</button>') +
           '<a class="btn btn--green-soft btn--sm" href="' + C.esc(requestHref()) + '">+ 새 접수 화면</a>' +
         '</div></div>' +
@@ -643,25 +815,63 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     var colInfo = '<div class="card"><div class="card__head"><div class="card__no">1</div><div><h2 class="card__title">고객 입력 정보</h2><p class="card__sub">접수 화면에서 고객이 작성한 내용입니다.</p></div></div>' +
       '<dl class="kvs">' +
         '<dt>피보험자</dt><dd>' + C.esc(ins.name || '-') + '<small>' + C.esc(ins.birth || '-') + ' · ' + C.esc(ins.phone || '-') + '</small>' + rrnHtml + '</dd>' +
+        (r.minor ? '<dt>미성년자</dt><dd><span class="badge badge--warn">법정대리인 서명</span><small>피보험자 미성년자 — 계약자(부모)가 법정대리인으로 서명</small></dd>' : '') +
+        ((r.business && r.business.active) ? '<dt>사업자 계약자</dt><dd>' + C.esc(r.business.name || '-') + '<small>사업자등록번호 ' + C.esc(r.business.regNo || '-') + '</small></dd>' : '') +
         '<dt>수익자</dt><dd>' + (benSame ? '피보험자와 동일' : C.esc(ben.name || '-') + ' (' + C.esc(ben.relation || '-') + ')' + (ben.phone ? '<small>' + C.esc(ben.phone) + '</small>' : '')) + '</dd>' +
-        '<dt>입금 계좌</dt><dd>' + C.esc(acct.bank || '-') + ' <span class="acct-num">' + C.esc(acct.number || '-') + '</span><small>예금주 ' + C.esc(acct.holder || '-') + '</small></dd>' +
+        '<dt>입금 계좌</dt><dd>' + (acct.autoTransfer ? '<span class="badge badge--ok">자동이체 계좌 수령</span><small>보험료 자동이체 계좌로 받습니다' + (acct.holder ? ' · 예금주 ' + C.esc(acct.holder) : '') + '</small>' : C.esc(acct.bank || '-') + ' <span class="acct-num">' + C.esc(acct.number || '-') + '</span><small>예금주 ' + C.esc(acct.holder || '-') + '</small>') + '</dd>' +
         '<dt>작성자</dt><dd>' + C.esc(writer.name || '-') + ' <small>' + C.esc(writer.relation || '') + '</small></dd>' +
       '</dl></div>';
 
     var colClaim = '<div class="card"><div class="card__head"><div class="card__no">2</div><div><h2 class="card__title">청구 내용</h2><p class="card__sub">공식 청구서의 사고유형·진단명·치료경위 칸으로 옮겨 적힙니다.</p></div></div>' +
       '<dl class="kvs">' +
         '<dt>청구 원인</dt><dd>' + C.esc(cause) + '</dd>' +
+        (claim.additional ? '<dt>추가 청구</dt><dd><span class="badge badge--warn">추가 청구</span><small>같은 사고로 전에 청구한 적 있음</small></dd>' : '') +
         '<dt>청구 종류</dt><dd>' + C.esc(types.join(' · ') || '-') + '</dd>' +
         '<dt>진단명</dt><dd>' + C.esc(claim.diagnosis || '-') + '</dd>' +
-        '<dt>' + (cause === '상해' ? '사고일' : '초진일') + '</dt><dd>' + C.esc(claim.onsetDate || '-') + '</dd>' +
+        '<dt>' + (cause === '상해' ? '사고일' : (cause === '배상책임' ? '사고일' : '초진일')) + '</dt><dd>' + C.esc(claim.onsetDate || '-') + '</dd>' +
         '<dt>치료 병원</dt><dd>' + C.esc(claim.hospital || '-') + '</dd>' +
         '<dt>경위·메모</dt><dd>' + C.esc(claim.text || '-') + '</dd>' +
       '</dl></div>';
 
+    /* ---------- 배상책임 · 피해자 정보 ---------- */
+    var lia = r.liability || null;
+    var liaCard = '';
+    if (lia && lia.active) {
+      liaCard = '<div class="card"><div class="card__head"><div class="card__no">＋</div><div><h2 class="card__title">배상책임 · 피해자 정보</h2><p class="card__sub">청구 원인이 배상책임입니다. 피해자 동의서와 배상 여부를 함께 확인하세요.</p></div></div>' +
+        '<dl class="kvs">' +
+          '<dt>보험 종류</dt><dd>' + C.esc(lia.insuranceType || '-') + '</dd>' +
+          '<dt>피해 구분</dt><dd>' + (lia.damageType ? '<span class="badge ' + (lia.damageType === '대인' ? 'badge--warn' : 'badge--new') + '">' + C.esc(lia.damageType) + '</span>' : '-') + '</dd>' +
+          '<dt>피해자</dt><dd>' + C.esc(lia.victimName || '-') + (lia.victimPhone ? '<small>' + C.esc(lia.victimPhone) + '</small>' : '') + '</dd>' +
+          '<dt>사고 장소</dt><dd>' + C.esc(lia.place || '-') + '</dd>' +
+          '<dt>피보험자 주소</dt><dd>' + C.esc(lia.insuredAddress || '-') + '</dd>' +
+          '<dt>증권번호</dt><dd>' + C.esc(lia.policyNo || '-') + '</dd>' +
+          '<dt>피해 내용</dt><dd>' + C.esc(lia.detail || '-') + '</dd>' +
+          '<dt>피해자 동의서</dt><dd>' + (lia.victimConsentDoc ? '<span class="badge badge--ok">별도 첨부</span><small>피해자 본인이 직접 서명</small>' : '<span class="badge badge--warn">첨부 확인 필요</span>') + '</dd>' +
+          '<dt>먼저 배상</dt><dd>' + (lia.compensated ? '<span class="badge badge--ok">배상(합의) 완료</span>' : '<span class="badge badge--gray">미배상 · 확인 필요</span>') + '</dd>' +
+        '</dl>' +
+        '<div class="notice notice--warn"><b>피해자 개인정보</b> · 피해자 이름·연락처는 피해자의 동의를 받은 뒤 적었는지 확인하고, 피해자 본인이 보험사 동의서에 직접 서명해야 합니다.</div></div>';
+    }
+
+    /* ---------- 설계사 대리청구 ---------- */
+    var agent = r.agent || null;
+    var hasAgent = !!(agent && (agent.name || agent.phone || agent.code || agent.contractNo || agent.consent));
+    var agentGuide = '<div class="notice notice--green"><b>보험사별 안내</b> · 설계사 대리접수 가능 여부와 인정 조건은 보험사마다 다릅니다. 등록 정보(이름·휴대폰·코드)가 해당 보험사 등록 정보와 일치해야 하며, 접수 전 해당 보험사 기준을 확인하세요.</div>';
+    var agentCard = '<div class="card"><div class="card__head"><div class="card__no">＋</div><div><h2 class="card__title">설계사 대리청구 정보</h2><p class="card__sub">원수사 공식 청구서 제출 전에 등록 정보와 일치하는지 확인하세요.</p></div></div>' +
+      (hasAgent
+        ? '<dl class="kvs">' +
+            '<dt>설계사</dt><dd>' + C.esc(agent.name || '-') + (agent.phone ? '<small>' + C.esc(agent.phone) + '</small>' : '') + '</dd>' +
+            '<dt>설계사 코드</dt><dd>' + C.esc(agent.code || '-') + '</dd>' +
+            '<dt>대리점명</dt><dd>' + C.esc(agent.agency || '프라임에셋') + '</dd>' +
+            '<dt>계약번호</dt><dd>' + C.esc(agent.contractNo || '-') + '</dd>' +
+            '<dt>수익자 동의</dt><dd>' + (agent.consent ? '<span class="badge badge--ok">동의함</span><small>수익자(받는 분)가 설계사 대리접수와 지급 결과 공유에 동의</small>' : '<span class="badge badge--warn">동의 확인 필요</span>') + '</dd>' +
+          '</dl>'
+        : '<div class="att-empty">설계사 대리청구 정보가 입력되지 않았습니다. 대리 접수 시 고객 접수 화면의 <b>설계사 대리청구 정보</b> 칸(접이식)을 펼쳐 입력해 주세요.</div>') +
+      agentGuide + '</div>';
+
     var sigBlock = '<div class="card"><div class="card__head"><div class="card__no">3</div><div><h2 class="card__title">동의 · 전자서명</h2><p class="card__sub">공식 청구서의 청구인(수익자) 서명란에 그대로 들어갑니다.</p></div></div>' +
       '<dl class="kvs">' +
         '<dt>수집·이용 동의</dt><dd>' + (r.consent && r.consent.agreed ? '<span class="badge badge--ok">동의함</span>' : '<span class="badge badge--warn">동의 확인 필요</span>') +
-          '<small>' + C.isoToKst(r.consent && r.consent.at, true) + ' · 프라임에셋 IEUM지사 소속 설계사 김지아</small></dd>' +
+          '<small>' + C.isoToKst(r.consent && r.consent.at, true) + ' · 프라임에셋 소속 설계사 김지아</small></dd>' +
       '</dl>' +
       '<div class="sig-row"><div class="sig-row__img">' + ((r.signature && r.signature.dataUrl) ? '<img src="' + r.signature.dataUrl + '" alt="고객 전자서명">' : '<span style="color:var(--muted);font-size:12px">서명 없음</span>') + '</div>' +
         '<div class="sig-row__meta"><b>' + C.esc(writer.name || ins.name || '') + '</b>' + C.esc(writer.relation || '본인') + '<br>서명 ' + C.isoToKst(r.signature && r.signature.at, true) + '</div></div></div>';
@@ -692,7 +902,7 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
       var dt = C.detectDocKey(a);
       return '<button type="button" class="att-card" data-att="' + idx + '"><span class="att-card__zoomhint">크게 보기</span><span class="att-card__img">' + thumb + '</span>' +
         '<span class="att-card__body"><span class="att-card__name">' + C.esc(a.name) + '</span>' +
-        '<span class="att-card__meta"><b>' + C.esc(dt || '기타') + '</b> · ' + C.fmtBytes(a.bytes || 0) + (a.kind === 'image' ? ' · ' + a.width + '×' + a.height : ' · PDF') + '</span></span></button>';
+        '<span class="att-card__meta"><b>' + C.esc(dt || '기타') + '</b> · ' + C.fmtBytes(a.bytes || 0) + (a.kind === 'image' ? ' · ' + a.width + '×' + a.height : ' · PDF') + (a.edited ? ' · 보정됨' : '') + '</span></span></button>';
     }).join('') + '</div>' : '<div class="att-empty">첨부된 서류가 없습니다. 고객이 접수 화면에서 올린 서류가 여기에 표시됩니다.</div>';
     var attCard = '<div class="card"><div class="card__head"><div class="card__no">5</div><div><h2 class="card__title">첨부 서류 <span style="font-size:12px;font-weight:700;color:var(--muted)">' + (r.attachments || []).length + '건</span></h2><p class="card__sub">사진을 누르면 원본 크기로 확대됩니다. 합본 PDF에서는 이 순서대로 뒤에 붙습니다.</p></div></div>' + attGrid + '</div>';
 
@@ -700,7 +910,7 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     var pdfCard = renderPdfCard(r);
 
     main.innerHTML = head +
-      '<div class="rv-grid"><div class="rv-col">' + colInfo + colClaim + sigBlock + '</div><div class="rv-col">' + chkCard + faxCard + '</div></div>' +
+      '<div class="rv-grid"><div class="rv-col">' + colInfo + colClaim + liaCard + sigBlock + '</div><div class="rv-col">' + chkCard + agentCard + faxCard + '</div></div>' +
       attCard + pdfCard;
 
     /* ---------- 이벤트 바인딩 ---------- */
@@ -728,6 +938,8 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
       });
     });
     bindPdfCard(r);
+    var expBtn = $('#btn-export-customer');
+    if (expBtn) expBtn.addEventListener('click', function () { exportCustomerFromReview(r); });
     var del = $('#btn-del-case');
     if (del) del.addEventListener('click', function () {
       if (!window.confirm('이 접수 건을 목록에서 삭제할까요? (이 브라우저에 저장된 접수 데이터)')) return;
@@ -766,9 +978,9 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
       items +
       '<div class="fax-howto"><b>팩스 보내는 순서</b> · ① 아래 PDF 합본을 내려받아 확인 → ② [팩스번호 복사]로 번호를 복사해 팩스 전송 → ③ 보낸 뒤 고객센터로 접수 여부 확인(접수번호·담당자 문자 확인)</div></div>';
   }
-  function copyFax(num) {
+  function copyFax(num, label) {
     var text = String(num);
-    function done() { toast('팩스번호 ' + text + ' 를 복사했습니다'); }
+    function done() { toast((label || '팩스번호') + ' ' + text + ' 를 복사했습니다'); }
     function fallback() {
       try {
         var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
@@ -1331,11 +1543,66 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
       body.innerHTML = '<div style="color:#dfe9e4;text-align:center;padding:30px 10px"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.6" style="margin:0 auto 10px"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg><div style="font-weight:700">PDF 첨부 파일 · ' + C.fmtBytes(att.bytes || 0) + '</div><div style="font-size:12px;opacity:.7;margin-top:4px">PDF는 합본 뒤에 원문 그대로 붙습니다. [첨부 사진 장별로 따로 저장]으로 원본을 내려받을 수 있습니다.</div></div>';
     }
     var dt = C.detectDocKey(att);
-    $('#lb-meta').textContent = (dt || '기타') + ' · ' + C.fmtBytes(att.bytes || 0) + (att.kind === 'image' ? ' · ' + att.width + '×' + att.height + 'px' : ' · PDF');
+    $('#lb-meta').textContent = (dt || '기타') + ' · ' + C.fmtBytes(att.bytes || 0) + (att.kind === 'image' ? ' · ' + att.width + '×' + att.height + 'px' + (att.edited ? ' · 보정됨' : '') : ' · PDF');
     $('#lb-count').textContent = (lbState.idx + 1) + ' / ' + atts.length;
+    var fixBtn = $('#lb-fix');
+    if (fixBtn) { fixBtn.hidden = att.kind !== 'image'; fixBtn.onclick = function () { openReviewFixer(att); }; }
     var p = $('#lb-prev'), n = $('#lb-next');
     if (p) p.addEventListener('click', function () { lbState.idx = (lbState.idx - 1 + atts.length) % atts.length; renderLightbox(); });
     if (n) n.addEventListener('click', function () { lbState.idx = (lbState.idx + 1) % atts.length; renderLightbox(); });
+  }
+
+  /* ================= 첨부 사진 보정 (검토 화면) ================= */
+  function openReviewFixer(att) {
+    if (!att || att.kind !== 'image') return;
+    C.openImageFixer({ dataUrl: att.dataUrl, origDataUrl: att.origDataUrl || '', name: att.name, edited: !!att.edited }, function (res) {
+      if (!att.preEdit) att.preEdit = { width: att.width, height: att.height, bytes: att.bytes };
+      if (!att.origDataUrl) att.origDataUrl = att.dataUrl;
+      if (res.edited) {
+        att.dataUrl = res.dataUrl; att.bytes = res.bytes; att.width = res.width; att.height = res.height; att.edited = true;
+      } else {
+        att.dataUrl = att.origDataUrl; delete att.origDataUrl; att.edited = false;
+        if (att.preEdit) { att.width = att.preEdit.width; att.height = att.preEdit.height; att.bytes = att.preEdit.bytes; }
+        delete att.preEdit;
+      }
+      delete preparedCache[att.id + '|color'];
+      delete preparedCache[att.id + '|gray'];
+      delete preparedCache[att.id + '|gray-preview'];
+      toast(res.edited ? '사진을 보정했습니다 — 합본 PDF에 보정본이 들어갑니다' : '보정을 적용하지 않았습니다 (원본 유지)');
+      var rec = lbState.r;
+      renderLightbox();
+      if (rec) renderMain();
+    });
+  }
+
+  /* ================= 고객 내역 JSON 내보내기 (재청구 재사용) ================= */
+  function recordToCustomer(r) {
+    var ins = r.insured || {}, ben = r.beneficiary || {}, acct = r.account || {}, claim = r.claim || {}, ag = r.agent || {}, wr = r.writer || {}, biz = r.business || {}, lia = r.liability || null;
+    var rrnD = C.digits(ins.rrn || '');
+    var dc = {};
+    var st = rs(r.id).docChecked || {};
+    Object.keys(st).forEach(function (k) { if (st[k]) dc[k] = true; });
+    return {
+      insured: { name: ins.name || '', birth: ins.birth || '', rrn: rrnD.length === 13 ? (rrnD.slice(0, 6) + '-*******') : '', phone: ins.phone || '', minor: !!r.minor },
+      business: biz.active ? { active: true, name: biz.name || '', regNo: biz.regNo || '' } : { active: false, name: '', regNo: '' },
+      beneficiary: ben.different ? { different: true, name: ben.name || '', relation: ben.relation || '', phone: ben.phone || '' } : { different: false, name: '', relation: '', phone: '' },
+      account: { autoTransfer: !!acct.autoTransfer, bank: acct.autoTransfer ? '' : (acct.bank || ''), number: acct.autoTransfer ? '' : (acct.number || ''), holder: acct.holder || '' },
+      claim: { cause: claim.cause || '', types: claim.types || [], additional: !!claim.additional, diagnosis: claim.diagnosis || '', hospital: claim.hospital || '', onsetDate: claim.onsetDate || '', text: claim.text || '' },
+      liability: (lia && lia.active) ? lia : null,
+      insurers: (r.insurers || []).slice(), insurerNames: insurerNames(r),
+      docChecked: dc,
+      agent: (ag && (ag.name || ag.phone || ag.code || ag.contractNo || ag.consent)) ? { name: ag.name || '', phone: ag.phone || '', code: ag.code || '', agency: ag.agency || '프라임에셋', contractNo: ag.contractNo || '', consent: !!ag.consent } : { name: '', phone: '', code: '', agency: '프라임에셋', contractNo: '', consent: false },
+      writer: { name: wr.name || '', relation: wr.relation || '' }
+    };
+  }
+  function exportCustomerFromReview(r) {
+    var name = (r && r.insured && r.insured.name) || '';
+    if (!name) { toast('피보험자 이름이 없어 저장할 수 없습니다'); return; }
+    var hist = records.filter(function (x) { return x.insured && x.insured.name === name; })
+      .slice().sort(function (a, b) { return String(a.createdAt || '').localeCompare(String(b.createdAt || '')); })
+      .map(function (x) { var c = x.claim || {}; return { at: x.createdAt || '', id: x.id, cause: c.cause || '', types: c.types || [], additional: !!c.additional, diagnosis: c.diagnosis || '', hospital: c.hospital || '', onsetDate: c.onsetDate || '', insurers: insurerNames(x) }; });
+    C.downloadJsonFile(C.customerFileName(name), C.buildCustomerFile(recordToCustomer(r), hist));
+    toast('고객 내역을 JSON 파일로 저장했습니다 (서명·첨부 제외 · 주민번호 뒷자리 제외)');
   }
 
   /* ================= 모달 공통 ================= */
@@ -1364,7 +1631,9 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
   function showLock() {
     records = []; selectedId = null; reviewState = {}; preparedCache = {}; formBytesCache = {};
     remoteClaims = []; remoteStatus = 'idle'; remoteUpdatedAt = null; appStarted = false;
+    activeTab = 'review'; faxKind = '';
     closeModals();
+    switchTab('review');
     ['#case-list', '#rv-main', '#rv-stats'].forEach(function (s) { var el = $(s); if (el) el.innerHTML = ''; });
     var lc = $('#list-count'); if (lc) lc.textContent = '';
     if (lockCode) lockCode.value = '';
@@ -1421,6 +1690,8 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
   window.ClaimReview = {
     reload: refreshRecords,
     select: function (id) { selectedId = id; renderList(); renderMain(); },
+    switchTab: switchTab,
+    renderFax: renderFaxTab,
     getRecords: function () { return records; },
     refreshRemote: function () { return loadRemote(false); },
     lock: lockNow,

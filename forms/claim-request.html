@@ -44,6 +44,42 @@
   .done__status--warn { background: var(--warn-bg); border-color: rgba(212, 170, 79, .55); color: #6B4E12; }
   .done__status--warn b { color: #8A5A0B; }
   .done__status--local { background: var(--tint); }
+
+  /* 확장: 고객 내역 도구 · 배상책임 · 설계사 대리청구 · 첨부 보정 */
+  .savebar__title { font-size: 16px; font-weight: 800; color: var(--ink); letter-spacing: -.03em; }
+  .savebar__title small { font-size: 11.5px; font-weight: 700; color: var(--gold-ink); margin-left: 6px; }
+  .savebar__sub { margin-top: 3px; font-size: 12px; line-height: 1.55; color: var(--muted); }
+  .savebar__btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+  .savebar__btns .btn { height: 36px; padding: 0 13px; font-size: 12.5px; }
+  .savebar__load { cursor: pointer; }
+  .savebar__notice { margin-top: 10px; padding: 10px 12px; border-radius: 11px; background: var(--tint); border: 1px solid var(--bd-gold-soft); font-size: 12px; line-height: 1.6; color: var(--body); }
+  .savebar__notice b { color: var(--green-deep); }
+  .hist-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+  .hist-list li { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 12px; line-height: 1.5; color: var(--body); }
+  .hist-list li b { color: var(--green-deep); font-weight: 800; }
+  .hist-list li span { display: block; font-size: 11px; color: var(--muted); }
+  .hist-head { margin-top: 12px; font-size: 12.5px; font-weight: 800; color: var(--green); }
+  .liab { margin-top: 12px; padding: 12px 12px 13px; border: 1px solid var(--bd-gold); border-radius: 13px; background: linear-gradient(170deg, #FBF6EA 0%, #FEFCF6 70%, #fff 100%); }
+  .liab__title { font-size: 13.5px; font-weight: 800; color: var(--green-deep); letter-spacing: -.02em; }
+  .liab .row { margin-top: 13px; }
+  .liab > .inline-check:first-of-type { margin-top: 12px; }
+  .liab__lead { margin-top: 3px; font-size: 12px; color: var(--muted); line-height: 1.55; }
+  .ins-chip__alias { flex: none; font-size: 9.5px; font-weight: 700; color: var(--gold-ink); background: var(--gold-tint); border: 1px solid var(--bd-gold-soft); border-radius: 999px; padding: 0 5px; line-height: 1.5; white-space: nowrap; }
+  .ins-alias-note { margin-top: 8px; }
+  .fold-card { padding: 0; }
+  .fold-card > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 11px; padding: 16px 16px 15px; }
+  .fold-card > summary::-webkit-details-marker { display: none; }
+  .fold-card > summary::after { content: "▾"; margin-left: auto; color: var(--gold-ink); font-size: 14px; transition: transform .16s; }
+  .fold-card[open] > summary::after { transform: rotate(180deg); }
+  .fold-card__body { padding: 0 16px 18px; }
+  .fold-card__sub { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .att-item__fixrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+  .att-item__fix { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--bd-gold); background: #fff; color: var(--green); font-size: 11.5px; font-weight: 800; }
+  .att-item__fix:hover { background: var(--gold-tint); }
+  .att-item__fix--restore { border-color: var(--line); color: var(--body); }
+  .att-item__edited { font-size: 10.5px; font-weight: 800; color: var(--gold-ink); background: var(--gold-tint); border: 1px solid var(--bd-gold-soft); border-radius: 999px; padding: 1px 7px; }
+  .input:disabled, .select:disabled { background: #F1F4F2; color: var(--muted); cursor: not-allowed; }
+  .fold-card > summary .card__title { font-size: 16px; }
 </style>
 </head>
 <body>
@@ -66,6 +102,23 @@
     <button type="button" class="sample-btn" id="btn-sample" hidden>✨ 샘플 채우기 <small style="font-weight:600;opacity:.75">(데모 테스트용)</small></button>
   </div>
 
+  <!-- ============ 고객 내역 로컬 저장·불러오기 (재청구 재사용) ============ -->
+  <section class="card savebar" id="sec-customer-file" aria-label="고객 내역 저장과 불러오기">
+    <h2 class="savebar__title">고객 내역 저장 · 불러오기 <small>재청구 재사용</small></h2>
+    <p class="savebar__sub">같은 고객이 다시 청구할 때 쓰세요. 입력값을 이 기기에 <b>JSON 파일</b>로 저장하고 다시 불러옵니다.</p>
+    <div class="savebar__btns">
+      <button type="button" class="btn btn--green-soft btn--sm" id="btn-save-customer">이 고객 내역 저장</button>
+      <label class="btn btn--ghost btn--sm savebar__load">저장한 내역 불러오기<input type="file" id="file-load-customer" accept=".json,application/json" hidden></label>
+      <button type="button" class="btn btn--ghost btn--sm" id="btn-clear-all">입력 모두 지우기</button>
+    </div>
+    <label class="inline-check"><input type="checkbox" id="save-rrn-full"> 저장 파일에 주민등록번호 뒷자리도 포함 <small>(기본은 뒷자리 제외)</small></label>
+    <p class="field__hint" id="save-rrn-warn" hidden style="margin-top:4px;color:var(--gold-ink);font-weight:700">주민등록번호 전체가 파일에 저장됩니다 — 본인 기기에만 보관하세요.</p>
+    <p class="savebar__notice"><b>입력값과 저장 파일은 이 기기에만 남습니다. 서버로 보내지 않습니다.</b><br>서명 이미지와 첨부 서류 파일은 저장하지 않습니다.</p>
+    <div id="customer-history" hidden></div>
+  </section>
+
+  <div class="sec-gap"></div>
+
   <form id="claim-form" novalidate autocomplete="on">
 
     <!-- ============ 1. 청구 보험사 ============ -->
@@ -80,8 +133,9 @@
       <div class="card__body">
         <div class="ins-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
-          <input class="input" id="ins-search" type="search" placeholder="보험사 이름 검색 (예: 삼성, DB, 현대)" autocomplete="off" aria-label="보험사 검색">
+          <input class="input" id="ins-search" type="search" placeholder="보험사 이름 · 옛 이름 검색 (예: 동부화재, LIG, 알리안츠)" autocomplete="off" aria-label="보험사 검색">
         </div>
+        <div class="ins-alias-note" id="ins-alias-notice" hidden></div>
         <div class="ins-picked" id="ins-picked" aria-live="polite"></div>
         <div id="ins-list"></div>
         <div class="ins-empty" id="ins-empty" hidden>검색 결과가 없습니다. 보험사 이름을 다시 확인해 주세요.</div>
@@ -145,6 +199,23 @@
           </div>
           <p class="field__hint">수익자가 다르면 위임장·인감증명서가 추가로 필요할 수 있습니다.</p>
         </div>
+
+        <div class="opt-sep"></div>
+        <label class="inline-check"><input type="checkbox" id="f-minor"> 피보험자가 미성년자입니다 — 계약자(부모)가 법정대리인으로 서명</label>
+        <div class="opt-note" id="minor-guide" hidden><b>미성년자 법정대리인 서명</b> · 법정대리인(부모)이 작성자·서명자가 됩니다. 아래 8번 작성자 관계에서 <b>보호자(법정대리인)</b>을 선택해 주세요. 법정대리인 성명은 이 화면에 적지 않아도 되지만, 보험사 공식 청구서의 법정대리인 서명란이 있으면 서명은 법정대리인이 직접 해야 합니다.</div>
+        <label class="inline-check"><input type="checkbox" id="f-biz"> 계약자가 가게·회사(사업자)입니다 — 상호·사업자번호로 적기</label>
+        <div id="biz-fields" hidden>
+          <div class="row" style="margin-top:10px">
+            <div class="field">
+              <label class="field__label" for="f-biz-name">상호<i class="field__req">*</i></label>
+              <input class="input" id="f-biz-name" type="text" placeholder="예: 지킴컨설팅">
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-biz-no">사업자등록번호<i class="field__req">*</i></label>
+              <input class="input" id="f-biz-no" type="text" inputmode="numeric" maxlength="12" placeholder="000-00-00000">
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -158,7 +229,9 @@
         </div>
       </div>
       <div class="card__body">
-        <div class="row">
+        <label class="inline-check" style="margin-top:0"><input type="checkbox" id="f-auto-acct"> 보험료 자동이체 계좌로 받기</label>
+        <p class="field__hint" id="auto-acct-hint" hidden style="margin-top:4px">보험료가 빠져나가는 자동이체 계좌로 보험금을 받습니다. 은행·계좌번호는 적지 않아도 됩니다.</p>
+        <div class="row" style="margin-top:12px">
           <div class="field">
             <label class="field__label" for="f-bank">은행<i class="field__req">*</i></label>
             <select class="select" id="f-bank"><option value="">은행 선택</option></select>
@@ -188,19 +261,76 @@
       <div class="card__body">
         <div class="field">
           <span class="field__label">청구 원인<i class="field__req">*</i></span>
-          <div class="seg" role="radiogroup" aria-label="청구 원인">
+          <div class="seg seg--3" role="radiogroup" aria-label="청구 원인">
             <label class="seg__btn"><input type="radio" name="cause" value="질병"><span>질병</span></label>
             <label class="seg__btn"><input type="radio" name="cause" value="상해"><span>상해 (사고)</span></label>
+            <label class="seg__btn"><input type="radio" name="cause" value="배상책임"><span>배상책임</span></label>
           </div>
         </div>
-        <div class="field">
+
+        <!-- 배상책임 청구 시: 피해자 · 피해 내용 -->
+        <div class="liab" id="liab-fields" hidden>
+          <div class="liab__title">+ 피해자 · 피해 내용</div>
+          <p class="liab__lead">배상책임(영업배상·음식물·시설·일상생활·누수 등) 청구는 피해자와 피해 내용을 적어 주세요.</p>
+          <div class="field">
+            <label class="field__label" for="f-lia-type">보험 종류 <small style="font-weight:600;color:var(--muted)">(선택)</small></label>
+            <input class="input" id="f-lia-type" type="text" list="lia-type-list" placeholder="예: 영업배상책임(음식물)">
+            <datalist id="lia-type-list">
+              <option value="영업배상책임"></option>
+              <option value="음식물 배상책임"></option>
+              <option value="시설(영업장) 배상책임"></option>
+              <option value="일상생활 배상책임"></option>
+              <option value="누수 배상책임"></option>
+            </datalist>
+          </div>
+          <div class="field">
+            <span class="field__label">피해 구분<i class="field__req">*</i></span>
+            <div class="seg" role="radiogroup" aria-label="피해 구분">
+              <label class="seg__btn"><input type="radio" name="lia-damage" value="대물"><span>대물 (물건)</span></label>
+              <label class="seg__btn"><input type="radio" name="lia-damage" value="대인"><span>대인 (사람)</span></label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label class="field__label" for="f-lia-vname">피해자 이름<i class="field__req">*</i></label>
+              <input class="input" id="f-lia-vname" type="text" placeholder="피해자 성명">
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-lia-vphone">피해자 연락처</label>
+              <input class="input" id="f-lia-vphone" type="tel" inputmode="tel" placeholder="010-0000-0000">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label class="field__label" for="f-lia-place">사고 장소</label>
+              <input class="input" id="f-lia-place" type="text" placeholder="예: 구미시 ○○아파트 101동">
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-lia-addr">피보험자 주소 <small style="font-weight:600;color:var(--muted)">(선택)</small></label>
+              <input class="input" id="f-lia-addr" type="text" placeholder="사업장 · 거주지 주소">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="f-lia-policy">증권번호 <small style="font-weight:600;color:var(--muted)">(선택)</small></label>
+            <input class="input" id="f-lia-policy" type="text" placeholder="보험증권 번호">
+          </div>
+          <div class="field">
+            <label class="field__label" for="f-lia-detail">피해 내용<i class="field__req">*</i></label>
+            <textarea class="textarea" id="f-lia-detail" placeholder="예: 아랫집 욕실 천장 누수 피해"></textarea>
+          </div>
+          <label class="inline-check"><input type="checkbox" id="f-lia-consent-doc"> 피해자 동의서 별도 첨부 (피해자 본인이 직접 서명)</label>
+          <label class="inline-check"><input type="checkbox" id="f-lia-paid"> 피해자에게 먼저 배상(합의)했습니다</label>
+          <div class="notice notice--warn"><b>피해자 개인정보 안내</b> · 피해자 이름·연락처는 피해자에게 알리고 동의를 받은 뒤 적어 주세요. 피해자 본인이 보험사 동의서에 직접 서명해야 하며, 남이 대신 서명하면 안 됩니다. 이 화면은 입력값을 서버로 보내지 않습니다.</div>
+        </div>
+
+        <div class="field" id="field-types">
           <span class="field__label">청구 종류 <small style="font-weight:600;color:var(--muted)">(복수 선택 가능)</small><i class="field__req">*</i></span>
           <div class="seg seg--3" style="grid-template-columns:repeat(5,1fr);gap:6px" id="type-chips">
           </div>
           <p class="field__hint">실손(의료비)은 통원·입원·수술 중 받은 치료와 함께 선택하시면 됩니다.</p>
         </div>
         <div class="field">
-          <label class="field__label" for="f-diagnosis">진단명 / 진료 사유<i class="field__req">*</i></label>
+          <label class="field__label" for="f-diagnosis" id="l-diagnosis">진단명 / 진료 사유<i class="field__req">*</i></label>
           <input class="input" id="f-diagnosis" type="text" placeholder="예: 급성 기관지염 (J20.9), 우측 손목 골절">
         </div>
         <div class="row">
@@ -209,14 +339,15 @@
             <input class="input" id="f-onset" type="date">
           </div>
           <div class="field">
-            <label class="field__label" for="f-hospital">치료 병원 · 진료과 <small style="font-weight:600;color:var(--muted)">(선택)</small></label>
+            <label class="field__label" for="f-hospital" id="l-hospital">치료 병원 · 진료과 <small style="font-weight:600;color:var(--muted)">(선택)</small></label>
             <input class="input" id="f-hospital" type="text" placeholder="예: 구미연세내과 내과">
           </div>
         </div>
         <div class="field">
-          <label class="field__label" for="f-text">상세 경위 · 진료 내용 <small style="font-weight:600;color:var(--muted)">(선택)</small></label>
+          <label class="field__label" for="f-text" id="l-text">상세 경위 · 진료 내용 <small style="font-weight:600;color:var(--muted)">(선택)</small></label>
           <textarea class="textarea" id="f-text" placeholder="언제부터 어떤 증상으로 어디서 어떻게 치료받았는지 간단히 적어 주세요. (공식 청구서의 사고경위·치료경위 칸에 기입됩니다)"></textarea>
         </div>
+        <label class="inline-check"><input type="checkbox" id="f-additional"> 추가 청구 (같은 사고로 전에 청구한 적 있음)</label>
       </div>
     </section>
 
@@ -242,7 +373,7 @@
         <div class="card__no">6</div>
         <div>
           <h2 class="card__title">서류 사진 · PDF 올리기</h2>
-          <p class="card__sub">사진은 자동으로 <b>A4 150dpi 수준</b>으로 줄여 저장합니다. 여러 장을 한 번에 고르셔도 됩니다.</p>
+          <p class="card__sub">사진은 자동으로 <b>A4 150dpi 수준</b>으로 줄여 저장합니다. 여러 장을 한 번에 고르셔도 됩니다. 올린 사진은 목록의 <b>보정</b> 버튼으로 테두리를 자르거나 기울기를 펴고 흑백으로 선명하게 바꿀 수 있습니다.</p>
         </div>
       </div>
       <div class="card__body">
@@ -283,7 +414,7 @@
           <span class="cons__t">보험금 청구 접수를 위한 고유식별정보·개인정보 및 민감정보 수집·이용 동의<i>필수</i></span>
           <p class="cons__d">김지아는 아래와 같이 <b>보험금 청구서 작성 및 대행 접수, 보험사 제출 및 심사 대응, 접수·진행 안내</b>를 위해 「개인정보 보호법」에 따라 귀하의 고유식별정보(주민등록번호), 개인정보 및 민감정보를 수집·이용하고자 합니다.</p>
           <dl class="cons__kv">
-            <dt>수집 주체</dt><dd>프라임에셋 IEUM지사 소속 설계사 김지아</dd>
+            <dt>수집 주체</dt><dd>프라임에셋 소속 설계사 김지아</dd>
             <dt>수집 항목</dt><dd><b>고유식별정보(주민등록번호)</b>, 성명, 생년월일, 연락처, 수익자 정보, 입금 계좌(은행·계좌번호·예금주), <b>건강·의료 정보(진단명·진료기록·진료비 내역 등 민감정보)</b>, 첨부하신 서류 이미지</dd>
             <dt>이용 목적</dt><dd>보험금 청구서 작성 및 대행 접수, 보험사 공식 청구서 작성, 보험사 제출·심사 대응, 진행 상황 안내</dd>
             <dt>보유 기간</dt><dd>수집일로부터 12개월 (목적 달성 또는 동의 철회 시 즉시 파기)</dd>
@@ -347,6 +478,43 @@
         </div>
       </div>
     </section>
+
+    <!-- ============ 9. 설계사 대리청구 (선택 · 접이식) ============ -->
+    <details class="card fold-card" id="sec-agent">
+      <summary>
+        <span class="card__no">＋</span>
+        <span><span class="card__title">설계사 대리청구 정보 <small style="font-weight:700;color:var(--gold-ink);font-size:11.5px">선택</small></span>
+          <span class="fold-card__sub" style="display:block">담당 설계사가 대리로 접수할 때 적어 주세요. 고객이 직접 접수하면 비워 두셔도 됩니다.</span></span>
+      </summary>
+      <div class="fold-card__body">
+        <div class="row">
+          <div class="field">
+            <label class="field__label" for="f-agent-name">설계사 이름</label>
+            <input class="input" id="f-agent-name" type="text" placeholder="담당 설계사 이름">
+          </div>
+          <div class="field">
+            <label class="field__label" for="f-agent-phone">설계사 휴대폰</label>
+            <input class="input" id="f-agent-phone" type="tel" inputmode="tel" placeholder="010-0000-0000">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label class="field__label" for="f-agent-code">설계사 코드 <small style="font-weight:600;color:var(--muted)">(해당 원수사 코드)</small></label>
+            <input class="input" id="f-agent-code" type="text" placeholder="보험사에 등록된 설계사 코드">
+          </div>
+          <div class="field">
+            <label class="field__label" for="f-agent-agency">대리점명</label>
+            <input class="input" id="f-agent-agency" type="text" value="프라임에셋">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-agent-contract">계약번호 <small style="font-weight:600;color:var(--muted)">(선택)</small></label>
+          <input class="input" id="f-agent-contract" type="text" placeholder="계약번호">
+        </div>
+        <label class="inline-check"><input type="checkbox" id="f-agent-consent"> 수익자(받는 분)가 설계사 대리접수와 지급 결과 공유에 동의합니다</label>
+        <div class="notice notice--green">설계사 대리접수 가능 여부와 인정 조건은 보험사마다 다릅니다. 등록 정보(이름·휴대폰·코드)가 해당 보험사 등록 정보와 일치해야 하며, 접수 전 해당 보험사 기준을 확인하세요.</div>
+      </div>
+    </details>
   </form>
 
   <footer class="doc-foot">
@@ -405,7 +573,12 @@
     docChecked: {},
     attachments: [],
     signature: null,     // {dataUrl, at}
-    consent: ''
+    consent: '',
+    minor: false,
+    business: false,
+    autoTransfer: false,
+    liabilityDamage: '',
+    history: []          // 저장 파일에 함께 보관하는 지난 청구 이력
   };
 
   /* ================= 토스트 ================= */
@@ -417,22 +590,31 @@
 
   /* ================= 1. 보험사 목록 렌더 ================= */
   function renderInsurers() {
-    var q = ($('#ins-search').value || '').trim().toLowerCase();
+    var q = ($('#ins-search').value || '').trim();
+    var res = C.searchInsurers(q, null);
     var html = '';
     ['nonlife', 'life'].forEach(function (kind) {
-      var arr = C.INSURERS.filter(function (i) { return i.kind === kind && (!q || i.name.toLowerCase().indexOf(q) >= 0); });
+      var arr = res.list.filter(function (x) { return x.ins.kind === kind; });
       if (!arr.length) return;
       html += '<div class="ins-group"><div class="ins-group__head">' + (kind === 'nonlife' ? '손해보험사' : '생명보험사') + ' <span>' + (kind === 'nonlife' ? 'NON-LIFE' : 'LIFE') + '</span></div><div class="ins-grid">';
-      arr.forEach(function (i) {
+      arr.forEach(function (x) {
+        var i = x.ins;
         var checked = state.insurers.indexOf(i.id) >= 0;
         html += '<label class="ins-chip"><input type="checkbox" data-ins="' + i.id + '"' + (checked ? ' checked' : '') + '>' +
           '<span class="ins-chip__box"></span><span class="ins-chip__name">' + C.esc(i.name) + '</span>' +
+          (x.alias ? '<span class="ins-chip__alias" title="옛 이름·별칭으로 찾음">옛 이름·별칭: ' + C.esc(x.alias) + '</span>' : '') +
           (i.formId ? '<span class="ins-chip__dot" title="공식 청구서 자동 기입 양식 탑재"></span>' : '') + '</label>';
       });
       html += '</div></div>';
     });
     $('#ins-list').innerHTML = html;
-    $('#ins-empty').hidden = !!html;
+    var noticeEl = $('#ins-alias-notice');
+    var nHtml = '';
+    var aliasHits = res.list.filter(function (x) { return x.alias; }).map(function (x) { return x.alias + ' → ' + x.ins.name; });
+    if (aliasHits.length) nHtml += '<div class="notice notice--green" style="margin-top:10px"><b>옛 이름·별칭으로 찾음</b> · ' + C.esc(aliasHits.join(' / ')) + '</div>';
+    res.notices.forEach(function (n) { nHtml += '<div class="notice notice--warn" style="margin-top:10px"><b>' + C.esc(n.title) + '</b><br>' + C.esc(n.text) + '</div>'; });
+    noticeEl.innerHTML = nHtml; noticeEl.hidden = !nHtml;
+    $('#ins-empty').hidden = !!html || !!nHtml;
     $$('#ins-list input[data-ins]').forEach(function (cb) {
       cb.addEventListener('change', function () {
         var id = cb.getAttribute('data-ins');
@@ -599,9 +781,57 @@
   $$('input[name="cause"]').forEach(function (r) {
     r.addEventListener('change', function () {
       state.cause = $('input[name="cause"]:checked').value;
-      $('#l-onset').innerHTML = (state.cause === '상해' ? '사고일' : '초진일') + '<i class="field__req">*</i>';
+      applyCauseUI();
       renderDocs(); updateProgress();
     });
+  });
+  function applyCauseUI() {
+    var isLia = state.cause === '배상책임';
+    var isInj = state.cause === '상해';
+    $('#liab-fields').hidden = !isLia;
+    $('#field-types').hidden = isLia;
+    $('#l-onset').innerHTML = (isInj || isLia ? '사고일' : '초진일') + '<i class="field__req">*</i>';
+    $('#l-diagnosis').innerHTML = (isLia ? '사고 · 피해 요약 <small style="font-weight:600;color:var(--muted)">(선택)</small>' : '진단명 / 진료 사유<i class="field__req">*</i>');
+    $('#f-diagnosis').placeholder = isLia ? '예: 배달 음식 이물질로 인한 치아 손상' : '예: 급성 기관지염 (J20.9), 우측 손목 골절';
+    $('#l-hospital').innerHTML = (isLia ? '사업장 · 장소' : '치료 병원 · 진료과') + ' <small style="font-weight:600;color:var(--muted)">(선택)</small>';
+    $('#l-text').innerHTML = (isLia ? '상세 경위 · 피해 내용' : '상세 경위 · 진료 내용') + ' <small style="font-weight:600;color:var(--muted)">(선택)</small>';
+  }
+
+  /* ================= 확장 옵션: 미성년자 · 사업자 · 자동이체 · 배상책임 ================= */
+  function syncMinorUI() {
+    state.minor = $('#f-minor').checked;
+    $('#minor-guide').hidden = !state.minor;
+    var rel = $('#f-relation');
+    if (rel) {
+      if (state.minor && rel.value === '본인') rel.value = '보호자(법정대리인)';
+      else if (!state.minor && rel.value === '보호자(법정대리인)') rel.value = '본인';
+    }
+    updateProgress();
+  }
+  $('#f-minor').addEventListener('change', syncMinorUI);
+  function syncBizUI() {
+    state.business = $('#f-biz').checked;
+    $('#biz-fields').hidden = !state.business;
+    if (!state.business) { setVal('#f-biz-name', ''); setVal('#f-biz-no', ''); setInvalid('#f-biz-name', false); setInvalid('#f-biz-no', false); }
+    updateProgress();
+  }
+  $('#f-biz').addEventListener('change', syncBizUI);
+  $('#f-biz-no').addEventListener('input', function () {
+    var d = C.digits(this.value).slice(0, 10);
+    this.value = d.length > 5 ? (d.slice(0, 3) + '-' + d.slice(3, 5) + '-' + d.slice(5)) : (d.length > 3 ? (d.slice(0, 3) + '-' + d.slice(3)) : d);
+    updateProgress();
+  });
+  function syncAutoAcctUI() {
+    state.autoTransfer = $('#f-auto-acct').checked;
+    $('#auto-acct-hint').hidden = !state.autoTransfer;
+    $('#f-bank').disabled = state.autoTransfer;
+    $('#f-acct').disabled = state.autoTransfer;
+    if (state.autoTransfer) { setInvalid('#f-bank', false); setInvalid('#f-acct', false); }
+    updateProgress();
+  }
+  $('#f-auto-acct').addEventListener('change', syncAutoAcctUI);
+  $$('input[name="lia-damage"]').forEach(function (r) {
+    r.addEventListener('change', function () { state.liabilityDamage = $('input[name="lia-damage"]:checked').value; updateProgress(); });
   });
   $$('input[name="consent"]').forEach(function (r) {
     r.addEventListener('change', function () {
@@ -661,16 +891,24 @@
       var meta = att.kind === 'image'
         ? '경량화 <b>' + C.fmtBytes(att.bytes) + '</b> · 원본 ' + C.fmtBytes(att.origBytes || 0) + ' · ' + att.width + '×' + att.height + 'px (A4 150dpi)'
         : 'PDF 원본 <b>' + C.fmtBytes(att.bytes) + '</b> · 합본 뒤에 원문 그대로 첨부';
+      var fixRow = att.kind === 'image'
+        ? '<div class="att-item__fixrow"><button type="button" class="att-item__fix" data-fix-att="' + idx + '">✎ 사진 보정</button>' +
+          (att.edited ? '<span class="att-item__edited">보정됨</span><button type="button" class="att-item__fix att-item__fix--restore" data-restore-att="' + idx + '">원본 복원</button>' : '') + '</div>'
+        : '';
       li.innerHTML = '<div class="att-item__thumb">' + thumb + '</div>' +
         '<div class="att-item__body"><div class="att-item__name">' + C.esc(att.name) + '</div>' +
         '<div class="att-item__meta">' + meta + '</div>' +
         '<select class="select att-item__doc-type" aria-label="서류 종류 선택">' + C.DOC_TYPES.map(function (d) {
           return '<option value="' + C.esc(d.key) + '"' + (d.key === (att.docType || '') ? ' selected' : '') + '>' + C.esc(d.label) + '</option>';
-        }).join('') + '</select></div>' +
+        }).join('') + '</select>' + fixRow + '</div>' +
         '<button type="button" class="att-item__del" aria-label="삭제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg></button>';
       li.querySelector('select').addEventListener('change', function (e) {
         att.docType = e.target.value; renderAttachments(); renderDocs();
       });
+      var fixBtn = li.querySelector('[data-fix-att]');
+      if (fixBtn) fixBtn.addEventListener('click', function () { openFixerFor(idx); });
+      var restoreBtn = li.querySelector('[data-restore-att]');
+      if (restoreBtn) restoreBtn.addEventListener('click', function () { restoreOriginal(idx); });
       li.querySelector('.att-item__del').addEventListener('click', function () {
         state.attachments.splice(idx, 1); renderAttachments(); renderDocs(); updateProgress();
       });
@@ -681,6 +919,35 @@
     var bytes = state.attachments.reduce(function (s, a) { return s + (a.bytes || 0); }, 0);
     var orig = state.attachments.reduce(function (s, a) { return s + (a.origBytes || a.bytes || 0); }, 0);
     $('#upload-summary').innerHTML = '첨부 <b>' + n + '건</b> · 원본 ' + C.fmtBytes(orig) + ' → 경량화 후 <b>' + C.fmtBytes(bytes) + '</b>';
+  }
+
+  /* ================= 첨부 사진 보정 (자동 자르기 · 기울기 · 90° 회전 · 흑백 선명화) ================= */
+  function openFixerFor(idx) {
+    var att = state.attachments[idx];
+    if (!att || att.kind !== 'image') { toast('사진 파일만 보정할 수 있습니다'); return; }
+    C.openImageFixer({ dataUrl: att.dataUrl, origDataUrl: att.origDataUrl || '', name: att.name, edited: !!att.edited }, function (res) {
+      if (!att.preEdit) att.preEdit = { width: att.width, height: att.height, bytes: att.bytes };
+      if (!att.origDataUrl) att.origDataUrl = att.dataUrl;
+      if (res.edited) {
+        att.dataUrl = res.dataUrl; att.bytes = res.bytes; att.width = res.width; att.height = res.height; att.edited = true;
+        toast('사진을 보정했습니다 (' + res.width + '×' + res.height + 'px)');
+      } else {
+        att.dataUrl = att.origDataUrl; delete att.origDataUrl; att.edited = false;
+        if (att.preEdit) { att.width = att.preEdit.width; att.height = att.preEdit.height; att.bytes = att.preEdit.bytes; }
+        delete att.preEdit;
+        toast('보정을 적용하지 않았습니다 (원본 유지)');
+      }
+      renderAttachments(); updateProgress();
+    });
+  }
+  function restoreOriginal(idx) {
+    var att = state.attachments[idx];
+    if (!att || !att.origDataUrl) return;
+    att.dataUrl = att.origDataUrl; delete att.origDataUrl; att.edited = false;
+    if (att.preEdit) { att.width = att.preEdit.width; att.height = att.preEdit.height; att.bytes = att.preEdit.bytes; delete att.preEdit; }
+    else att.bytes = C.dataURLBytes(att.dataUrl);
+    renderAttachments(); updateProgress();
+    toast('원본 사진으로 되돌렸습니다');
   }
 
   /* ================= 8. 서명 패드 ================= */
@@ -796,6 +1063,10 @@
   /* ================= 진행률 ================= */
   function requirements() {
     var list = [];
+    var isLia = state.cause === '배상책임';
+    var minorOn = $('#f-minor').checked;
+    var bizOn = $('#f-biz').checked;
+    var autoAcct = $('#f-auto-acct').checked;
     list.push({ ok: state.insurers.length > 0, el: null });
     list.push({ ok: !!val('#f-ins-name'), el: '#f-ins-name' });
     list.push({ ok: C.rrnValid(rrnDigits()), el: '#f-ins-rrn1' });
@@ -804,12 +1075,27 @@
       list.push({ ok: !!val('#f-ben-name'), el: '#f-ben-name' });
       list.push({ ok: !!val('#f-ben-rel'), el: '#f-ben-rel' });
     }
-    list.push({ ok: !!val('#f-bank'), el: '#f-bank' });
-    list.push({ ok: C.digits(val('#f-acct')).length >= 6, el: '#f-acct' });
-    list.push({ ok: !!val('#f-holder'), el: '#f-holder' });
+    if (minorOn) list.push({ ok: true, el: null });
+    if (bizOn) {
+      list.push({ ok: !!val('#f-biz-name'), el: '#f-biz-name' });
+      list.push({ ok: C.digits(val('#f-biz-no')).length === 10, el: '#f-biz-no' });
+    }
+    if (autoAcct) {
+      list.push({ ok: true, el: null });
+    } else {
+      list.push({ ok: !!val('#f-bank'), el: '#f-bank' });
+      list.push({ ok: C.digits(val('#f-acct')).length >= 6, el: '#f-acct' });
+    }
+    list.push({ ok: autoAcct || !!val('#f-holder'), el: '#f-holder' });
     list.push({ ok: !!state.cause, el: null });
-    list.push({ ok: state.types.length > 0, el: null });
-    list.push({ ok: !!val('#f-diagnosis'), el: '#f-diagnosis' });
+    if (isLia) {
+      list.push({ ok: !!state.liabilityDamage, el: null });
+      list.push({ ok: !!val('#f-lia-vname'), el: '#f-lia-vname' });
+      list.push({ ok: !!val('#f-lia-detail'), el: '#f-lia-detail' });
+    } else {
+      list.push({ ok: state.types.length > 0, el: null });
+      list.push({ ok: !!val('#f-diagnosis'), el: '#f-diagnosis' });
+    }
     list.push({ ok: !!val('#f-onset'), el: '#f-onset' });
     list.push({ ok: state.consent === '동의합니다', el: null });
     list.push({ ok: !!val('#f-writer'), el: '#f-writer' });
@@ -859,14 +1145,25 @@
     var btn = $('#submit-btn'); var old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '저장 중…';
     try {
       var nowIso = new Date().toISOString();
+      var autoAcct = $('#f-auto-acct').checked;
+      var bizOn = $('#f-biz').checked;
+      var minorOn = $('#f-minor').checked;
+      var isLia = state.cause === '배상책임';
+      var liaDamage = ($('input[name="lia-damage"]:checked') || {}).value || '';
+      var agentName = val('#f-agent-name'), agentPhone = val('#f-agent-phone'), agentCode = val('#f-agent-code'), agentContract = val('#f-agent-contract'), agentConsent = $('#f-agent-consent').checked;
+      var hasAgent = !!(agentName || agentPhone || agentCode || agentContract || agentConsent);
       var record = {
         id: C.makeId(), createdAt: nowIso, source: 'request', status: '신규', sent: false,
         insurers: state.insurers.slice(),
         insurerNames: C.namesForInsurers(state.insurers),
         insured: { name: val('#f-ins-name'), rrn: C.formatRrn(rrnDigits()), birth: rrnBirth(), phone: val('#f-ins-phone') },
+        minor: minorOn,
+        business: bizOn ? { active: true, name: val('#f-biz-name'), regNo: val('#f-biz-no') } : { active: false, name: '', regNo: '' },
         beneficiary: state.beneficiaryDiff ? { different: true, name: val('#f-ben-name'), relation: val('#f-ben-rel'), phone: val('#f-ben-phone') } : { different: false, name: '', relation: '', phone: '' },
-        account: { bank: val('#f-bank'), number: val('#f-acct'), holder: val('#f-holder') },
-        claim: { cause: state.cause, types: state.types.slice(), diagnosis: val('#f-diagnosis'), hospital: val('#f-hospital'), onsetDate: val('#f-onset'), text: val('#f-text') },
+        account: { bank: autoAcct ? '' : val('#f-bank'), number: autoAcct ? '' : val('#f-acct'), holder: val('#f-holder'), autoTransfer: autoAcct },
+        claim: { cause: state.cause, types: isLia ? [] : state.types.slice(), additional: $('#f-additional').checked, diagnosis: val('#f-diagnosis'), hospital: val('#f-hospital'), onsetDate: val('#f-onset'), text: val('#f-text') },
+        liability: isLia ? { active: true, insuranceType: val('#f-lia-type'), damageType: liaDamage, victimName: val('#f-lia-vname'), victimPhone: val('#f-lia-vphone'), place: val('#f-lia-place'), insuredAddress: val('#f-lia-addr'), policyNo: val('#f-lia-policy'), detail: val('#f-lia-detail'), victimConsentDoc: $('#f-lia-consent-doc').checked, compensated: $('#f-lia-paid').checked } : null,
+        agent: hasAgent ? { name: agentName, phone: agentPhone, code: agentCode, agency: val('#f-agent-agency') || '프라임에셋', contractNo: agentContract, consent: agentConsent } : null,
         docs: currentRequired().docs.map(function (d) {
           var matched = !!attachmentDocKeys()[d.key];
           return { key: d.key, label: d.label, has: !!(d.auto || matched || state.docChecked[d.key]) };
@@ -940,6 +1237,10 @@
     if (cb.checked !== on) { cb.checked = on; cb.dispatchEvent(new Event('change')); }
   }
   function fillSample() {
+    // 확장 옵션 초기화
+    ['#f-minor', '#f-biz', '#f-auto-acct', '#f-additional', '#f-lia-consent-doc', '#f-lia-paid', '#f-agent-consent'].forEach(function (id) { var el = $(id); if (el && el.checked) { el.checked = false; el.dispatchEvent(new Event('change')); } });
+    ['#f-biz-name', '#f-biz-no', '#f-lia-type', '#f-lia-vname', '#f-lia-vphone', '#f-lia-place', '#f-lia-addr', '#f-lia-policy', '#f-lia-detail'].forEach(function (id) { setVal(id, ''); });
+    $$('input[name="lia-damage"]').forEach(function (r) { r.checked = false; }); state.liabilityDamage = '';
     // 1. 보험사
     checkInsurer('db-fire', true);
     checkInsurer('hyundai-marine', true);
@@ -976,8 +1277,169 @@
   if (/[?&]demo=1(&|$)/.test(location.search)) $('#btn-sample').hidden = false;
   $('#btn-sample').addEventListener('click', fillSample);
 
+  /* ================= 고객 내역 로컬 저장 · 불러오기 (재청구 재사용) ================= */
+  function currentCustomer() {
+    var autoAcct = $('#f-auto-acct').checked;
+    var bizOn = $('#f-biz').checked;
+    var minorOn = $('#f-minor').checked;
+    var isLia = state.cause === '배상책임';
+    var liaDamage = ($('input[name="lia-damage"]:checked') || {}).value || '';
+    var includeRrn = $('#save-rrn-full').checked;
+    var dc = {};
+    Object.keys(state.docChecked).forEach(function (k) { if (state.docChecked[k]) dc[k] = true; });
+    return {
+      insured: { name: val('#f-ins-name'), birth: rrnBirth(), rrn: C.rrnForFile(rrnDigits(), includeRrn), phone: val('#f-ins-phone'), minor: minorOn },
+      business: bizOn ? { active: true, name: val('#f-biz-name'), regNo: val('#f-biz-no') } : { active: false, name: '', regNo: '' },
+      beneficiary: state.beneficiaryDiff ? { different: true, name: val('#f-ben-name'), relation: val('#f-ben-rel'), phone: val('#f-ben-phone') } : { different: false, name: '', relation: '', phone: '' },
+      account: { autoTransfer: autoAcct, bank: autoAcct ? '' : val('#f-bank'), number: autoAcct ? '' : val('#f-acct'), holder: val('#f-holder') },
+      claim: { cause: state.cause, types: isLia ? [] : state.types.slice(), additional: $('#f-additional').checked, diagnosis: val('#f-diagnosis'), hospital: val('#f-hospital'), onsetDate: val('#f-onset'), text: val('#f-text') },
+      liability: isLia ? { active: true, insuranceType: val('#f-lia-type'), damageType: liaDamage, victimName: val('#f-lia-vname'), victimPhone: val('#f-lia-vphone'), place: val('#f-lia-place'), insuredAddress: val('#f-lia-addr'), policyNo: val('#f-lia-policy'), detail: val('#f-lia-detail'), victimConsentDoc: $('#f-lia-consent-doc').checked, compensated: $('#f-lia-paid').checked } : null,
+      insurers: state.insurers.slice(),
+      insurerNames: C.namesForInsurers(state.insurers),
+      docChecked: dc,
+      agent: { name: val('#f-agent-name'), phone: val('#f-agent-phone'), code: val('#f-agent-code'), agency: val('#f-agent-agency') || '프라임에셋', contractNo: val('#f-agent-contract'), consent: $('#f-agent-consent').checked },
+      writer: { name: val('#f-writer'), relation: val('#f-relation') }
+    };
+  }
+  function historyEntry() {
+    return {
+      at: new Date().toISOString(), cause: state.cause || '', types: state.types.slice(), additional: $('#f-additional').checked,
+      diagnosis: val('#f-diagnosis'), hospital: val('#f-hospital'), onsetDate: val('#f-onset'),
+      insurers: C.namesForInsurers(state.insurers), text: val('#f-text').slice(0, 200)
+    };
+  }
+  function renderHistory() {
+    var box = $('#customer-history');
+    if (!state.history.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    var html = '<div class="hist-head">지난 청구 이력 ' + state.history.length + '건 <small style="font-weight:600;color:var(--muted)">(저장 파일에 함께 보관)</small></div><ul class="hist-list">';
+    state.history.slice().reverse().forEach(function (h) {
+      var meta = [h.cause || '-', (h.types && h.types.length) ? h.types.join('·') : '', h.additional ? '추가 청구' : ''].filter(function (x) { return !!x; }).join(' · ');
+      var parts = [h.hospital || '', h.diagnosis || ''].filter(function (x) { return !!x; }).join(' · ');
+      html += '<li><b>' + C.esc(meta) + '</b>' + (parts ? ' — ' + C.esc(parts) : '') + '<span>' + C.esc(C.isoToKst(h.at, true)) + (h.insurers && h.insurers.length ? ' · ' + C.esc(h.insurers.join(', ')) : '') + '</span></li>';
+    });
+    html += '</ul>';
+    box.innerHTML = html;
+  }
+  function downloadCustomerFile() {
+    var name = val('#f-ins-name');
+    if (!name) { toast('피보험자 이름을 먼저 입력해 주세요'); try { $('#f-ins-name').focus(); } catch (e) {} return; }
+    if (state.cause || state.types.length) state.history.push(historyEntry());
+    var file = C.buildCustomerFile(currentCustomer(), state.history);
+    C.downloadJsonFile(C.customerFileName(name), file);
+    renderHistory();
+    toast('고객 내역을 이 기기에 파일로 저장했습니다');
+  }
+  $('#btn-save-customer').addEventListener('click', downloadCustomerFile);
+  $('#save-rrn-full').addEventListener('change', function () { $('#save-rrn-warn').hidden = !this.checked; });
+
+  function applyLoadedCustomer(c) {
+    c = c || {};
+    state.insurers = (c.insurers || []).filter(function (id) { return !!C.getInsurer(id); });
+    var ins = c.insured || {};
+    setVal('#f-ins-name', ins.name || ''); setVal('#f-ins-phone', ins.phone || '');
+    var rrnD = C.digits(ins.rrn || '');
+    setVal('#f-ins-rrn1', rrnD.length >= 6 ? rrnD.slice(0, 6) : ''); setVal('#f-ins-rrn2', rrnD.length === 13 ? rrnD.slice(6) : '');
+    updateRrnHint();
+    $('#f-minor').checked = !!ins.minor; syncMinorUI();
+    var biz = c.business || {};
+    $('#f-biz').checked = !!biz.active; syncBizUI();
+    if (biz.active) { setVal('#f-biz-name', biz.name || ''); setVal('#f-biz-no', biz.regNo || ''); }
+    var ben = c.beneficiary || {};
+    var diff = !!ben.different;
+    var rr = $('input[name="ben-same"][value="' + (diff ? 'diff' : 'same') + '"]');
+    if (rr && !rr.checked) { rr.checked = true; rr.dispatchEvent(new Event('change')); }
+    if (diff) { setVal('#f-ben-name', ben.name || ''); setVal('#f-ben-rel', ben.relation || ''); setVal('#f-ben-phone', ben.phone || ''); }
+    var acct = c.account || {};
+    $('#f-auto-acct').checked = !!acct.autoTransfer; syncAutoAcctUI();
+    if (!acct.autoTransfer) { setVal('#f-bank', acct.bank || ''); setVal('#f-acct', acct.number || ''); }
+    setVal('#f-holder', acct.holder || ''); $('#f-holder-same').checked = false;
+    var cl = c.claim || {};
+    state.cause = cl.cause || '';
+    var causeEl = cl.cause ? $('input[name="cause"][value="' + cl.cause + '"]') : null;
+    if (causeEl) causeEl.checked = true;
+    applyCauseUI();
+    state.types = Array.isArray(cl.types) ? cl.types.slice() : [];
+    renderTypeChips();
+    $('#f-additional').checked = !!cl.additional;
+    setVal('#f-diagnosis', cl.diagnosis || ''); setVal('#f-hospital', cl.hospital || ''); setVal('#f-onset', cl.onsetDate || ''); setVal('#f-text', cl.text || '');
+    var lia = c.liability || {};
+    setVal('#f-lia-type', lia.insuranceType || ''); setVal('#f-lia-vname', lia.victimName || ''); setVal('#f-lia-vphone', lia.victimPhone || '');
+    setVal('#f-lia-place', lia.place || ''); setVal('#f-lia-addr', lia.insuredAddress || ''); setVal('#f-lia-policy', lia.policyNo || ''); setVal('#f-lia-detail', lia.detail || '');
+    $('#f-lia-consent-doc').checked = !!lia.victimConsentDoc; $('#f-lia-paid').checked = !!lia.compensated;
+    $$('input[name="lia-damage"]').forEach(function (r) { r.checked = (r.value === lia.damageType); });
+    state.liabilityDamage = lia.damageType || '';
+    var ag = c.agent || {};
+    setVal('#f-agent-name', ag.name || ''); setVal('#f-agent-phone', ag.phone || ''); setVal('#f-agent-code', ag.code || '');
+    setVal('#f-agent-agency', ag.agency || '프라임에셋'); setVal('#f-agent-contract', ag.contractNo || ''); $('#f-agent-consent').checked = !!ag.consent;
+    if (ag.name || ag.phone || ag.code || ag.contractNo || ag.consent) $('#sec-agent').open = true;
+    var wr = c.writer || {};
+    setVal('#f-writer', wr.name || ''); if (wr.relation) setVal('#f-relation', wr.relation);
+    state.docChecked = {};
+    if (c.docChecked) Object.keys(c.docChecked).forEach(function (k) { if (c.docChecked[k]) state.docChecked[k] = true; });
+    /* 서명·첨부·동의는 저장 파일에 없으므로 비운다 */
+    state.attachments = []; pad.clear(); state.consent = '';
+    $$('input[name="consent"]').forEach(function (r) { r.checked = false; });
+    $('#sig-canvas').closest('.sig__pad').classList.remove('is-invalid');
+    renderInsurers(); renderPicked(); renderInsFormNotice(); renderTypeChips(); renderDocs(); renderAttachments(); updateProgress();
+  }
+  function loadCustomerFromFile(file) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      try {
+        var parsed = C.parseCustomerFile(String(fr.result || ''));
+        var hasInput = !!(val('#f-ins-name') || state.attachments.length || !pad.isEmpty());
+        if (hasInput && !window.confirm('저장한 내역을 불러오면 지금 입력한 내용과 첨부·서명이 지워집니다. 계속할까요?')) return;
+        state.history = parsed.history.slice();
+        applyLoadedCustomer(parsed.customer);
+        renderHistory();
+        toast('저장한 내역을 불러왔습니다 — 서명과 첨부 서류는 새로 받아 주세요');
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+      } catch (err) {
+        toast('불러오지 못했습니다: ' + ((err && err.message) || '파일 오류'));
+      }
+    };
+    fr.onerror = function () { toast('파일을 읽지 못했습니다'); };
+    fr.readAsText(file);
+  }
+  $('#file-load-customer').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (f) loadCustomerFromFile(f);
+    e.target.value = '';
+  });
+
+  function clearAllInputs() {
+    if (!window.confirm('입력한 내용과 첨부·서명을 모두 지웁니다. 저장한 파일은 그대로 남습니다. 계속할까요?')) return;
+    $$('input, textarea, select', $('#claim-form')).forEach(function (el) {
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = false;
+      else if (el.tagName === 'SELECT') el.selectedIndex = 0;
+      else el.value = '';
+    });
+    $('#f-holder-same').checked = true;
+    $('#f-relation').value = '본인';
+    $('#f-agent-agency').value = '프라임에셋';
+    $('#f-ins-rrn2').type = 'password'; $('#rrn-eye').textContent = '보기'; $('#rrn-eye').setAttribute('aria-pressed', 'false');
+    state.insurers = []; state.beneficiaryDiff = false; state.cause = ''; state.types = []; state.docChecked = {}; state.attachments = []; state.consent = '';
+    state.minor = false; state.business = false; state.autoTransfer = false; state.liabilityDamage = ''; state.history = [];
+    state.signature = null; currentRecord = null;
+    pad.clear();
+    $('#minor-guide').hidden = true; $('#biz-fields').hidden = true; $('#auto-acct-hint').hidden = true; $('#liab-fields').hidden = true; $('#field-types').hidden = false;
+    $('#f-bank').disabled = false; $('#f-acct').disabled = false;
+    $$('#claim-form [aria-invalid="true"]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    $('#sig-canvas').closest('.sig__pad').classList.remove('is-invalid');
+    $('#cons-field').classList.remove('is-invalid');
+    $('#msg-consent').hidden = true; $('#msg-insurer').hidden = true; $('#msg-upload').hidden = true;
+    $('#ins-search').value = '';
+    $('#save-rrn-full').checked = false; $('#save-rrn-warn').hidden = true;
+    applyCauseUI(); updateRrnHint();
+    renderInsurers(); renderPicked(); renderInsFormNotice(); renderTypeChips(); renderDocs(); renderAttachments(); renderHistory(); updateProgress();
+    toast('입력값을 모두 지웠습니다');
+  }
+  $('#btn-clear-all').addEventListener('click', clearAllInputs);
+
   /* ================= 초기 렌더 ================= */
-  renderInsurers(); renderPicked(); renderInsFormNotice(); renderTypeChips(); renderDocs(); renderAttachments(); updateProgress();
+  $('#ins-search').addEventListener('input', renderInsurers);
+  applyCauseUI(); renderInsurers(); renderPicked(); renderInsFormNotice(); renderTypeChips(); renderDocs(); renderAttachments(); renderHistory(); updateProgress();
 })();
 </script>
 </body>

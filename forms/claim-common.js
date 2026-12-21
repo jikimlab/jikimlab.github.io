@@ -313,8 +313,99 @@
 
   function getInsurer(id) { return INSURER_MAP[id] || null; }
 
+  /* ---------- 보험사 옛 이름·별칭 (검색용) ----------
+     원수사 사명 변경 이력으로 옛 이름으로도 찾을 수 있게 한다. */
+  var INSURER_ALIASES = {
+    'chubb-general': ['처브', '처브손보', 'Chubb', '라이나손해보험', '라이나손보', '에이스손해보험', '에이스손보', '에이스', '에이스아메리칸화재해상보험'],
+    'samsung-fire': ['삼성화재해상보험', 'Samsung F&M'],
+    'hyundai-marine': ['현대해상화재보험'],
+    'kb-fire': ['KB', 'KB손보', 'LIG', 'LIG손해보험', 'LG화재', 'LG손해보험'],
+    'db-fire': ['DB', 'DB손보', '동부화재', '동부', '동부화재해상보험', '악사', 'AXA', 'AXA다이렉트', 'DB다이렉트'],
+    'meritz-fire': ['메리츠', '메리츠화재해상보험', '동양화재', '동양화재해상보험', '동양손보'],
+    'lotte-general': ['롯데', '롯데손보', '대한화재', '대한화재해상보험', '대한손보'],
+    'hanwha-general': ['한화', '한화손보', '제일화재', '제일손해보험', '신동아화재', '신동아손보', '캐롯', '캐롯손해보험', 'Carrot'],
+    'heungkuk-fire': ['흥국', '흥국손보', '쌍용화재', '쌍용손보', '쌍용화재해상보험'],
+    'nh-fire': ['NH', 'NH손보', '농협손보', 'NH농협손해보험'],
+    'aig-general': ['AIG', '에이아이지'],
+    'hana-insurance': ['하나', '하나손보', '더케이', '더케이손해보험', '더케이손보', 'THE-K'],
+    'samsung-life': ['삼성생명보험', 'Samsung Life'],
+    'hanwha-life': ['한화생명보험', '대한생명', 'Korea Life'],
+    'nh-life': ['NH생명', '농협생명보험', 'NH농협생명'],
+    'tongyang-life': ['동양생명보험'],
+    'metlife': ['메트라이프', 'MetLife'],
+    'db-life': ['DB생명보험', '동부생명', '동부생명보험'],
+    'miraeasset-life': ['미래에셋', 'PCA', 'PCA생명', '미래에셋대우생명'],
+    'kyobo-life': ['교보', 'Kyobo', '교보생명보험'],
+    'kb-life': ['KB라이프', 'KB생명', 'KB생명보험', '푸르덴셜', '푸르덴셜생명', 'Prudential'],
+    'kdb-life': ['KDB', '금호', '금호생명', 'KDB생명보험'],
+    'ibk-pension': ['IBK', 'IBK연금', 'IBK연금보험주식회사'],
+    'im-life': ['iM', 'iM라이프', 'DGB', 'DGB생명', '우리아비바', '우리아비바생명', '아비바', 'Aviva'],
+    'heungkuk-life': ['흥국', '흥국생명보험'],
+    'abl-life': ['ABL', '알리안츠', '알리안츠생명', 'Allianz'],
+    'lina-life': ['라이나', 'LINA', '라이나생명보험'],
+    'shinhan-life': ['신한', '신한라이프생명', '신한생명', '오렌지라이프', '오렌지', 'ING', 'ING생명'],
+    'chubb-life': ['처브라이프', '처브', 'Chubb Life', '에이스생명', '에이스생명보험'],
+    'hana-life': ['하나', '하나생명보험'],
+    'aia-life': ['AIA', '에이아이에이'],
+    'fubon-hyundai-life': ['푸본현대', '푸본', 'Fubon', '현대라이프', '현대라이프생명']
+  };
+
+  /* 이 목록(32개 원수사)에 없는 옛 이름 → 검색 시 안내문만 표시 */
+  var ALIAS_NOTICES = [
+    { keys: ['그린', '그린손해보험', '그린화재', '그린화재해상보험', 'MG', 'MG손보', 'MG손해보험', '예별손보', '예별손해보험'],
+      title: '그린손해보험 · MG손해보험 → 예별손해보험',
+      text: '그린손해보험은 2013년 MG손해보험으로, 이후 예별손해보험으로 사명이 바뀌었습니다. 이 화면의 32개 원수사 청구서 목록에는 없으니 해당 보험사(또는 사고 접수 콜센터)에 청구 방법을 먼저 확인해 주세요.' }
+  ];
+
+  function normSearch(s) { return String(s == null ? '' : s).toLowerCase().replace(/[\s()\-_·.,/]/g, ''); }
+  function insurerAliasHit(ins, q) {
+    var qn = normSearch(q);
+    if (!qn || qn.length < 2) return '';
+    var arr = INSURER_ALIASES[ins.id] || [];
+    for (var i = 0; i < arr.length; i++) {
+      var a = normSearch(arr[i]);
+      if (a && a.length >= 2 && (a === qn || a.indexOf(qn) >= 0 || qn.indexOf(a) >= 0)) return arr[i];
+    }
+    return '';
+  }
+  function searchInsurers(query, kind) {
+    var qn = normSearch(query);
+    var list = [];
+    INSURERS.forEach(function (ins) {
+      if (kind && ins.kind !== kind) return;
+      if (!qn) { list.push({ ins: ins, alias: '' }); return; }
+      if (normSearch(ins.name).indexOf(qn) >= 0 || normSearch(ins.id).indexOf(qn) >= 0) { list.push({ ins: ins, alias: '' }); return; }
+      var hit = insurerAliasHit(ins, query);
+      if (hit) list.push({ ins: ins, alias: hit });
+    });
+    var notices = [];
+    if (qn && qn.length >= 2) {
+      ALIAS_NOTICES.forEach(function (n) {
+        for (var i = 0; i < n.keys.length; i++) {
+          var k = normSearch(n.keys[i]);
+          if (k && k.length >= 2 && (k === qn || k.indexOf(qn) >= 0 || qn.indexOf(k) >= 0)) { notices.push(n); break; }
+        }
+      });
+    }
+    return { list: list, notices: notices };
+  }
+
+  /* ---------- 팩스 상태 배지 ----------
+     fax.status : official(공식 확인) / changed(변경) / mobile(모바일 청구) / verify(미확인·고정 번호 없음) */
+  function faxBadge(ins) {
+    var f = (ins && ins.fax) || {};
+    if (f.status === 'official') return { key: 'ok', label: '확인', sub: '', desc: '보험사 공식 안내·공식 청구서에서 확인한 번호' };
+    if (f.status === 'changed') return { key: 'changed', label: '변경', sub: '', desc: '예전 번호에서 바뀌었거나 없어진 번호' };
+    if (f.status === 'mobile') return { key: 'verify', label: '모바일 청구', sub: '', desc: '모바일·앱 접수 안내' };
+    var note = String(f.note || '');
+    if (/가상\s*FAX|가상FAX|가상팩스|가상\s*팩스|웹팩스/i.test(note)) return { key: 'verify', label: '미확인', sub: '가상팩스 발급', desc: '고정 번호 없음 · 콜센터·앱에서 건별 가상팩스 번호 발급' };
+    if (/모바일/i.test(note)) return { key: 'verify', label: '미확인', sub: '모바일 청구 안내', desc: '고정 번호 없음 · 모바일·FAX 접수 안내' };
+    if (/LP\s*\/\s*FP|LP\/FP/.test(note)) return { key: 'verify', label: '미확인', sub: 'LP/FP 안내', desc: '고정 번호 없음 · 결과 안내(LP/FP)' };
+    return { key: 'verify', label: '미확인', sub: '', desc: '공식 안내에 고정 팩스번호 없음 — 전송 전 콜센터 확인' };
+  }
+
   /* ---------- 청구 구분 ---------- */
-  var CAUSES = ['질병', '상해'];
+  var CAUSES = ['질병', '상해', '배상책임'];
   var CLAIM_TYPES = [
     { key: '통원', label: '통원', hint: '외래·약국' },
     { key: '입원', label: '입원', hint: '입원치료' },
@@ -335,6 +426,8 @@
     { key: '신분증', label: '신분증 사본', kw: ['신분증'] },
     { key: '통장사본', label: '통장 사본', kw: ['통장'] },
     { key: '사고입증', label: '사고 입증서류', kw: ['사고'] },
+    { key: '피해자동의서', label: '피해자 동의서', kw: ['피해자동의서', '동의서'] },
+    { key: '견적서', label: '견적서·합의서', kw: ['견적', '합의'] },
     { key: '기타', label: '기타 서류', kw: [] },
     { key: '', label: '자동(파일명으로 찾기)', kw: [] }
   ];
@@ -350,6 +443,18 @@
     }
     add('청구서', '보험금 청구서', '이 화면의 작성·서명으로 갈음합니다', true);
     add('신분증', '청구인(수익자) 신분증 사본', '앞면 촬영·스캔');
+    if (cause === '배상책임') {
+      add('사고입증', '사고 입증서류', '사고사실확인서·현장 사진·견적서 등');
+      add('피해자동의서', '피해자 동의서', '피해자 본인이 직접 서명 (대리 서명 불가)');
+      add('견적서', '피해 보상 증빙', '견적서·영수증·합의서(배상 완료 시) 등');
+      add('통장사본', '수익자 통장 사본(계좌 정보)', '이 화면의 입금 계좌 정보로 갈음 — 다른 사람 계좌면 위임장·인감증명서 필요', true);
+      var liaNotes = [];
+      (insurerIds || []).forEach(function (id) {
+        var lins = getInsurer(id); if (!lins) return;
+        liaNotes.push(lins.name + ': 배상책임 청구는 보험 종류(영업·음식물·시설·일상생활·누수 등)와 피해 증빙을 보험사 기준으로 확인하세요.');
+      });
+      return { docs: list, notes: liaNotes };
+    }
     add('영수증', '진료비 계산서·영수증', '병원·약국 표준영수증 (카드 전표·납입확인서 불가)');
     add('세부내역서', '진료비 세부내역서', '비급여 항목 확인용 (영수증과 별도 발급)');
     if (cause === '질병') add('처방전', '처방전 (질병분류코드 기재)', '3만원 초과 통원 시 · 코드가 없으면 진료확인서·소견서');
@@ -602,6 +707,447 @@
     });
   }
 
+  /* ---------- 고객 내역 로컬 파일 (JSON 저장·불러오기 — 100% 이 브라우저 안에서만) ---------- */
+  var CUSTOMER_FILE_SCHEMA = 'jikim-claim-customer-v1';
+  var CUSTOMER_FILE_NOTICE = '입력값과 저장 파일은 이 기기에만 남습니다. 서버로 보내지 않습니다.';
+  function buildCustomerFile(customer, history) {
+    return {
+      schema: CUSTOMER_FILE_SCHEMA,
+      savedAt: new Date().toISOString(),
+      app: '지킴컨설팅 보험금 청구 도우미',
+      notice: CUSTOMER_FILE_NOTICE,
+      customer: customer || {},
+      history: Array.isArray(history) ? history.slice() : []
+    };
+  }
+  function parseCustomerFile(input) {
+    var obj = (typeof input === 'string') ? JSON.parse(input) : input;
+    if (!obj || typeof obj !== 'object') throw new Error('파일 형식이 올바르지 않습니다.');
+    if (obj.schema !== CUSTOMER_FILE_SCHEMA || !obj.customer || typeof obj.customer !== 'object') {
+      throw new Error('지킴컨설팅 고객 내역 파일(JSON)이 아닙니다.');
+    }
+    return { customer: obj.customer, history: Array.isArray(obj.history) ? obj.history : [], savedAt: obj.savedAt || '' };
+  }
+  function safeFileText(s) { return String(s || '').replace(/[\\/:*?"<>|\s]+/g, '_'); }
+  function customerFileName(name) {
+    var d = new Date();
+    var ds = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+    return '지킴컨설팅_고객내역_' + safeFileText(name || '고객') + '_' + ds + '.json';
+  }
+  function downloadJsonFile(filename, obj) {
+    var blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { try { a.remove(); URL.revokeObjectURL(url); } catch (e) {} }, 5000);
+  }
+  /* 주민등록번호를 저장 파일용으로 정리 — 기본은 뒷자리 제외(앞 6자리 + *******) */
+  function rrnForFile(v, includeFull) {
+    var d = digits(v);
+    if (d.length !== 13) return '';
+    return includeFull ? (d.slice(0, 6) + '-' + d.slice(6)) : (d.slice(0, 6) + '-*******');
+  }
+
+  /* ---------- 첨부 사진 보정 (흑백 선명화 · 90° 회전 · 자동/수동 테두리 자르기 · 기울기 보정) ----------
+     외부 서버 전송 없이 브라우저 Canvas API만으로 처리한다. 자동 감지 실패 시 원본을 유지한다. */
+  function openImageFixer(opts, onApply) {
+    opts = opts || {};
+    var origSrc = opts.origDataUrl || opts.dataUrl || '';
+    if (!origSrc) { if (typeof opts.onError === 'function') opts.onError(new Error('보정할 이미지가 없습니다.')); return; }
+    var prevModal = document.getElementById('imgfix-modal');
+    if (prevModal && prevModal.parentNode) prevModal.parentNode.removeChild(prevModal);
+
+    var wrap = document.createElement('div');
+    wrap.className = 'modal imgfix';
+    wrap.id = 'imgfix-modal';
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-modal', 'true');
+    wrap.setAttribute('aria-labelledby', 'imgfix-title');
+    wrap.innerHTML =
+      '<div class="modal__back" data-imgfix-close></div>' +
+      '<div class="modal__win imgfix__win">' +
+        '<div class="modal__head"><span class="modal__title" id="imgfix-title">서류 사진 보정' + (opts.name ? ' — ' + esc(opts.name) : '') + '</span>' +
+          '<button type="button" class="modal__x" data-imgfix-close aria-label="닫기">✕</button></div>' +
+        '<div class="modal__body imgfix__body">' +
+          '<div class="imgfix__stage"><canvas class="imgfix__canvas" id="imgfix-canvas" aria-label="사진 보정 영역"></canvas></div>' +
+          '<div class="imgfix__tools">' +
+            '<button type="button" class="btn btn--ghost btn--sm" data-fix="rot-ccw">↺ 왼쪽 90°</button>' +
+            '<button type="button" class="btn btn--ghost btn--sm" data-fix="rot-cw">↻ 오른쪽 90°</button>' +
+            '<button type="button" class="btn btn--green-soft btn--sm" data-fix="auto">자동 보정 (여백 자르기 · 기울기)</button>' +
+            '<label class="inline-check imgfix__gray"><input type="checkbox" id="imgfix-gray"> 흑백 선명화</label>' +
+            '<button type="button" class="btn btn--ghost btn--sm" data-fix="compare" aria-pressed="false">원본 비교</button>' +
+            '<button type="button" class="btn btn--ghost btn--sm" data-fix="reset">원본 복원</button>' +
+          '</div>' +
+          '<p class="imgfix__msg" id="imgfix-msg" role="status">네 모서리를 끌어 자르는 영역을 직접 조정할 수 있습니다. (영역 밖을 드래그하면 새로 그립니다)</p>' +
+        '</div>' +
+        '<div class="modal__foot imgfix__foot">' +
+          '<span class="imgfix__hint">이 화면 안에서만 처리합니다 · 서버로 보내지 않습니다</span>' +
+          '<span class="imgfix__acts"><button type="button" class="btn btn--ghost btn--sm" data-imgfix-close>취소</button>' +
+          '<button type="button" class="btn btn--primary btn--sm" id="imgfix-apply">보정 적용</button></span>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(wrap);
+    document.body.style.overflow = 'hidden';
+
+    var cv = wrap.querySelector('#imgfix-canvas');
+    var vctx = cv.getContext('2d');
+    var msgEl = wrap.querySelector('#imgfix-msg');
+    var grayBox = wrap.querySelector('#imgfix-gray');
+    var compareBtn = wrap.querySelector('[data-fix="compare"]');
+    var stageEl = wrap.querySelector('.imgfix__stage');
+
+    var origImg = null, origCanvas = null, base = null, grayCanvas = null, grayVersion = -1;
+    var baseVersion = 0, changedByRotate = false, gray = false, compare = false;
+    var viewW = 300, viewH = 300, viewScale = 1;
+    var crop = { x: 0, y: 0, w: 1, h: 1 };
+    var drag = null;
+    var closed = false;
+
+    function setMsg(t) { if (msgEl) msgEl.textContent = t; }
+    function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+    function fullCrop() { return { x: 0, y: 0, w: base.width, h: base.height }; }
+    function isFullCrop() { return crop.x < 0.5 && crop.y < 0.5 && Math.abs(crop.w - base.width) < 1 && Math.abs(crop.h - base.height) < 1; }
+
+    function makeCanvas(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, w); c.height = Math.max(1, h); return c; }
+
+    function rotateCanvas(src, deg) {
+      var rad = deg * Math.PI / 180, c = Math.cos(rad), s = Math.sin(rad);
+      var w = src.width, h = src.height;
+      var nw = Math.ceil(Math.abs(w * c) + Math.abs(h * s));
+      var nh = Math.ceil(Math.abs(w * s) + Math.abs(h * c));
+      var out = makeCanvas(nw, nh);
+      var ctx = out.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, nw, nh);
+      ctx.translate(nw / 2, nh / 2); ctx.rotate(rad);
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(src, -w / 2, -h / 2);
+      return out;
+    }
+
+    function grayFilter(src) {
+      var out = makeCanvas(src.width, src.height);
+      var ctx = out.getContext('2d'); ctx.drawImage(src, 0, 0);
+      var id = ctx.getImageData(0, 0, out.width, out.height), d = id.data;
+      var contrast = 1.6, brightness = 16;
+      for (var i = 0; i < d.length; i += 4) {
+        var l = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        var o = (l - 128) * contrast + 128 + brightness;
+        if (o > 230) o = 255; else if (o < 0) o = 0;
+        d[i] = d[i + 1] = d[i + 2] = o;
+      }
+      ctx.putImageData(id, 0, 0);
+      return out;
+    }
+
+    function displayBase() {
+      if (!gray) return base;
+      if (grayVersion !== baseVersion || !grayCanvas) { grayCanvas = grayFilter(base); grayVersion = baseVersion; }
+      return grayCanvas;
+    }
+
+    function fitPreview() {
+      var availW = Math.max(200, Math.min((stageEl.clientWidth || 560) - 16, 660));
+      var availH = Math.max(220, Math.min(window.innerHeight * 0.56, 560));
+      var s = Math.min(availW / base.width, availH / base.height, 1);
+      if (!isFinite(s) || s <= 0) s = 1;
+      viewW = Math.max(120, Math.round(base.width * s));
+      viewH = Math.max(120, Math.round(base.height * s));
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(viewW * dpr); cv.height = Math.round(viewH * dpr);
+      cv.style.width = viewW + 'px'; cv.style.height = viewH + 'px';
+      vctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      viewScale = viewW / base.width;
+      render();
+    }
+
+    function render() {
+      vctx.clearRect(0, 0, viewW, viewH);
+      if (compare) {
+        var os = Math.min(viewW / origImg.naturalWidth, viewH / origImg.naturalHeight);
+        var ow = origImg.naturalWidth * os, oh = origImg.naturalHeight * os;
+        vctx.fillStyle = '#101b17'; vctx.fillRect(0, 0, viewW, viewH);
+        vctx.drawImage(origImg, (viewW - ow) / 2, (viewH - oh) / 2, ow, oh);
+        return;
+      }
+      vctx.drawImage(displayBase(), 0, 0, base.width, base.height, 0, 0, viewW, viewH);
+      var cx = crop.x * viewScale, cy = crop.y * viewScale, cw = Math.max(1, crop.w * viewScale), ch = Math.max(1, crop.h * viewScale);
+      vctx.save();
+      vctx.fillStyle = 'rgba(13,43,35,.55)';
+      vctx.fillRect(0, 0, viewW, cy);
+      vctx.fillRect(0, cy + ch, viewW, Math.max(0, viewH - cy - ch));
+      vctx.fillRect(0, cy, cx, ch);
+      vctx.fillRect(cx + cw, cy, Math.max(0, viewW - cx - cw), ch);
+      vctx.restore();
+      vctx.strokeStyle = '#D4AA4F'; vctx.lineWidth = 2;
+      vctx.strokeRect(cx + 0.5, cy + 0.5, Math.max(1, cw - 1), Math.max(1, ch - 1));
+      vctx.strokeStyle = 'rgba(255,255,255,.45)'; vctx.lineWidth = 1;
+      for (var k = 1; k <= 2; k++) {
+        vctx.beginPath(); vctx.moveTo(cx + cw * k / 3, cy); vctx.lineTo(cx + cw * k / 3, cy + ch); vctx.stroke();
+        vctx.beginPath(); vctx.moveTo(cx, cy + ch * k / 3); vctx.lineTo(cx + cw, cy + ch * k / 3); vctx.stroke();
+      }
+      var cs = [[cx, cy], [cx + cw, cy], [cx + cw, cy + ch], [cx, cy + ch]];
+      for (var i = 0; i < cs.length; i++) {
+        vctx.fillStyle = '#ffffff'; vctx.strokeStyle = '#1E4D40'; vctx.lineWidth = 2;
+        vctx.beginPath(); vctx.rect(cs[i][0] - 7, cs[i][1] - 7, 14, 14); vctx.fill(); vctx.stroke();
+      }
+    }
+
+    function evPoint(e) {
+      var r = cv.getBoundingClientRect();
+      var sx = viewW / (r.width || viewW), sy = viewH / (r.height || viewH);
+      return { x: (e.clientX - r.left) * sx, y: (e.clientY - r.top) * sy };
+    }
+
+    cv.addEventListener('pointerdown', function (e) {
+      if (compare) return;
+      e.preventDefault();
+      try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+      var p = evPoint(e);
+      var bx = clamp(p.x / viewScale, 0, base.width), by = clamp(p.y / viewScale, 0, base.height);
+      var corners = [[crop.x, crop.y], [crop.x + crop.w, crop.y], [crop.x + crop.w, crop.y + crop.h], [crop.x, crop.y + crop.h]];
+      var tol = 26 / viewScale;
+      for (var i = 0; i < 4; i++) {
+        if (Math.abs(bx - corners[i][0]) <= tol && Math.abs(by - corners[i][1]) <= tol) {
+          drag = { mode: 'resize', corner: i, sx: bx, sy: by, c0: { x: crop.x, y: crop.y, w: crop.w, h: crop.h } }; return;
+        }
+      }
+      if (bx > crop.x && bx < crop.x + crop.w && by > crop.y && by < crop.y + crop.h) {
+        drag = { mode: 'move', sx: bx, sy: by, c0: { x: crop.x, y: crop.y, w: crop.w, h: crop.h } }; return;
+      }
+      drag = { mode: 'new', sx: bx, sy: by };
+      crop = { x: bx, y: by, w: 1, h: 1 };
+      render();
+    });
+    cv.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      e.preventDefault();
+      var p = evPoint(e);
+      var bx = clamp(p.x / viewScale, 0, base.width), by = clamp(p.y / viewScale, 0, base.height);
+      var minS = Math.max(24, Math.min(base.width, base.height) * 0.08);
+      var c0 = drag.c0;
+      if (drag.mode === 'move') {
+        crop = { x: clamp(c0.x + (bx - drag.sx), 0, Math.max(0, base.width - c0.w)), y: clamp(c0.y + (by - drag.sy), 0, Math.max(0, base.height - c0.h)), w: c0.w, h: c0.h };
+      } else if (drag.mode === 'resize') {
+        var x1 = c0.x, y1 = c0.y, x2 = c0.x + c0.w, y2 = c0.y + c0.h, co = drag.corner;
+        if (co === 0) { x1 = bx; y1 = by; } else if (co === 1) { x2 = bx; y1 = by; } else if (co === 2) { x2 = bx; y2 = by; } else { x1 = bx; y2 = by; }
+        x1 = clamp(x1, 0, base.width); x2 = clamp(x2, 0, base.width); y1 = clamp(y1, 0, base.height); y2 = clamp(y2, 0, base.height);
+        if (x2 - x1 < minS) { if (co === 0 || co === 3) x1 = Math.max(0, x2 - minS); else x2 = Math.min(base.width, x1 + minS); }
+        if (y2 - y1 < minS) { if (co === 0 || co === 1) y1 = Math.max(0, y2 - minS); else y2 = Math.min(base.height, y1 + minS); }
+        crop = { x: x1, y: y1, w: Math.max(1, x2 - x1), h: Math.max(1, y2 - y1) };
+      } else if (drag.mode === 'new') {
+        var nx = Math.min(drag.sx, bx), ny = Math.min(drag.sy, by);
+        var nw = Math.max(minS, Math.abs(bx - drag.sx)), nh = Math.max(minS, Math.abs(by - drag.sy));
+        nw = Math.min(nw, base.width - nx); nh = Math.min(nh, base.height - ny);
+        crop = { x: nx, y: ny, w: nw, h: nh };
+      }
+      render();
+    });
+    function endDrag() { drag = null; }
+    cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+
+    /* ---------- 자동 보정: 기울기 추정 + 여백 자르기 (실패하면 원본 유지) ---------- */
+    function lumOf(cv2, maxW) {
+      var s = Math.min(1, maxW / cv2.width);
+      var w = Math.max(8, Math.round(cv2.width * s)), h = Math.max(8, Math.round(cv2.height * s));
+      var an = makeCanvas(w, h);
+      var ax = an.getContext('2d'); ax.drawImage(cv2, 0, 0, cv2.width, cv2.height, 0, 0, w, h);
+      var d = ax.getImageData(0, 0, w, h).data;
+      var lum = new Uint8Array(w * h);
+      for (var i = 0; i < w * h; i++) lum[i] = Math.round(0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2]);
+      return { w: w, h: h, lum: lum, scale: w / cv2.width };
+    }
+    function bgLum(a) {
+      var n = Math.max(3, Math.round(Math.min(a.w, a.h) * 0.05));
+      var arr = [], xs = [0, a.w - n], ys = [0, a.h - n];
+      for (var yi = 0; yi < 2; yi++) for (var xi = 0; xi < 2; xi++) {
+        var sum = 0, cnt = 0;
+        for (var y = ys[yi]; y < ys[yi] + n; y++) for (var x = xs[xi]; x < xs[xi] + n; x++) { sum += a.lum[y * a.w + x]; cnt++; }
+        arr.push(sum / Math.max(1, cnt));
+      }
+      arr.sort(function (p, q) { return p - q; });
+      return (arr[1] + arr[2]) / 2;
+    }
+    function estimateSkew(pts, w, h) {
+      var cx = w / 2, cy = h / 2;
+      var step = Math.max(1, Math.ceil(pts.length / 9000));
+      var sample = [];
+      for (var i = 0; i < pts.length; i += step) sample.push(pts[i]);
+      function score(deg) {
+        var rad = deg * Math.PI / 180, c = Math.cos(rad), s = Math.sin(rad);
+        var bins = new Float64Array(h + 16);
+        for (var k = 0; k < sample.length; k++) {
+          var dx = sample[k][0] - cx, dy = sample[k][1] - cy;
+          var yy = Math.round(dx * s + dy * c) + (h >> 1) + 8;
+          if (yy >= 0 && yy < bins.length) bins[yy]++;
+        }
+        var sc = 0;
+        for (var b = 0; b < bins.length; b++) sc += bins[b] * bins[b];
+        return sc;
+      }
+      var s0 = score(0), best = 0, bestS = s0;
+      for (var d = -8; d <= 8; d++) { var sc = score(d); if (sc > bestS) { bestS = sc; best = d; } }
+      var lo = best - 1, hi = best + 1;
+      for (var f = lo; f <= hi + 0.001; f += 0.25) { var scf = score(f); if (scf > bestS) { bestS = scf; best = f; } }
+      if (Math.abs(best) < 0.5 || bestS <= s0 * 1.02) return 0;
+      return Math.round(best * 10) / 10;
+    }
+    function detectCropBox(a) {
+      var bg = bgLum(a);
+      var thr = 32;
+      var rowCnt = new Int32Array(a.h), colCnt = new Int32Array(a.w);
+      for (var y = 0; y < a.h; y++) {
+        var off = y * a.w;
+        for (var x = 0; x < a.w; x++) {
+          if (Math.abs(a.lum[off + x] - bg) > thr) { rowCnt[y]++; colCnt[x]++; }
+        }
+      }
+      var rowMin = a.w * 0.012, colMin = a.h * 0.012;
+      var y1 = -1, y2 = -1, x1 = -1, x2 = -1;
+      for (var r = 0; r < a.h; r++) if (rowCnt[r] > rowMin) { if (y1 < 0) y1 = r; y2 = r; }
+      for (var c = 0; c < a.w; c++) if (colCnt[c] > colMin) { if (x1 < 0) x1 = c; x2 = c; }
+      if (y1 < 0 || x1 < 0) return null;
+      var padX = Math.round(a.w * 0.022), padY = Math.round(a.h * 0.022);
+      x1 = Math.max(0, x1 - padX); x2 = Math.min(a.w - 1, x2 + padX);
+      y1 = Math.max(0, y1 - padY); y2 = Math.min(a.h - 1, y2 + padY);
+      var bx = x1 / a.scale, by = y1 / a.scale, bw = (x2 - x1 + 1) / a.scale, bh = (y2 - y1 + 1) / a.scale;
+      var fullArea = base.width * base.height;
+      var ratio = (bw * bh) / Math.max(1, fullArea);
+      if (ratio < 0.18 || ratio > 0.985 || bw < base.width * 0.14 || bh < base.height * 0.14) return null;
+      return { x: clamp(bx, 0, base.width - 1), y: clamp(by, 0, base.height - 1), w: Math.min(base.width - bx, bw), h: Math.min(base.height - by, bh) };
+    }
+    function autoFix() {
+      try {
+        var a0 = lumOf(base, 380);
+        var bg = bgLum(a0);
+        var pts = [];
+        for (var y = 2; y < a0.h - 2; y += 2) {
+          var off = y * a0.w;
+          for (var x = 2; x < a0.w - 2; x += 2) { if (a0.lum[off + x] < bg - 38) pts.push([x, y]); }
+        }
+        if (pts.length < 40) { setMsg('자동 여백 감지에 실패해 원본을 유지합니다 — 네 모서리를 직접 조정해 주세요.'); return; }
+        var skew = estimateSkew(pts, a0.w, a0.h);
+        var rotNote = '';
+        if (Math.abs(skew) >= 0.5) {
+          base = rotateCanvas(base, skew);
+          baseVersion++; changedByRotate = true; grayCanvas = null;
+          rotNote = '기울기 ' + Math.abs(skew).toFixed(1) + '° 보정';
+        }
+        var a1 = lumOf(base, 380);
+        var box = detectCropBox(a1);
+        if (box) {
+          crop = box;
+          setMsg('자동 보정: ' + (rotNote ? rotNote + ' · ' : '') + '여백을 잘라냈습니다. 필요하면 네 모서리를 직접 조정하세요.');
+        } else {
+          crop = fullCrop();
+          setMsg((rotNote ? rotNote + ' · ' : '') + '자동 여백 감지가 불확실해 자르지 않았습니다. 네 모서리를 직접 조정해 주세요.');
+        }
+        fitPreview();
+      } catch (err) {
+        try { crop = fullCrop(); } catch (e2) {}
+        setMsg('자동 보정을 하지 못해 원본을 그대로 두었습니다 — 네 모서리를 직접 조정해 주세요.');
+        try { fitPreview(); } catch (e3) {}
+      }
+    }
+
+    function rebuildBaseFromOrig() {
+      base = makeCanvas(origCanvas.width, origCanvas.height);
+      base.getContext('2d').drawImage(origCanvas, 0, 0);
+      baseVersion++; changedByRotate = false; grayCanvas = null;
+      crop = fullCrop();
+    }
+
+    function apply() {
+      try {
+        var cw = Math.max(1, Math.round(crop.w)), ch = Math.max(1, Math.round(crop.h));
+        var scale = Math.min(1, MAX_WIDTH / cw, MAX_EDGE / ch);
+        var ow = Math.max(1, Math.round(cw * scale)), oh = Math.max(1, Math.round(ch * scale));
+        var out = makeCanvas(ow, oh);
+        var octx = out.getContext('2d');
+        octx.fillStyle = '#ffffff'; octx.fillRect(0, 0, ow, oh);
+        octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high';
+        octx.drawImage(base, crop.x, crop.y, crop.w, crop.h, 0, 0, ow, oh);
+        if (gray) {
+          var id = octx.getImageData(0, 0, ow, oh), d = id.data, contrast = 1.6, brightness = 16;
+          for (var i = 0; i < d.length; i += 4) {
+            var l = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+            var o = (l - 128) * contrast + 128 + brightness;
+            if (o > 230) o = 255; else if (o < 0) o = 0;
+            d[i] = d[i + 1] = d[i + 2] = o;
+          }
+          octx.putImageData(id, 0, 0);
+        }
+        var durl = out.toDataURL('image/jpeg', 0.82);
+        var edited = !isFullCrop() || gray || changedByRotate;
+        var result = { dataUrl: durl, bytes: dataURLBytes(durl), width: ow, height: oh, edited: edited, changedByRotate: changedByRotate, gray: gray, cropped: !isFullCrop() };
+        close();
+        if (typeof onApply === 'function') onApply(result);
+      } catch (err) {
+        setMsg('보정을 적용하지 못했습니다: ' + ((err && err.message) || err));
+      }
+    }
+
+    function onToolClick(e) {
+      var b = e.target.closest ? e.target.closest('[data-fix]') : null;
+      if (!b) return;
+      var act = b.getAttribute('data-fix');
+      if (act === 'rot-ccw' || act === 'rot-cw') {
+        base = rotateCanvas(base, act === 'rot-cw' ? 90 : -90);
+        baseVersion++; changedByRotate = true; grayCanvas = null; crop = fullCrop(); compare = false;
+        compareBtn.setAttribute('aria-pressed', 'false'); compareBtn.textContent = '원본 비교';
+        setMsg('90° 회전했습니다. 자동 보정을 누르면 여백을 다시 자동으로 잘라냅니다.');
+        fitPreview();
+      } else if (act === 'auto') { autoFix(); }
+      else if (act === 'compare') {
+        compare = !compare;
+        b.setAttribute('aria-pressed', compare ? 'true' : 'false');
+        b.textContent = compare ? '보정 화면으로' : '원본 비교';
+        setMsg(compare ? '보정 전 원본 이미지입니다.' : '보정 화면입니다. 네 모서리를 끌어 자르는 영역을 직접 조정할 수 있습니다.');
+        render();
+      } else if (act === 'reset') {
+        rebuildBaseFromOrig(); gray = false; grayBox.checked = false; compare = false;
+        compareBtn.setAttribute('aria-pressed', 'false'); compareBtn.textContent = '원본 비교';
+        setMsg('원본으로 되돌렸습니다.');
+        fitPreview();
+      }
+    }
+    wrap.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-fix]') : null;
+      if (b) { onToolClick(e); return; }
+      if (e.target.closest && e.target.closest('[data-imgfix-close]')) close();
+    });
+    grayBox.addEventListener('change', function () { gray = !!grayBox.checked; render(); });
+    wrap.querySelector('#imgfix-apply').addEventListener('click', apply);
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    function onResize() { if (!closed) fitPreview(); }
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+
+    function close() {
+      if (closed) return;
+      closed = true;
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+      var anyOpen = false;
+      var mods = document.querySelectorAll('.modal');
+      for (var i = 0; i < mods.length; i++) { if (mods[i] !== wrap && !mods[i].hidden) anyOpen = true; }
+      if (!anyOpen) document.body.style.overflow = '';
+    }
+
+    loadImage(origSrc).then(function (img) {
+      if (closed) return;
+      origImg = img;
+      origCanvas = makeCanvas(img.naturalWidth || img.width, img.naturalHeight || img.height);
+      origCanvas.getContext('2d').drawImage(img, 0, 0);
+      rebuildBaseFromOrig();
+      fitPreview();
+      if (opts.edited) setMsg('이미 보정된 사진입니다. “원본 복원”을 누르면 처음 받은 원본으로 되돌립니다.');
+    }).catch(function (err) {
+      setMsg('이미지를 불러오지 못했습니다: ' + ((err && err.message) || err));
+    });
+  }
+
   /* ---------- 시안용 목업 의료서류 이미지 생성 (캔버스) ---------- */
   function wrapCtx(ctx, text, x, y, maxW, lh) {
     var words = String(text).split(' ');
@@ -755,11 +1301,15 @@
       insurers: ['db-fire', 'hyundai-marine'],
       insured: { name: '박서연', rrn: '940312-2123456', birth: '1994-03-12', phone: '010-2741-8830' },
       beneficiary: { different: false, name: '', relation: '', phone: '' },
-      account: { bank: 'KB국민은행', number: '012-24-8830-441', holder: '박서연' },
-      claim: { cause: '질병', types: ['통원', '실손'], diagnosis: '급성 기관지염 (J20.9)', hospital: '구미연세내과의원 내과', onsetDate: '2026-12-15', text: '3일 전부터 기침·발열·인후통으로 내원하여 진찰 및 흉부 방사선, 혈액검사 후 처방 조제함.' },
+      account: { bank: 'KB국민은행', number: '012-24-8830-441', holder: '박서연', autoTransfer: false },
+      business: { active: false, name: '', regNo: '' },
+      minor: false,
+      liability: null,
+      claim: { cause: '질병', types: ['통원', '실손'], additional: false, diagnosis: '급성 기관지염 (J20.9)', hospital: '구미연세내과의원 내과', onsetDate: '2026-12-15', text: '3일 전부터 기침·발열·인후통으로 내원하여 진찰 및 흉부 방사선, 혈액검사 후 처방 조제함.' },
       consent: { agreed: true, at: isoAgo(1, 10, 41) },
       signature: { dataUrl: sig1, at: isoAgo(1, 10, 42) },
       writer: { name: '박서연', relation: '본인' },
+      agent: { name: '김지아', phone: '010-0000-0000', code: '000000', agency: '프라임에셋', contractNo: 'DR-0000', consent: true },
       attachments: [
         attachDemo('진료비_영수증.jpg', '영수증', generateDocImage('receipt', { name: '박서연', diagnosis: '급성 기관지염 (J20.9)', date: '2026-12-15' })),
         attachDemo('진료비_세부내역서.jpg', '세부내역서', generateDocImage('detail', { name: '박서연', diagnosis: '급성 기관지염 (J20.9)', date: '2026-12-15' })),
@@ -772,11 +1322,15 @@
       insurers: ['samsung-fire'],
       insured: { name: '이도현', rrn: '170821-3123456', birth: '2017-08-21', phone: '010-2195-9541' },
       beneficiary: { different: false, name: '', relation: '', phone: '' },
-      account: { bank: 'NH농협은행', number: '302-1188-4421-31', holder: '김지아' },
-      claim: { cause: '상해', types: ['입원', '수술', '실손'], diagnosis: '우측 원위 요골 골절 (S52.5)', hospital: '구미차병원 정형외과', onsetDate: '2026-12-17', text: '2026-12-17 저녁 거실에서 넘어져 오른쪽 손목 통증·부종으로 응급실 내원. 우측 원위 요골 골절 진단 후 12-18 수술(관혈적 정복 및 금속판 고정술), 12-20 퇴원.' },
+      account: { bank: 'NH농협은행', number: '302-1188-4421-31', holder: '김지아', autoTransfer: false },
+      business: { active: false, name: '', regNo: '' },
+      minor: true,
+      liability: null,
+      claim: { cause: '상해', types: ['입원', '수술', '실손'], additional: false, diagnosis: '우측 원위 요골 골절 (S52.5)', hospital: '구미차병원 정형외과', onsetDate: '2026-12-17', text: '2026-12-17 저녁 거실에서 넘어져 오른쪽 손목 통증·부종으로 응급실 내원. 우측 원위 요골 골절 진단 후 12-18 수술(관혈적 정복 및 금속판 고정술), 12-20 퇴원.' },
       consent: { agreed: true, at: isoAgo(0, 9, 17) },
       signature: { dataUrl: sig2, at: isoAgo(0, 9, 18) },
       writer: { name: '김지아', relation: '모(법정대리인)' },
+      agent: null,
       attachments: [
         attachDemo('진단서.jpg', '진단서', generateDocImage('certificate', { name: '이도현', diagnosis: '우측 원위 요골 골절 (S52.5)', date: '2026-12-20', hospital: '구미차병원' })),
         attachDemo('입퇴원확인서.jpg', '입퇴원확인서', generateDocImage('opnote', { name: '이도현', diagnosis: '우측 원위 요골 골절 (S52.5)', date: '2026-12-20', hospital: '구미차병원' })),
@@ -824,6 +1378,8 @@
     APPS_SCRIPT_URL: APPS_SCRIPT_URL, CLAIM_PASS: CLAIM_PASS,
     submitClaimRemote: submitClaimRemote, fetchRemoteClaims: fetchRemoteClaims, namesForInsurers: namesForInsurers,
     INSURERS: INSURERS, getInsurer: getInsurer,
+    INSURER_ALIASES: INSURER_ALIASES, ALIAS_NOTICES: ALIAS_NOTICES,
+    searchInsurers: searchInsurers, insurerAliasHit: insurerAliasHit, faxBadge: faxBadge,
     CAUSES: CAUSES, CLAIM_TYPES: CLAIM_TYPES, BANKS: BANKS, DOC_TYPES: DOC_TYPES,
     getRequiredDocs: getRequiredDocs, detectDocKey: detectDocKey,
     loadSubmissions: loadSubmissions, saveSubmissions: saveSubmissions, addSubmission: addSubmission, deleteSubmission: deleteSubmission,
@@ -833,6 +1389,10 @@
     formatRrn: formatRrn, maskRrn: maskRrn, birthFromRrn: birthFromRrn, rrnValid: rrnValid, splitPhone: splitPhone,
     dataURLBytes: dataURLBytes, dataURLToBytes: dataURLToBytes, fileToDataURL: fileToDataURL, loadImage: loadImage,
     compressImage: compressImage, processPdf: processPdf,
+    CUSTOMER_FILE_SCHEMA: CUSTOMER_FILE_SCHEMA, CUSTOMER_FILE_NOTICE: CUSTOMER_FILE_NOTICE,
+    buildCustomerFile: buildCustomerFile, parseCustomerFile: parseCustomerFile,
+    customerFileName: customerFileName, downloadJsonFile: downloadJsonFile, rrnForFile: rrnForFile,
+    openImageFixer: openImageFixer,
     MAX_EDGE: MAX_EDGE, MAX_WIDTH: MAX_WIDTH
   };
 })(window);
