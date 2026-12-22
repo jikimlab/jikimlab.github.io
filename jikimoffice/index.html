@@ -1722,7 +1722,7 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
   }
 
   /* ============================================================
-     네트워크 (JSONP poll/status · fetch POST send/react)
+     네트워크 (GET status/poll: CORS fetch 우선 → 실패 시 JSONP 폴백 · fetch POST send/react)
      ============================================================ */
   function jsonp(url, params, timeoutMs) {
     return new Promise(function (resolve) {
@@ -1746,6 +1746,47 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
       var qs = buildQuery(Object.assign({}, params, { callback: cb, t: Date.now() }));
       script.src = url + (url.indexOf('?') >= 0 ? '&' : '?') + qs;
       document.head.appendChild(script);
+    });
+  }
+
+  /* GET 조회: CORS fetch 우선(Apps Script는 Access-Control-Allow-Origin: * 반환), 실패 시 기존 jsonp() 폴백 */
+  function getJson(url, params, timeoutMs) {
+    var ms = timeoutMs || 15000;
+    return new Promise(function (resolve) {
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var settled = false;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms);
+      function finish(obj) {
+        if (settled) return; settled = true;
+        clearTimeout(timer);
+        resolve(obj);
+      }
+      function fallback() {
+        if (settled) return; settled = true;
+        clearTimeout(timer);
+        jsonp(url, params, ms).then(resolve);
+      }
+      var qs = buildQuery(Object.assign({}, params, { t: Date.now() }));
+      var fullUrl = url + (url.indexOf('?') >= 0 ? '&' : '?') + qs;
+      var opts = {
+        method: 'GET',
+        mode: 'cors',
+        credentials: 'omit',
+        redirect: 'follow',
+        cache: 'no-store'
+      };
+      if (ctrl) opts.signal = ctrl.signal;
+      try {
+        fetch(fullUrl, opts).then(function (res) {
+          if (!res || !res.ok) { fallback(); return; }
+          return res.json().then(function (j) {
+            if (j && typeof j === 'object') finish(j);
+            else fallback();
+          }, function () { fallback(); });
+        }).catch(function () { fallback(); });
+      } catch (e) {
+        fallback();
+      }
     });
   }
 
@@ -2205,7 +2246,7 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
     if (manual) els.btnRefresh.classList.add('spinning');
     var params = { action: 'poll', token: state.cfg.token, after_seq: state.latestSeq, limit: 200 };
     if (state.reactAfter > 0) params.react_after = state.reactAfter;
-    jsonp(normalizeUrl(state.cfg.url), params, 15000).then(function (res) {
+    getJson(normalizeUrl(state.cfg.url), params, 15000).then(function (res) {
       state.polling = false;
       els.btnRefresh.classList.remove('spinning');
       if (res && res.ok) {
@@ -2653,7 +2694,7 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
     els.app.hidden = false;
     els.demoNote.hidden = true;
     updateStatusPill();
-    jsonp(normalizeUrl(state.cfg.url), { action: 'status', token: state.cfg.token }, 15000).then(function (res) {
+    getJson(normalizeUrl(state.cfg.url), { action: 'status', token: state.cfg.token }, 15000).then(function (res) {
       if (res && res.ok && res.authorized) { startLive(res); toast('연결됐어요 ✓', 1800); }
       else { showGate((res && res.message) || '저장된 연결로 들어가지 못했어요. 주소와 토큰을 확인해 주세요.'); }
     });
@@ -2711,7 +2752,7 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
     if (!token) { showSetResult('err', '입장 토큰을 입력해 주세요.'); return; }
     showSetResult('info', '연결을 확인하는 중…');
     els.setTest.setAttribute('disabled', 'disabled');
-    jsonp(url, { action: 'status', token: token }, 15000).then(function (res) {
+    getJson(url, { action: 'status', token: token }, 15000).then(function (res) {
       els.setTest.removeAttribute('disabled');
       if (res && res.ok && res.authorized) {
         var roleTxt = res.role === 'owner' ? '대표(OWNER_PIN)' : '멤버(AI·공용 토큰)';
