@@ -9207,7 +9207,7 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
       "align": "center"
     },
     {
-      "k": "claimantName",
+      "k": "beneficiaryFullName",
       "label": "보험금 청구인 성명",
       "x": 306,
       "y": 683,
