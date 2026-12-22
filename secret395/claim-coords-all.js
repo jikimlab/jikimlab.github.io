@@ -22,6 +22,8 @@
          - k: insuredRrn(주민등록번호 13자리 한 칸) · rrn1/rrn2(하이픈 또는 칸으로 나뉜 앞6/뒤7)
               phone(휴대전화 한 칸) · phone1/phone2/phone3(3칸 분리)
               insuredName · beneficiaryName · beneficiaryFullName(청구인·수익자 실제 성명) …
+              claimantName(청구인(대리인) 성명 — 미성년자는 법정대리인, 성인은 수익자/피보험자) ·
+              legalRepName(법정대리인·대표친권자 성명 — when: "minor"일 때만 기입) …
          - xs: 1글자씩 칸이 나뉜 양식의 각 칸 중심 x 배열(예: KB손해보험 6칸+7칸, 현대해상 점선 박스).
                있으면 하이픈을 뺀 숫자를 xs 순서대로 한 칸에 한 글자씩 그린다.
      · ticks: [{ when, label, x, y, pageIndex? }]  — x,y 는 체크박스 사각형의 중심
@@ -197,7 +199,7 @@ window.CLAIM_COORD_MAPS["samsung-life"] = {
       "align": "center"
     },
     {
-      "k": "beneficiaryFullName",
+      "k": "claimantName",
       "label": "수익자(대리인) 성명",
       "x": 437,
       "y": 718.5,
@@ -1362,7 +1364,7 @@ window.CLAIM_COORD_MAPS["tongyang-life"] = {
       "align": "center"
     },
     {
-      "k": "beneficiaryFullName",
+      "k": "claimantName",
       "label": "청구인(수익자) 성명",
       "x": 380,
       "y": 644.3,
@@ -1759,6 +1761,17 @@ window.CLAIM_COORD_MAPS["metlife"] = {
       "h": 17,
       "fs": 9.2,
       "weight": 700
+    },
+    {
+      "k": "legalRepName",
+      "label": "대표친권자 성명",
+      "when": "minor",
+      "x": 436,
+      "y": 676,
+      "w": 92,
+      "h": 17,
+      "fs": 9.2,
+      "weight": 700
     }
   ],
   "ticks": [
@@ -2133,6 +2146,17 @@ window.CLAIM_COORD_MAPS["db-life"] = {
       "h": 14.5,
       "fs": 9.2,
       "weight": 700
+    },
+    {
+      "k": "legalRepName",
+      "label": "대표친권자 성명",
+      "when": "minor",
+      "x": 367,
+      "y": 733,
+      "w": 60,
+      "h": 14.5,
+      "fs": 9.2,
+      "weight": 700
     }
   ],
   "ticks": [
@@ -2465,7 +2489,7 @@ window.CLAIM_COORD_MAPS["miraeasset-life"] = {
       "align": "center"
     },
     {
-      "k": "beneficiaryFullName",
+      "k": "claimantName",
       "label": "청구인 성명",
       "x": 314.0,
       "y": 600.0,
@@ -2724,7 +2748,7 @@ window.CLAIM_COORD_MAPS["kyobo-life"] = {
       "weight": 600
     },
     {
-      "k": "beneficiaryFullName",
+      "k": "claimantName",
       "label": "수익자(청구자) 서명란 성명",
       "x": 337.5,
       "y": 693.7,
@@ -3843,7 +3867,7 @@ window.CLAIM_COORD_MAPS["im-life"] = {
       "align": "center"
     },
     {
-      "k": "beneficiaryFullName",
+      "k": "claimantName",
       "label": "청구자 성명",
       "x": 82,
       "y": 707.5,
@@ -4160,7 +4184,7 @@ window.CLAIM_COORD_MAPS["heungkuk-life"] = {
       "align": "center"
     },
     {
-      "k": "beneficiaryFullName",
+      "k": "claimantName",
       "label": "수익자(청구인) 성명",
       "x": 1602,
       "y": 3125,
@@ -5424,7 +5448,7 @@ window.CLAIM_COORD_MAPS["shinhan-life"] = {
       "align": "center"
     },
     {
-      "k": "beneficiaryFullName",
+      "k": "claimantName",
       "label": "보험수익자(청구자) 성명",
       "x": 353,
       "y": 661.5,
@@ -6144,7 +6168,7 @@ window.CLAIM_COORD_MAPS["hana-life"] = {
       ]
     },
     {
-      "k": "beneficiaryFullName",
+      "k": "claimantName",
       "label": "수익자(청구인) 성명",
       "x": 325,
       "y": 616,
@@ -6505,7 +6529,7 @@ window.CLAIM_COORD_MAPS["aia-life"] = {
       "align": "center"
     },
     {
-      "k": "beneficiaryFullName",
+      "k": "claimantName",
       "label": "수익자/청구인 성명",
       "x": 422,
       "y": 768,
@@ -6815,7 +6839,7 @@ window.CLAIM_COORD_MAPS["fubon-hyundai-life"] = {
       "align": "center"
     },
     {
-      "k": "beneficiaryFullName",
+      "k": "claimantName",
       "label": "청구인 성명",
       "x": 372,
       "y": 616,
@@ -7087,7 +7111,7 @@ window.CLAIM_COORD_MAPS["chubb-general"] = {
   "sourceUrl": "https://www.chubb.com/kr-kr",
   "fields": [
     {
-      "k": "beneficiaryName",
+      "k": "claimantName",
       "label": "청구자 성명",
       "x": 145,
       "y": 199,
@@ -7678,6 +7702,17 @@ window.CLAIM_COORD_MAPS["kb-fire"] = {
       "weight": 700
     },
     {
+      "k": "legalRepName",
+      "label": "법정대리인(친권자) 성명",
+      "when": "minor",
+      "x": 436,
+      "y": 752.5,
+      "w": 92,
+      "h": 22,
+      "fs": 9.6,
+      "weight": 700
+    },
+    {
       "k": "address",
       "label": "주소",
       "x": 111.2,
@@ -8130,10 +8165,21 @@ window.CLAIM_COORD_MAPS["meritz-fire"] = {
     },
     {
       "k": "beneficiaryFullName",
-      "label": "작성자 성명",
-      "x": 367,
+      "label": "작성자[ ] 성명",
+      "x": 272,
+      "y": 754,
+      "w": 72,
+      "h": 18.5,
+      "fs": 9.6,
+      "weight": 700
+    },
+    {
+      "k": "legalRepName",
+      "label": "작성자[ ]의 법정대리인 성명",
+      "when": "minor",
+      "x": 366,
       "y": 755,
-      "w": 76,
+      "w": 29,
       "h": 18.5,
       "fs": 9.6,
       "weight": 700
@@ -8528,7 +8574,7 @@ window.CLAIM_COORD_MAPS["lotte-general"] = {
       "align": "center"
     },
     {
-      "k": "beneficiaryFullName",
+      "k": "claimantName",
       "label": "청구권자 성명",
       "x": 358,
       "y": 721,
@@ -9161,7 +9207,7 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
       "align": "center"
     },
     {
-      "k": "beneficiaryFullName",
+      "k": "claimantName",
       "label": "보험금 청구인 성명",
       "x": 306,
       "y": 683,
@@ -9502,7 +9548,7 @@ window.CLAIM_COORD_MAPS["nh-fire"] = {
       "when": "beneficiaryDiff"
     },
     {
-      "k": "beneficiaryFullName",
+      "k": "claimantName",
       "label": "작성자 성명",
       "x": 458,
       "y": 700.5,
@@ -10159,7 +10205,7 @@ window.CLAIM_COORD_MAPS["hana-insurance"] = {
       "align": "center"
     },
     {
-      "k": "beneficiaryFullName",
+      "k": "claimantName",
       "label": "청구권자 성명",
       "x": 417,
       "y": 738,

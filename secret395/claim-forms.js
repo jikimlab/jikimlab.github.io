@@ -124,6 +124,7 @@ window.CLAIM_COORD_MAPS['samsung-fire'] = {
       { k: 'dateM', label: '작성일 월', x: 116, y: 656.5, w: 17, h: 14, fs: 9.2, weight: 700, align: 'center' },
       { k: 'dateD', label: '작성일 일', x: 142, y: 656.5, w: 17, h: 14, fs: 9.2, weight: 700, align: 'center' },
       { k: 'insuredName', label: '피보험자(성명) 서명란 성명', x: 434, y: 656.5, w: 44, h: 14, fs: 9.2, weight: 600 },
+      { k: 'legalRepName', label: '법정대리인(성명) 서명란 성명', when: 'minor', x: 434, y: 670.5, w: 44, h: 14, fs: 9.2, weight: 600 },
       { k: 'beneficiaryFullName', label: '보험수익자(성명)', x: 434, y: 684.5, w: 44, h: 14, fs: 9.2, weight: 600 }
     ],
     ticks: [
@@ -177,14 +178,14 @@ window.CLAIM_COORD_MAPS['hyundai-marine'] = {
       { k: 'onsetM', label: '발병(사고) 월', x: 154, y: 395.1, w: 37, h: 15, fs: 9.4, weight: 700, align: 'center' },
       { k: 'onsetD', label: '발병(사고) 일', x: 205, y: 395.1, w: 40, h: 15, fs: 9.4, weight: 700, align: 'center' },
       { k: 'claimText', label: '치료경위(사고내용)', x: 84, y: 440.5, w: 246, h: 24, fs: 8.5, weight: 500, lines: 3, bg: '#ffffff' },
-      { k: 'hospital', label: '병원명/진료과', x: 383.4, y: 440.5, w: 175, h: 24, fs: 8.8, weight: 500, lines: 2 },
+      { k: 'hospital', label: '병원명/진료과', x: 383.4, y: 440.5, w: 175, h: 24, fs: 8.8, weight: 500, lines: 2, bg: '#ffffff' },
       { k: 'bank', label: '금융기관명', x: 88.2, y: 616.7, w: 96, h: 16, fs: 9.0, weight: 600 },
       { k: 'accountNo', label: '계좌번호', x: 238.5, y: 616.7, w: 186, h: 16, fs: 9.2, weight: 600 },
       { k: 'accountHolder', label: '예금주', x: 480.6, y: 616.7, w: 84, h: 16, fs: 9.2, weight: 600 },
       { k: 'dateY', label: '작성일자 연도 끝 2자리', x: 109, y: 703.0, w: 30, h: 15, fs: 9.2, weight: 700, align: 'center' },
       { k: 'dateM', label: '작성일자 월', x: 152, y: 703.0, w: 33, h: 15, fs: 9.2, weight: 700, align: 'center' },
       { k: 'dateD', label: '작성일자 일', x: 198, y: 703.0, w: 33, h: 15, fs: 9.2, weight: 700, align: 'center' },
-      { k: 'beneficiaryFullName', label: '보험금청구인(대리인) 성명', x: 428, y: 703.0, w: 72, h: 15, fs: 9.2, weight: 600 },
+      { k: 'claimantName', label: '보험금청구인(대리인) 성명', x: 428, y: 703.0, w: 72, h: 15, fs: 9.2, weight: 600 },
       /* 2~5쪽 상세 동의서 머리글: 피보험자 · 생년월일/성별/사업자번호 */
       { k: 'insuredName', label: '[2쪽] 머리글 피보험자', pageIndex: 1, x: 84, y: 86, w: 72, h: 13, fs: 9, weight: 700 },
       { k: 'insuredBirthGender', label: '[2쪽] 머리글 생년월일/성별/사업자번호', pageIndex: 1, x: 284, y: 86, w: 124, h: 13, fs: 8.4, weight: 600 },
@@ -295,6 +296,11 @@ window.buildFormValues = function (record) {
   var conBirthRaw = conDiff ? (con.birth || (C.birthFromRrn && conRrnDigits.length === 13 ? C.birthFromRrn(conRrnDigits) : '')) : insBirthDash;
   var conRel = raw(con.relation) || (conDiff ? '' : (minor ? raw(writer.relation) : ''));
 
+  // 청구인(작성·서명자) 성명 — 미성년자는 법정대리인(부모)이 청구인이므로 법정대리인 성명,
+  // 성인 본인 청구는 수익자(다르면) 또는 피보험자 본인 성명.
+  var legalRepName = nameOnly(writer.name || conNameRaw || ins.name || '');
+  var claimantName = minor ? legalRepName : nameOnly(benName);
+
   // 주소 — 접수 화면 주소(record.address / insured.address), 이전 저장건은 배상책임 피보험자 주소로 대체
   var address = raw(record.address || ins.address || (record.liability && record.liability.insuredAddress) || '');
 
@@ -329,7 +335,8 @@ window.buildFormValues = function (record) {
     notifyName: notifyName,
     notifyRelation: notifyRelation,
     writerName: nameOnly(writer.name || ''),
-    legalRepName: nameOnly(writer.name || ''),
+    legalRepName: legalRepName,
+    claimantName: claimantName,                // 청구인(대리인) 성명 — 미성년자는 법정대리인
     address: address,
     email: raw(ins.email || record.email || ''),
     phone: phoneFmt,
