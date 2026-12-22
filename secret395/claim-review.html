@@ -472,6 +472,7 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
   var legacyRemotePass = '';
   var legacyPromptShown = false;
   var decryptedRrn = {};      // recordId -> 주민등록번호 13자리
+  var decryptedContractorRrn = {}; // recordId -> 계약자 주민등록번호 13자리
 
   /* ================= 상단 탭: 1 청구 검토 / 2 보험사 팩스번호 ================= */
   function switchTab(tab) {
@@ -821,14 +822,24 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     if (d.length === 13) return d;
     return (r && r.id && decryptedRrn[r.id]) || '';
   }
+  function digitsOfContractorRrn(r) {
+    var con = (r && r.contractor) || {};
+    var d = C.digits(con.rrn || '');
+    if (d.length === 13) return d;
+    return (r && r.id && decryptedContractorRrn[r.id]) || '';
+  }
   /* PDF·좌표 미리보기에 넣을 주민등록번호를 확보한다. 평문이 없고 암호문이 있으면 보호 비밀번호를 묻는다.
-     취소하면 빈 값('')으로 진행하고 주민등록번호 칸을 비워 둔다. */
+     취소하면 빈 값('')으로 진행하고 주민등록번호 칸을 비워 둔다.
+     계약자(미성년자·다른 계약자) 주민번호 암호문(contractor.rrnEnc)도 같은 비밀번호로 함께 푼다. */
   function ensureRrnDigits(r) {
     var ready = digitsOfRecordRrn(r);
-    if (ready) return Promise.resolve(ready);
     var ins = (r && r.insured) || {};
-    if (!ins.rrnEnc || typeof ins.rrnEnc !== 'object') return Promise.resolve('');
-    if (!C.cryptoAvailable || !C.cryptoAvailable()) return Promise.resolve('');
+    var con = (r && r.contractor) || {};
+    var conEnc = (con.rrnEnc && typeof con.rrnEnc === 'object') ? con.rrnEnc : null;
+    var conNeed = !!(conEnc && con.different && !digitsOfContractorRrn(r));
+    if (ready && !conNeed) return Promise.resolve(ready);
+    if (!ready && (!ins.rrnEnc || typeof ins.rrnEnc !== 'object') && !conNeed) return Promise.resolve('');
+    if (!C.cryptoAvailable || !C.cryptoAvailable()) return Promise.resolve(ready || '');
     return C.promptPassword({
       title: '주민등록번호 복호화',
       desc: '암호화되어 저장된 주민등록번호를 청구서 PDF에 넣으려면 보호 비밀번호를 입력해 주세요.',
@@ -840,20 +851,31 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
       verify: function (pw) {
         return C.verifyRrnViewPassword(pw).then(function (ok) {
           if (!ok) return { ok: false, error: '비밀번호가 맞지 않습니다. 다시 입력해 주세요.' };
-          return C.decryptRrn(ins.rrnEnc, pw).then(function (d) { decryptedRrn[r.id] = d; return { ok: true, value: d }; })
-            .catch(function () { return { ok: false, error: '암호화된 주민등록번호를 풀지 못했습니다. 다시 시도해 주세요.' }; });
+          var p = ready ? Promise.resolve(ready) : C.decryptRrn(ins.rrnEnc, pw).then(function (d) { decryptedRrn[r.id] = d; return d; });
+          return p.then(function (d) {
+            if (!conEnc || !con.different) return { ok: true, value: d };
+            return C.decryptRrn(conEnc, pw).then(function (cd) { decryptedContractorRrn[r.id] = cd; return { ok: true, value: d }; }, function () { return { ok: true, value: d }; });
+          }).catch(function () { return { ok: false, error: '암호화된 주민등록번호를 풀지 못했습니다. 다시 시도해 주세요.' }; });
         });
       }
-    }).then(function (res) { return (res && res.ok && res.value) ? res.value : ''; });
+    }).then(function (res) { return (res && res.ok && res.value) ? res.value : (ready || ''); });
   }
   function recordWithRrn(r, digits) {
-    if (!digits) return r;
     var copy = {};
     Object.keys(r).forEach(function (k) { copy[k] = r[k]; });
-    var ins = {};
-    Object.keys(r.insured || {}).forEach(function (k) { ins[k] = r.insured[k]; });
-    ins.rrn = digits;
-    copy.insured = ins;
+    if (digits) {
+      var ins = {};
+      Object.keys(r.insured || {}).forEach(function (k) { ins[k] = r.insured[k]; });
+      ins.rrn = digits;
+      copy.insured = ins;
+    }
+    var cd = digitsOfContractorRrn(r);
+    if (cd && r.contractor && r.contractor.different) {
+      var con = {};
+      Object.keys(r.contractor).forEach(function (k) { con[k] = r.contractor[k]; });
+      con.rrn = cd;
+      copy.contractor = con;
+    }
     return copy;
   }
 
@@ -910,6 +932,8 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     var colInfo = '<div class="card"><div class="card__head"><div class="card__no">1</div><div><h2 class="card__title">고객 입력 정보</h2><p class="card__sub">접수 화면에서 고객이 작성한 내용입니다.</p></div></div>' +
       '<dl class="kvs">' +
         '<dt>피보험자</dt><dd>' + C.esc(ins.name || '-') + '<small>' + C.esc(ins.birth || '-') + ' · ' + C.esc(ins.phone || '-') + '</small>' + rrnHtml + '</dd>' +
+        '<dt>주소</dt><dd>' + C.esc(r.address || ins.address || ((r.liability || {}).insuredAddress) || '-') + '</dd>' +
+        ((r.contractor && r.contractor.different && (r.contractor.name || r.contractor.rrn)) ? '<dt>계약자</dt><dd>' + C.esc(r.contractor.name || '-') + (r.contractor.relation ? ' (' + C.esc(r.contractor.relation) + ')' : '') + '<small>' + C.esc((function (cd) { cd = C.digits(cd || ''); return cd.length === 13 ? cd.slice(0, 6) + '-*******' : (cd ? cd.slice(0, 6) + '-*******' : '주민등록번호 미입력'); })(r.contractor.rrn)) + '</small></dd>' : '') +
         (r.minor ? '<dt>미성년자</dt><dd><span class="badge badge--warn">법정대리인 서명</span><small>피보험자 미성년자 — 계약자(부모)가 법정대리인으로 서명</small></dd>' : '') +
         ((r.business && r.business.active) ? '<dt>사업자 계약자</dt><dd>' + C.esc(r.business.name || '-') + '<small>사업자등록번호 ' + C.esc(r.business.regNo || '-') + '</small></dd>' : '') +
         '<dt>수익자</dt><dd>' + (benSame ? '피보험자와 동일' : C.esc(ben.name || '-') + ' (' + C.esc(ben.relation || '-') + ')' + (ben.phone ? '<small>' + C.esc(ben.phone) + '</small>' : '')) + '</dd>' +
@@ -922,10 +946,10 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
         '<dt>청구 원인</dt><dd>' + C.esc(cause) + '</dd>' +
         (claim.additional ? '<dt>추가 청구</dt><dd><span class="badge badge--warn">추가 청구</span><small>같은 사고로 전에 청구한 적 있음</small></dd>' : '') +
         '<dt>청구 종류</dt><dd>' + C.esc(types.join(' · ') || '-') + '</dd>' +
-        '<dt>진단명</dt><dd>' + C.esc(claim.diagnosis || '-') + '</dd>' +
+        '<dt>진단명 <small style="font-weight:600">(선택)</small></dt><dd>' + C.esc(claim.diagnosis || '-') + '</dd>' +
         '<dt>' + (cause === '상해' ? '사고일' : (cause === '배상책임' ? '사고일' : '초진일')) + '</dt><dd>' + C.esc(claim.onsetDate || '-') + '</dd>' +
         '<dt>치료 병원</dt><dd>' + C.esc(claim.hospital || '-') + '</dd>' +
-        '<dt>경위·메모</dt><dd>' + C.esc(claim.text || '-') + '</dd>' +
+        '<dt>사고 경위 · 아픈 부위/증상</dt><dd>' + C.esc(claim.text || '-') + '</dd>' +
       '</dl></div>';
 
     /* ---------- 배상책임 · 피해자 정보 ---------- */
@@ -1450,10 +1474,11 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
         /* 멀티페이지 지원: cfg.claimPages(기본 [0])의 각 쪽에, 항목별 (item.pageIndex||0) 이 그 쪽인 것만 그린다.
            예) 14 ABL생명 [0,1], 18 하나생명 [0,1](서명이 2쪽), 21 처브손해보험 [0,3](4쪽 상세 동의서 서명) */
         var claimPages = (cfg.claimPages && cfg.claimPages.length) ? cfg.claimPages.slice() : [0];
+        var sigBoxes = (cfg.signatures && cfg.signatures.length) ? cfg.signatures.slice() : (cfg.signature ? [cfg.signature] : []);
         // cfg 에 pageIndex 가 빠진 항목이 있어도 그 쪽을 빠짐없이 포함
         cfg.fields.forEach(function (f) { if (f.pageIndex != null && claimPages.indexOf(f.pageIndex) < 0) claimPages.push(f.pageIndex); });
         (cfg.ticks || []).forEach(function (t) { if (t.pageIndex != null && claimPages.indexOf(t.pageIndex) < 0) claimPages.push(t.pageIndex); });
-        if (cfg.signature && cfg.signature.pageIndex != null && claimPages.indexOf(cfg.signature.pageIndex) < 0) claimPages.push(cfg.signature.pageIndex);
+        sigBoxes.forEach(function (b) { if (b && b.pageIndex != null && claimPages.indexOf(b.pageIndex) < 0) claimPages.push(b.pageIndex); });
         claimPages.sort(function (a, b) { return a - b; });
         var pageCtx = {};
         claimPages.forEach(function (pi) {
@@ -1475,7 +1500,9 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
             if (!text) return;
             var png = renderFieldPng(text, f);
             return pdfDoc.embedPng(png).then(function (img) {
-              pc.page.drawImage(img, { x: f.x * pc.sx, y: pc.pH - (f.y * pc.sy) - f.h * pc.sy, width: f.w * pc.sx, height: f.h * pc.sy });
+              var fx = f.x * pc.sx, fw = f.w * pc.sx, fh = f.h * pc.sy, fy = pc.pH - (f.y * pc.sy) - fh;
+              if (f.bg) { try { pc.page.drawRectangle({ x: fx, y: fy, width: fw, height: fh, color: window.PDFLib.rgb(1, 1, 1) }); } catch (e) {} }
+              pc.page.drawImage(img, { x: fx, y: fy, width: fw, height: fh });
               filled++;
             });
           });
@@ -1487,23 +1514,27 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
           seq = seq.then(function () {
             var pc = pageCtx[t.pageIndex || 0]; if (!pc) return;
             if (!window.evalTickWhen(t.when, r, values)) return;
-            var sz = 10.5 * pc.sx;
+            var sz = (t.size || 10.5) * pc.sx;
             pc.page.drawImage(tick, { x: t.x * pc.sx - sz / 2, y: pc.pH - (t.y * pc.sy - sz / 2) - sz, width: sz, height: sz });
             filled++;
           });
         });
-        // 3) 서명
+        // 3) 서명 — 같은 서명 이미지를 피보험자·법정대리인·수익자(청구서+동의서) 칸에 각각 기입
         seq = seq.then(function () {
-          if (!(r.signature && r.signature.dataUrl)) return;
-          var box = cfg.signature; if (!box) return;
-          var pc = pageCtx[box.pageIndex || 0]; if (!pc) return;
+          if (!(r.signature && r.signature.dataUrl) || !sigBoxes.length) return;
           return transparentSignaturePng(r.signature.dataUrl).then(function (sig) {
             return pdfDoc.embedPng(sig.bytes).then(function (img) {
-              var bw = box.w * pc.sx, bh = box.h * pc.sy;
-              var sc = Math.min(bw / sig.w, bh / sig.h);
-              var dw = sig.w * sc, dh = sig.h * sc;
-              var dx = box.x * pc.sx + (bw - dw) / 2, dyTop = box.y * pc.sy + (bh - dh);
-              pc.page.drawImage(img, { x: dx, y: pc.pH - dyTop - dh, width: dw, height: dh });
+              sigBoxes.forEach(function (box) {
+                if (!box) return;
+                if (box.when && !window.evalTickWhen(box.when, r, values)) return;
+                var pc = pageCtx[box.pageIndex || 0]; if (!pc) return;
+                var bw = box.w * pc.sx, bh = box.h * pc.sy;
+                var sc = Math.min(bw / sig.w, bh / sig.h);
+                var dw = sig.w * sc, dh = sig.h * sc;
+                var dx = box.x * pc.sx + (bw - dw) / 2, dyTop = box.y * pc.sy + (bh - dh);
+                pc.page.drawImage(img, { x: dx, y: pc.pH - dyTop - dh, width: dw, height: dh });
+                filled++;
+              });
             });
           });
         });
@@ -1636,10 +1667,14 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
       if (!(t.pageIndex || 0)) marks.push('<div class="coord-mk coord-mk--tick" style="left:' + ((t.x - 4.5) / cfg.pageW * 100).toFixed(3) + '%;top:' + ((t.y - 4.5) / cfg.pageH * 100).toFixed(3) + '%;width:' + (9 / cfg.pageW * 100).toFixed(3) + '%;height:' + (9 / cfg.pageH * 100).toFixed(3) + '%"></div>');
       rows.push({ no: no, label: pgNote(t.pageIndex) + '체크 · ' + t.label, val: '✓', x: t.x, y: t.y, w: 9, h: 9, tick: true });
     });
-    if (r.signature && r.signature.dataUrl && cfg.signature) {
-      var b = cfg.signature;
-      if (!(b.pageIndex || 0)) marks.push('<div class="coord-mk coord-mk--sig" style="left:' + (b.x / cfg.pageW * 100).toFixed(3) + '%;top:' + (b.y / cfg.pageH * 100).toFixed(3) + '%;width:' + (b.w / cfg.pageW * 100).toFixed(3) + '%;height:' + (b.h / cfg.pageH * 100).toFixed(3) + '%"><span>서명</span></div>');
-      rows.push({ no: '서명', label: pgNote(b.pageIndex) + b.label, val: '전자서명 이미지', x: b.x, y: b.y, w: b.w, h: b.h, tick: false, sig: true });
+    if (r.signature && r.signature.dataUrl) {
+      var sbx = (cfg.signatures && cfg.signatures.length) ? cfg.signatures.slice() : (cfg.signature ? [cfg.signature] : []);
+      sbx.forEach(function (b) {
+        if (!b) return;
+        if (b.when && !window.evalTickWhen(b.when, r, values)) return;
+        if (!(b.pageIndex || 0)) marks.push('<div class="coord-mk coord-mk--sig" style="left:' + (b.x / cfg.pageW * 100).toFixed(3) + '%;top:' + (b.y / cfg.pageH * 100).toFixed(3) + '%;width:' + (b.w / cfg.pageW * 100).toFixed(3) + '%;height:' + (b.h / cfg.pageH * 100).toFixed(3) + '%"><span>서명</span></div>');
+        rows.push({ no: '서명', label: pgNote(b.pageIndex) + b.label, val: '전자서명 이미지', x: b.x, y: b.y, w: b.w, h: b.h, tick: false, sig: true });
+      });
     }
     var table = rows.map(function (x) {
       return '<tr><td>' + C.esc(x.no) + '</td><td>' + C.esc(x.label) + '</td><td>' + C.esc(x.val) + '</td><td style="white-space:nowrap;color:var(--muted);font-weight:600">' + Math.round(x.x) + ', ' + Math.round(x.y) + '</td></tr>';
@@ -1772,7 +1807,7 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     unlockPassword = '';
     legacyRemotePass = '';
     legacyPromptShown = false;
-    decryptedRrn = {};
+    decryptedRrn = {}; decryptedContractorRrn = {};
   }
   function showLock() {
     clearSecrets();

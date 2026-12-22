@@ -419,11 +419,10 @@
   var DOC_TYPES = [
     { key: '영수증', label: '진료비 영수증·계산서', kw: ['영수증', '계산서', 'receipt'] },
     { key: '세부내역서', label: '진료비 세부내역서', kw: ['세부', '내역서'] },
-    { key: '처방전', label: '처방전', kw: ['처방'] },
+    { key: '처방전', label: '처방전·약국영수증', kw: ['처방', '약국'] },
     { key: '진단서', label: '진단서', kw: ['진단서'] },
     { key: '입퇴원확인서', label: '입퇴원확인서', kw: ['입퇴원'] },
     { key: '수술확인서', label: '수술확인서', kw: ['수술'] },
-    { key: '신분증', label: '신분증 사본', kw: ['신분증'] },
     { key: '통장사본', label: '통장 사본', kw: ['통장'] },
     { key: '사고입증', label: '사고 입증서류', kw: ['사고'] },
     { key: '피해자동의서', label: '피해자 동의서', kw: ['피해자동의서', '동의서'] },
@@ -442,7 +441,6 @@
       list.push({ key: key, label: label, hint: hint || '', auto: !!auto });
     }
     add('청구서', '보험금 청구서', '이 화면의 작성·서명으로 갈음합니다', true);
-    add('신분증', '청구인(수익자) 신분증 사본', '앞면 촬영·스캔');
     if (cause === '배상책임') {
       add('사고입증', '사고 입증서류', '사고사실확인서·현장 사진·견적서 등');
       add('피해자동의서', '피해자 동의서', '피해자 본인이 직접 서명 (대리 서명 불가)');
@@ -457,7 +455,7 @@
     }
     add('영수증', '진료비 계산서·영수증', '병원·약국 표준영수증 (카드 전표·납입확인서 불가)');
     add('세부내역서', '진료비 세부내역서', '비급여 항목 확인용 (영수증과 별도 발급)');
-    if (cause === '질병') add('처방전', '처방전 (질병분류코드 기재)', '3만원 초과 통원 시 · 코드가 없으면 진료확인서·소견서');
+    add('처방전', '처방전 또는 약국영수증', '처방전: 질병분류코드 기재 · 약국영수증: 약제비 영수증');
     if (cause === '상해') add('사고입증', '상해 사고 입증서류', '사고사실확인서·진단명이 적힌 진료기록 등');
     types = types || [];
     if (types.indexOf('입원') >= 0) add('입퇴원확인서', '입퇴원확인서 또는 진단서', '진단명·입원기간·질병분류코드 포함');
@@ -568,10 +566,21 @@
       delete ins.rrn2;
       out.insured = ins;
     }
+    if (rec.contractor && typeof rec.contractor === 'object') {
+      var con = {};
+      Object.keys(rec.contractor).forEach(function (k) { con[k] = rec.contractor[k]; });
+      var dc = digits(con.rrn);
+      if (dc.length >= 6) con.rrn = dc.slice(0, 6) + '-*******';
+      delete con.rrn2;
+      out.contractor = con;
+    }
     return out;
   }
   function needsStorageMask(rec) {
-    return !!(rec && rec.insured && rec.insured.rrn && digits(rec.insured.rrn).length > 6);
+    if (!rec) return false;
+    if (rec.insured && rec.insured.rrn && digits(rec.insured.rrn).length > 6) return true;
+    if (rec.contractor && rec.contractor.rrn && digits(rec.contractor.rrn).length > 6) return true;
+    return false;
   }
   function loadSubmissions() {
     try {
@@ -1539,7 +1548,9 @@
     var r1 = {
       id: 'CLM-DEMO-0001', demo: true, createdAt: isoAgo(1, 10, 42), source: 'demo', status: '신규',
       insurers: ['db-fire', 'hyundai-marine'],
-      insured: { name: '박서연', rrn: '940312-2123456', birth: '1994-03-12', phone: '010-2741-8830' },
+      insured: { name: '박서연', rrn: '940312-2123456', birth: '1994-03-12', phone: '010-2741-8830', address: '경북 구미시 산동읍 신당1로2길 10 109호' },
+      address: '경북 구미시 산동읍 신당1로2길 10 109호',
+      contractor: { different: false, name: '', rrn: '', birth: '', relation: '' },
       beneficiary: { different: false, name: '', relation: '', phone: '' },
       account: { bank: 'KB국민은행', number: '012-24-8830-441', holder: '박서연', autoTransfer: false },
       business: { active: false, name: '', regNo: '' },
@@ -1560,7 +1571,9 @@
     var r2 = {
       id: 'CLM-DEMO-0002', demo: true, createdAt: isoAgo(0, 9, 18), source: 'demo', status: '신규',
       insurers: ['samsung-fire'],
-      insured: { name: '이도현', rrn: '170821-3123456', birth: '2017-08-21', phone: '010-2195-9541' },
+      insured: { name: '이도현', rrn: '170821-3123456', birth: '2017-08-21', phone: '010-2195-9541', address: '경북 구미시 산동읍 신당1로2길 10 109호' },
+      address: '경북 구미시 산동읍 신당1로2길 10 109호',
+      contractor: { different: true, name: '김지아', rrn: '830315-2123456', birth: '1983-03-15', relation: '모' },
       beneficiary: { different: false, name: '', relation: '', phone: '' },
       account: { bank: 'NH농협은행', number: '302-1188-4421-31', holder: '김지아', autoTransfer: false },
       business: { active: false, name: '', regNo: '' },

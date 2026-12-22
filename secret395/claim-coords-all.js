@@ -267,6 +267,314 @@ window.CLAIM_COORD_MAPS["samsung-life"] = {
       "label": "동의 및 필수 확인",
       "x": 493.8,
       "y": 624.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 418.5,
+      "y": 413.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 413.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 418.5,
+      "y": 474.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 474.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 418.5,
+      "y": 558.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 558.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 418.5,
+      "y": 142.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 142.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 418.5,
+      "y": 201.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 201.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 418.5,
+      "y": 282.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 282.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 418.5,
+      "y": 658.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 658.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 418.5,
+      "y": 740.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 740.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 418.5,
+      "y": 278.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 278.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 418.5,
+      "y": 324.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 324.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 418.5,
+      "y": 405.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 405.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 418.5,
+      "y": 452.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 452.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 418.5,
+      "y": 572.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 572.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 418.5,
+      "y": 724.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 724.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 5,
+      "label": "[6쪽] 동의함 체크",
+      "x": 417.1,
+      "y": 517.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 5,
+      "label": "[6쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 517.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 5,
+      "label": "[6쪽] 동의함 체크",
+      "x": 417.1,
+      "y": 616.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 5,
+      "label": "[6쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 616.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 5,
+      "label": "[6쪽] 동의함 체크",
+      "x": 417.1,
+      "y": 739.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 5,
+      "label": "[6쪽] 동의함 체크 2",
+      "x": 523.4,
+      "y": 739.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 6,
+      "label": "[7쪽] 동의함 체크",
+      "x": 417.1,
+      "y": 500.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 6,
+      "label": "[7쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 500.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 6,
+      "label": "[7쪽] 동의함 체크",
+      "x": 417.1,
+      "y": 623.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 6,
+      "label": "[7쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 623.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 7,
+      "label": "[8쪽] 동의함 체크",
+      "x": 417.1,
+      "y": 306.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 7,
+      "label": "[8쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 306.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 7,
+      "label": "[8쪽] 동의함 체크",
+      "x": 417.1,
+      "y": 362.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 7,
+      "label": "[8쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 362.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 7,
+      "label": "[8쪽] 동의함 체크",
+      "x": 417.1,
+      "y": 459.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 7,
+      "label": "[8쪽] 동의함 체크",
+      "x": 523.4,
+      "y": 459.3
     }
   ],
   "signature": {
@@ -790,6 +1098,69 @@ window.CLAIM_COORD_MAPS["nh-life"] = {
       "label": "진행과정 안내 — 신청(알림톡 및 LMS)",
       "x": 384.9,
       "y": 503.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 430.0,
+      "y": 474.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 429.9,
+      "y": 599.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 430.0,
+      "y": 735.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 429.6,
+      "y": 547.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 429.6,
+      "y": 638.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 429.6,
+      "y": 740.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 426.4,
+      "y": 393.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 426.4,
+      "y": 484.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 426.4,
+      "y": 620.1
     }
   ],
   "signature": {
@@ -1091,6 +1462,83 @@ window.CLAIM_COORD_MAPS["tongyang-life"] = {
       "label": "보험금 접수 및 지급절차 설명 확인",
       "x": 528.7,
       "y": 594.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 337.0,
+      "y": 476.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 337.0,
+      "y": 598.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 337.0,
+      "y": 749.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 337.0,
+      "y": 520.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 337.0,
+      "y": 620.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 337.0,
+      "y": 750.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 337.0,
+      "y": 588.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 337.0,
+      "y": 730.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 337.0,
+      "y": 302.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 337.0,
+      "y": 413.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 337.0,
+      "y": 549.5
     }
   ],
   "signature": {
@@ -1367,6 +1815,83 @@ window.CLAIM_COORD_MAPS["metlife"] = {
       "label": "안내방법 — 문자(알림톡)",
       "x": 99.3,
       "y": 476
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 502.4,
+      "y": 318.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 502.4,
+      "y": 393.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 502.4,
+      "y": 468.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 502.4,
+      "y": 639.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 502.4,
+      "y": 682.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 502.4,
+      "y": 742.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 502.4,
+      "y": 342.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 502.4,
+      "y": 415.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 502.4,
+      "y": 496.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 502.4,
+      "y": 438.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 502.4,
+      "y": 506.8
     }
   ],
   "signature": {
@@ -1670,6 +2195,76 @@ window.CLAIM_COORD_MAPS["db-life"] = {
       "label": "지급내역안내 — 신청(알림톡)",
       "x": 374.8,
       "y": 634.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 541.1,
+      "y": 532.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 541.1,
+      "y": 636.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 541.1,
+      "y": 774.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 540.9,
+      "y": 545.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 540.9,
+      "y": 648.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 540.9,
+      "y": 758.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 540.6,
+      "y": 281.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 540.6,
+      "y": 520.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 540.5,
+      "y": 595.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 540.5,
+      "y": 671.1
     }
   ],
   "signature": {
@@ -2204,6 +2799,83 @@ window.CLAIM_COORD_MAPS["kyobo-life"] = {
       "label": "필수 확인사항 확인",
       "x": 528.7,
       "y": 619.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 509.4,
+      "y": 499.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 509.4,
+      "y": 618.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 509.4,
+      "y": 794.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 509.3,
+      "y": 527.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 509.3,
+      "y": 632.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 509.3,
+      "y": 773.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 509.3,
+      "y": 674.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 509.3,
+      "y": 519.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 509.3,
+      "y": 365.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 509.3,
+      "y": 454.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 509.3,
+      "y": 622.2
     }
   ],
   "signature": {
@@ -2455,6 +3127,83 @@ window.CLAIM_COORD_MAPS["kb-life"] = {
       "label": "진행단계/지급내역안내 — 알림톡(SMS)",
       "x": 133.9,
       "y": 467.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 538.3,
+      "y": 419.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 538.3,
+      "y": 501.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 538.3,
+      "y": 606.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 537.2,
+      "y": 337.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 537.2,
+      "y": 409.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 537.2,
+      "y": 507.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 537.7,
+      "y": 166.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 537.7,
+      "y": 258.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 538.3,
+      "y": 482.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 538.3,
+      "y": 527.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 538.3,
+      "y": 602.4
     }
   ],
   "signature": {
@@ -3764,6 +4513,125 @@ window.CLAIM_COORD_MAPS["abl-life"] = {
       "x": 126.2,
       "y": 415.4,
       "pageIndex": 1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 296.1,
+      "y": 450.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 508.7,
+      "y": 450.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 466.1,
+      "y": 587.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 296.1,
+      "y": 744.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 508.7,
+      "y": 744.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 296.1,
+      "y": 470.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 508.7,
+      "y": 470.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 466.1,
+      "y": 589.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 296.1,
+      "y": 727.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 508.7,
+      "y": 727.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 296.1,
+      "y": 260.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 508.7,
+      "y": 260.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 466.1,
+      "y": 341.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 296.1,
+      "y": 436.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 508.7,
+      "y": 436.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 296.1,
+      "y": 640.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 508.7,
+      "y": 640.4
     }
   ],
   "signature": {
@@ -4103,6 +4971,258 @@ window.CLAIM_COORD_MAPS["lina-life"] = {
       "label": "지급절차 안내 동의",
       "x": 533.1,
       "y": 720
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 347.1,
+      "y": 492.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 508.1,
+      "y": 492.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 346.1,
+      "y": 592.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 507.1,
+      "y": 592.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 346.1,
+      "y": 699.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 507.1,
+      "y": 699.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 347.3,
+      "y": 569.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 508.2,
+      "y": 569.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 346.3,
+      "y": 668.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 507.2,
+      "y": 668.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 346.9,
+      "y": 766.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 507.8,
+      "y": 766.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 347.7,
+      "y": 351.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 508.6,
+      "y": 351.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 346.7,
+      "y": 401.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 507.6,
+      "y": 401.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 346.5,
+      "y": 506.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 507.4,
+      "y": 506.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 5,
+      "label": "[6쪽] 동의함 체크",
+      "x": 347.1,
+      "y": 494.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 5,
+      "label": "[6쪽] 동의함 체크",
+      "x": 508.1,
+      "y": 494.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 5,
+      "label": "[6쪽] 동의함 체크",
+      "x": 346.1,
+      "y": 595.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 5,
+      "label": "[6쪽] 동의함 체크",
+      "x": 507.1,
+      "y": 595.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 5,
+      "label": "[6쪽] 동의함 체크",
+      "x": 346.7,
+      "y": 701.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 5,
+      "label": "[6쪽] 동의함 체크",
+      "x": 507.6,
+      "y": 701.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 6,
+      "label": "[7쪽] 동의함 체크",
+      "x": 347.3,
+      "y": 569.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 6,
+      "label": "[7쪽] 동의함 체크",
+      "x": 508.2,
+      "y": 569.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 6,
+      "label": "[7쪽] 동의함 체크",
+      "x": 346.3,
+      "y": 670.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 6,
+      "label": "[7쪽] 동의함 체크",
+      "x": 507.2,
+      "y": 670.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 6,
+      "label": "[7쪽] 동의함 체크 2",
+      "x": 346.9,
+      "y": 767.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 6,
+      "label": "[7쪽] 동의함 체크 2",
+      "x": 507.8,
+      "y": 767.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 7,
+      "label": "[8쪽] 동의함 체크",
+      "x": 347.7,
+      "y": 352.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 7,
+      "label": "[8쪽] 동의함 체크",
+      "x": 508.6,
+      "y": 352.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 7,
+      "label": "[8쪽] 동의함 체크",
+      "x": 346.7,
+      "y": 410.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 7,
+      "label": "[8쪽] 동의함 체크",
+      "x": 507.6,
+      "y": 410.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 7,
+      "label": "[8쪽] 동의함 체크",
+      "x": 346.5,
+      "y": 514.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 7,
+      "label": "[8쪽] 동의함 체크",
+      "x": 507.4,
+      "y": 514.4
     }
   ],
   "signature": {
@@ -4368,6 +5488,83 @@ window.CLAIM_COORD_MAPS["shinhan-life"] = {
       "label": "심사 진행현황 안내방법 — 문자메세지(알림톡)",
       "x": 108.4,
       "y": 499
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 499.3,
+      "y": 458.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 499.3,
+      "y": 379.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 499.3,
+      "y": 309.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 513.5,
+      "y": 112.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 513.5,
+      "y": 182.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 513.5,
+      "y": 266.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 498.3,
+      "y": 612.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 498.3,
+      "y": 680.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 497.3,
+      "y": 281.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 497.3,
+      "y": 333.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 497.3,
+      "y": 414.3
     }
   ],
   "signature": {
@@ -4611,6 +5808,83 @@ window.CLAIM_COORD_MAPS["chubb-life"] = {
       "label": "지급내역안내 — 문자메세지",
       "x": 114.4,
       "y": 363.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 499.6,
+      "y": 337.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 499.6,
+      "y": 406.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 499.6,
+      "y": 484.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 503.2,
+      "y": 114.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 503.2,
+      "y": 168.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 501.1,
+      "y": 229.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 500.1,
+      "y": 429.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 503.2,
+      "y": 603.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 503.2,
+      "y": 636.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 503.1,
+      "y": 681.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 499.3,
+      "y": 474.5
     }
   ],
   "signature": {
@@ -4968,6 +6242,83 @@ window.CLAIM_COORD_MAPS["hana-life"] = {
       "x": 217.9,
       "y": 478,
       "pageIndex": 1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 502.2,
+      "y": 476.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 502.2,
+      "y": 575.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 502.2,
+      "y": 675.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 502.7,
+      "y": 544.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 502.7,
+      "y": 620.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 502.7,
+      "y": 720.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 5,
+      "label": "[6쪽] 동의함 체크",
+      "x": 501.9,
+      "y": 348.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 5,
+      "label": "[6쪽] 동의함 체크",
+      "x": 501.9,
+      "y": 415.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 5,
+      "label": "[6쪽] 동의함 체크",
+      "x": 501.9,
+      "y": 504.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 6,
+      "label": "[7쪽] 동의함 체크",
+      "x": 502.2,
+      "y": 554.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 6,
+      "label": "[7쪽] 동의함 체크",
+      "x": 502.2,
+      "y": 626.2
     }
   ],
   "signature": {
@@ -5218,6 +6569,55 @@ window.CLAIM_COORD_MAPS["aia-life"] = {
       "label": "심사현황 안내신청 — 문자",
       "x": 153,
       "y": 325
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 516.0,
+      "y": 401.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 516.0,
+      "y": 464.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 516.0,
+      "y": 541.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 516.0,
+      "y": 252.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 516.0,
+      "y": 319.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 516.0,
+      "y": 395.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 516.0,
+      "y": 761.5
     }
   ],
   "signature": {
@@ -5491,6 +6891,167 @@ window.CLAIM_COORD_MAPS["fubon-hyundai-life"] = {
       "label": "분할보험금 수령 — 일시금",
       "x": 106.7,
       "y": 517.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 439.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 460.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 539.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 560.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 653.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 675.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 534.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 550.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 623.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 639.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 726.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 741.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 537.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 559.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 627.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 649.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 291.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 306.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 350.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 366.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 441.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 457.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 530.5,
+      "y": 532.5
     }
   ],
   "signature": {
@@ -5777,6 +7338,83 @@ window.CLAIM_COORD_MAPS["chubb-general"] = {
       "label": "일부청구 — 진단비",
       "x": 228.9,
       "y": 564.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 507.2,
+      "y": 452.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 507.2,
+      "y": 519.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 507.2,
+      "y": 637.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 507.2,
+      "y": 497.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 507.2,
+      "y": 561.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 507.2,
+      "y": 653.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 507.2,
+      "y": 313.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 507.2,
+      "y": 350.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 507.2,
+      "y": 556.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 507.2,
+      "y": 597.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 507.2,
+      "y": 651.9
     }
   ],
   "signature": {
@@ -5874,7 +7512,7 @@ window.CLAIM_COORD_MAPS["kb-fire"] = {
       "h": 18,
       "fs": 9,
       "weight": 600,
-      "when": "beneficiaryDiff"
+      "when": "notifyOther"
     },
     {
       "k": "beneficiaryRelation",
@@ -5885,7 +7523,7 @@ window.CLAIM_COORD_MAPS["kb-fire"] = {
       "h": 18,
       "fs": 9,
       "weight": 600,
-      "when": "beneficiaryDiff"
+      "when": "notifyOther"
     },
     {
       "k": "onsetY",
@@ -6038,17 +7676,68 @@ window.CLAIM_COORD_MAPS["kb-fire"] = {
       "h": 22,
       "fs": 9.6,
       "weight": 700
+    },
+    {
+      "k": "address",
+      "label": "주소",
+      "x": 111.2,
+      "y": 151.7,
+      "w": 348,
+      "h": 22,
+      "fs": 9.4,
+      "weight": 600
+    },
+    {
+      "k": "contractorName",
+      "label": "보험계약자 성명",
+      "x": 111.2,
+      "y": 183.7,
+      "w": 65.4,
+      "h": 25.4,
+      "fs": 9.8,
+      "weight": 700
+    },
+    {
+      "k": "contractorRrn",
+      "label": "보험계약자 주민등록번호",
+      "x": 227.9,
+      "y": 181.9,
+      "w": 328.9,
+      "h": 21.6,
+      "fs": 14.0,
+      "weight": 700,
+      "xs": [
+        237.4,
+        262.1,
+        286.6,
+        311.0,
+        335.9,
+        360.6,
+        399.1,
+        424.1,
+        448.6,
+        473.4,
+        498.2,
+        523.0,
+        547.2
+      ]
     }
   ],
   "ticks": [
     {
-      "when": "beneficiarySame",
+      "when": "notifyInsured",
       "label": "보상안내 받으실 분 — 피보험자",
       "x": 209.4,
       "y": 223.3
     },
     {
-      "when": "beneficiaryDiff",
+      "when": "notifyContractor",
+      "label": "보상안내 받으실 분 — 보험계약자(미성년자)",
+      "x": 102.5,
+      "y": 223.3
+    },
+    {
+      "when": "notifyOther",
       "label": "보상안내 받으실 분 — 기타",
       "x": 320.6,
       "y": 223.3
@@ -6094,6 +7783,83 @@ window.CLAIM_COORD_MAPS["kb-fire"] = {
       "label": "일부청구시 청구담보 진단",
       "x": 229.6,
       "y": 564.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 532.3,
+      "y": 328.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 531.8,
+      "y": 405.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 531.5,
+      "y": 491.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 530.6,
+      "y": 305.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 530.6,
+      "y": 218.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 530.6,
+      "y": 139.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 530.6,
+      "y": 717.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 530.6,
+      "y": 641.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 527.4,
+      "y": 391.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 528.4,
+      "y": 280.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 528.4,
+      "y": 252.9
     }
   ],
   "signature": {
@@ -6415,6 +8181,83 @@ window.CLAIM_COORD_MAPS["meritz-fire"] = {
       "label": "추가 안내방법 — E-mail",
       "x": 104,
       "y": 237
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 483.2,
+      "y": 283.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 483.2,
+      "y": 354.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 483.2,
+      "y": 445.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 506.3,
+      "y": 76.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 506.3,
+      "y": 142.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 506.3,
+      "y": 222.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 491.8,
+      "y": 616.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 506.3,
+      "y": 715.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 506.3,
+      "y": 230.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 506.3,
+      "y": 282.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 506.3,
+      "y": 365.0
     }
   ],
   "signature": {
@@ -7036,6 +8879,76 @@ window.CLAIM_COORD_MAPS["hanwha-general"] = {
       "label": "청구담보 진단비",
       "x": 333.4,
       "y": 349
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 525.7,
+      "y": 316.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 525.7,
+      "y": 363.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 525.7,
+      "y": 423.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 526.1,
+      "y": 112.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 527.5,
+      "y": 159.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 526.1,
+      "y": 226.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 526.1,
+      "y": 312.2
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 526.0,
+      "y": 537.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 526.0,
+      "y": 571.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 526.0,
+      "y": 622.0
     }
   ],
   "signature": {
@@ -7294,6 +9207,20 @@ window.CLAIM_COORD_MAPS["heungkuk-fire"] = {
       "label": "청구유형 암",
       "x": 232.5,
       "y": 370.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 511.4,
+      "y": 693.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 511.4,
+      "y": 729.1
     }
   ],
   "signature": {
@@ -7597,6 +9524,83 @@ window.CLAIM_COORD_MAPS["nh-fire"] = {
       "label": "사고유형 상해",
       "x": 191.2,
       "y": 436.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 500.1,
+      "y": 495.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 500.1,
+      "y": 601.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 500.1,
+      "y": 729.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 490.5,
+      "y": 521.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 490.5,
+      "y": 619.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 490.5,
+      "y": 727.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 500.8,
+      "y": 593.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 500.8,
+      "y": 731.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 499.9,
+      "y": 333.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 499.9,
+      "y": 436.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 499.9,
+      "y": 629.3
     }
   ],
   "signature": {
@@ -7879,6 +9883,83 @@ window.CLAIM_COORD_MAPS["aig-general"] = {
       "label": "안내 수신 동의",
       "x": 513,
       "y": 778
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 517.1,
+      "y": 493.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 517.1,
+      "y": 599.4
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 517.0,
+      "y": 742.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 5,
+      "label": "[6쪽] 동의함 체크",
+      "x": 517.1,
+      "y": 117.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 5,
+      "label": "[6쪽] 동의함 체크",
+      "x": 517.1,
+      "y": 231.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 5,
+      "label": "[6쪽] 동의함 체크",
+      "x": 517.0,
+      "y": 383.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 6,
+      "label": "[7쪽] 동의함 체크 2",
+      "x": 517.1,
+      "y": 117.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 6,
+      "label": "[7쪽] 동의함 체크",
+      "x": 517.1,
+      "y": 206.7
+    },
+    {
+      "when": "consent",
+      "pageIndex": 6,
+      "label": "[7쪽] 동의함 체크",
+      "x": 517.3,
+      "y": 320.3
+    },
+    {
+      "when": "consent",
+      "pageIndex": 7,
+      "label": "[8쪽] 동의함 체크",
+      "x": 517.1,
+      "y": 559.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 7,
+      "label": "[8쪽] 동의함 체크",
+      "x": 517.0,
+      "y": 661.7
     }
   ],
   "signature": {
@@ -8130,6 +10211,83 @@ window.CLAIM_COORD_MAPS["hana-insurance"] = {
       "label": "담보 실손의료비",
       "x": 514.5,
       "y": 469.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 473.4,
+      "y": 389.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 473.4,
+      "y": 452.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 1,
+      "label": "[2쪽] 동의함 체크",
+      "x": 473.4,
+      "y": 544.8
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 473.4,
+      "y": 546.5
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 473.4,
+      "y": 611.9
+    },
+    {
+      "when": "consent",
+      "pageIndex": 2,
+      "label": "[3쪽] 동의함 체크",
+      "x": 474.8,
+      "y": 705.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 476.2,
+      "y": 480.6
+    },
+    {
+      "when": "consent",
+      "pageIndex": 3,
+      "label": "[4쪽] 동의함 체크",
+      "x": 476.2,
+      "y": 543.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 473.4,
+      "y": 282.0
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 473.4,
+      "y": 333.1
+    },
+    {
+      "when": "consent",
+      "pageIndex": 4,
+      "label": "[5쪽] 동의함 체크",
+      "x": 473.4,
+      "y": 401.7
     }
   ],
   "signature": {
