@@ -54,6 +54,7 @@
   .badge--warn { color: var(--warn); background: var(--warn-bg); border: 1px solid rgba(212, 170, 79, .55); }
   .badge--gray { color: var(--muted); background: #F3F5F4; border: 1px solid var(--line); }
   .badge--er { color: var(--danger); background: var(--danger-bg); border: 1px solid rgba(178, 58, 40, .35); }
+  .badge--aid { color: #1B4FB0; background: #EEF3FF; border: 1px solid rgba(27, 79, 176, .25); }
   .case-item__meta { margin-top: 4px; font-size: 12px; color: var(--body); line-height: 1.5; }
   .case-item__meta b { color: var(--green); font-weight: 700; }
   .case-item__foot { margin-top: 5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); }
@@ -72,8 +73,9 @@
   .pill--ins { background: var(--tint); border-color: var(--bd-gold); }
   .pill--type { background: var(--gold-tint); border-color: var(--bd-gold); color: var(--gold-ink); }
   .pill--er { background: var(--danger-bg); border-color: rgba(178, 58, 40, .35); color: var(--danger); }
+  .pill--aid { background: #EEF3FF; border-color: rgba(27, 79, 176, .35); color: #1B4FB0; }
   .case-head__actions { display: flex; gap: 6px; flex-wrap: wrap; }
-  .case-head__quick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .case-head__quick { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
   .quick { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; min-width: 0; }
   .quick span { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
   .quick b { display: block; font-size: 13px; font-weight: 800; color: var(--ink); margin-top: 1px; overflow-wrap: anywhere; }
@@ -622,6 +624,10 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     rec.insurers = resolveInsurerIds(base, item);
     if (!rec.insurerNames || !rec.insurerNames.length) rec.insurerNames = C.namesForInsurers(rec.insurers);
     if (!rec.insured || !rec.insured.name) rec.insured = { name: item.name || '', birth: item.birth || '', phone: item.phone || '' };
+    if (rec.insured && typeof rec.insured.medicalAid === 'undefined') {
+      if (typeof item.medicalAid !== 'undefined') rec.insured.medicalAid = !!item.medicalAid;
+      else if (typeof base.medicalAid !== 'undefined') rec.insured.medicalAid = !!base.medicalAid;
+    }
     if (!rec.beneficiary) rec.beneficiary = { different: false, name: '', relation: '', phone: '' };
     if (!rec.account) rec.account = parseAccountText_(item.accountText);
     if (!base.claim || !base.claim.cause) {
@@ -799,7 +805,7 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
       return '<button type="button" class="case-item' + (active ? ' is-active' : '') + '" data-id="' + C.esc(r.id) + '">' +
         '<div class="case-item__top"><span class="case-item__name">' + C.esc(r.insured ? r.insured.name : '-') + '</span>' + badge +
         (miss ? '<span class="badge badge--warn">누락 ' + miss + '</span>' : '<span class="badge badge--ok">서류 충족</span>') + '</div>' +
-        '<div class="case-item__meta"><b>' + C.esc(names[0] || '-') + (names.length > 1 ? ' 외 ' + (names.length - 1) + '곳' : '') + '</b> · ' + C.esc((r.claim || {}).cause || '') + ' · ' + C.esc(((r.claim || {}).types || []).join('·')) + (((r.claim || {}).er) ? ' · 응급실' : '') + '</div>' +
+        '<div class="case-item__meta"><b>' + C.esc(names[0] || '-') + (names.length > 1 ? ' 외 ' + (names.length - 1) + '곳' : '') + '</b> · ' + C.esc((r.claim || {}).cause || '') + ' · ' + C.esc(((r.claim || {}).types || []).join('·')) + (((r.claim || {}).er) ? ' · 응급실' : '') + ((r.insured && r.insured.medicalAid) ? ' · 의료급여' : '') + '</div>' +
         '<div class="case-item__foot"><span>' + C.isoToKst(r.createdAt, true) + '</span><span>' + C.esc(String(r.id).replace('CLM-', '')) + '</span></div>' +
         '</button>';
     }).join('');
@@ -925,6 +931,7 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     var cause = claim.cause || '-';
     var types = claim.types || [];
     var er = !!claim.er;
+    var medAid = !!ins.medicalAid;
 
     var missing = missingDocs(r);
     var okCount = req.docs.length - missing.length;
@@ -940,7 +947,7 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
         '<div class="case-head__chips">' + ((r.insurers || []).length ? (r.insurers || []).map(function (id) {
           var i = C.getInsurer(id); if (!i) return '';
           return '<span class="pill pill--ins">' + C.esc(i.name) + (i.formId ? ' · 자동 기입 ✓' : ' · 공식 양식 합본') + '</span>';
-        }).join('') : (r.insurerNames || []).map(function (n) { return '<span class="pill pill--ins">' + C.esc(n) + '</span>'; }).join('')) + types.map(function (t) { return '<span class="pill pill--type">' + C.esc(t) + '</span>'; }).join('') + (er ? '<span class="pill pill--er">응급실 방문</span>' : '') + '</div></div>' +
+        }).join('') : (r.insurerNames || []).map(function (n) { return '<span class="pill pill--ins">' + C.esc(n) + '</span>'; }).join('')) + types.map(function (t) { return '<span class="pill pill--type">' + C.esc(t) + '</span>'; }).join('') + (er ? '<span class="pill pill--er">응급실 방문</span>' : '') + (medAid ? '<span class="pill pill--aid">의료급여 수급권자</span>' : '') + '</div></div>' +
         '<div class="case-head__actions">' +
           (r.folderUrl ? '<a class="btn btn--ghost btn--sm" href="' + C.esc(r.folderUrl) + '" target="_blank" rel="noopener">드라이브 폴더 열기 ↗</a>' : '') +
           '<button type="button" class="btn btn--ghost btn--sm" id="btn-export-customer">고객 내역 저장(JSON)</button>' +
@@ -953,6 +960,7 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
         '<div class="quick"><span>치료 병원</span><b>' + C.esc(claim.hospital || '-') + '</b></div>' +
         '<div class="quick"><span>수익자</span><b>' + C.esc(benName || '-') + (benSame ? ' (본인)' : ' (' + C.esc(ben.relation || '') + ')') + '</b></div>' +
         '<div class="quick"><span>응급실 방문</span><b>' + (er ? '예' : '아니오') + '</b></div>' +
+        '<div class="quick"><span>의료급여 수급권자</span><b>' + (medAid ? '예' : '아니오') + '</b></div>' +
       '</div></div>';
 
     /* ---------- 왼쪽 열: 고객 정보 / 청구 내용 / 계좌·서명 ---------- */
@@ -969,6 +977,7 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
         ((r.contractor && r.contractor.different && (r.contractor.name || r.contractor.rrn)) ? '<dt>계약자</dt><dd>' + C.esc(r.contractor.name || '-') + (r.contractor.relation ? ' (' + C.esc(r.contractor.relation) + ')' : '') + '<small>' + C.esc((function (cd) { cd = C.digits(cd || ''); return cd.length === 13 ? cd.slice(0, 6) + '-*******' : (cd ? cd.slice(0, 6) + '-*******' : '주민등록번호 미입력'); })(r.contractor.rrn)) + '</small></dd>' : '') +
         (r.minor ? '<dt>미성년자</dt><dd><span class="badge badge--warn">법정대리인 서명</span><small>피보험자 미성년자 — 계약자(부모)가 법정대리인으로 서명</small></dd>' : '') +
         ((r.business && r.business.active) ? '<dt>사업자 계약자</dt><dd>' + C.esc(r.business.name || '-') + '<small>사업자등록번호 ' + C.esc(r.business.regNo || '-') + '</small></dd>' : '') +
+        '<dt>의료급여 수급권자</dt><dd>' + (medAid ? '<span class="badge badge--aid">해당</span><small>공식 청구서의 의료급여 수급권자 칸에 ‘예’로 체크됩니다</small>' : '아니오') + '</dd>' +
         '<dt>수익자</dt><dd>' + (benSame ? '피보험자와 동일' : C.esc(ben.name || '-') + ' (' + C.esc(ben.relation || '-') + ')' + (ben.phone ? '<small>' + C.esc(ben.phone) + '</small>' : '')) + '</dd>' +
         '<dt>입금 계좌</dt><dd>' + (acct.autoTransfer ? '<span class="badge badge--ok">자동이체 계좌 수령</span><small>보험료 자동이체 계좌로 받습니다' + (acct.holder ? ' · 예금주 ' + C.esc(acct.holder) : '') + '</small>' : C.esc(acct.bank || '-') + ' <span class="acct-num">' + C.esc(acct.number || '-') + '</span><small>예금주 ' + C.esc(acct.holder || '-') + '</small>') + '</dd>' +
         '<dt>작성자</dt><dd>' + C.esc(writer.name || '-') + ' <small>' + C.esc(writer.relation || '') + '</small></dd>' +
@@ -1915,7 +1924,7 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     var ins = r.insured || {}, ben = r.beneficiary || {}, acct = r.account || {}, claim = r.claim || {}, ag = r.agent || {}, wr = r.writer || {}, biz = r.business || {}, lia = r.liability || null;
     var rrnD = C.digits(ins.rrn || '');
     var rrnMask = rrnD.length >= 6 ? (rrnD.slice(0, 6) + '-*******') : '';
-    var insOut = { name: ins.name || '', birth: ins.birth || '', rrn: rrnMask, phone: ins.phone || '', minor: !!r.minor };
+    var insOut = { name: ins.name || '', birth: ins.birth || '', rrn: rrnMask, phone: ins.phone || '', minor: !!r.minor, medicalAid: !!ins.medicalAid };
     /* 암호문이 있으면 함께 담는다 — 불러올 때 보호 비밀번호로만 풀린다 */
     if (ins.rrnEnc && typeof ins.rrnEnc === 'object') insOut.rrnEnc = ins.rrnEnc;
     var dc = {};

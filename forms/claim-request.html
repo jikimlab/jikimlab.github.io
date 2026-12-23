@@ -181,6 +181,11 @@
         </div>
 
         <div class="field">
+          <label class="inline-check" style="margin-top:0"><input type="checkbox" id="f-medical-aid"> 의료급여 수급권자 해당 <small style="font-weight:600;color:var(--muted)">해당하는 경우에만 체크해 주세요.</small></label>
+          <p class="field__hint">해당하면 보험사 공식 청구서의 의료급여 수급권자 칸에 ‘예’로, 해당하지 않으면 ‘아니오’로 체크됩니다.</p>
+        </div>
+
+        <div class="field">
           <span class="field__label">보험금 수령인(수익자)</span>
           <div class="seg" role="radiogroup" aria-label="수익자가 피보험자와 같은지">
             <label class="seg__btn"><input type="radio" name="ben-same" value="same" checked><span>피보험자와 같아요</span></label>
@@ -1225,7 +1230,7 @@
         id: C.makeId(), createdAt: nowIso, source: 'request', status: '신규', sent: false,
         insurers: state.insurers.slice(),
         insurerNames: C.namesForInsurers(state.insurers),
-        insured: { name: val('#f-ins-name'), rrn: C.formatRrn(rrnDigits()), birth: rrnBirth(), phone: val('#f-ins-phone'), address: val('#f-address') },
+        insured: { name: val('#f-ins-name'), rrn: C.formatRrn(rrnDigits()), birth: rrnBirth(), phone: val('#f-ins-phone'), address: val('#f-address'), medicalAid: $('#f-medical-aid').checked },
         address: val('#f-address'),
         contractor: $('#f-cont-diff').checked ? { different: true, name: val('#f-cont-name'), rrn: C.formatRrn(contRrnDigits()), birth: C.birthFromRrn(contRrnDigits()), relation: val('#f-cont-rel') } : { different: false, name: '', rrn: '', birth: '', relation: '' },
         minor: minorOn,
@@ -1337,6 +1342,7 @@
     $('#f-agent-agency').value = '프라임에셋';
     $('#f-ins-rrn2').type = 'password'; $('#rrn-eye').textContent = '보기'; $('#rrn-eye').setAttribute('aria-pressed', 'false');
     state.insurers = []; state.beneficiaryDiff = false; state.cause = ''; state.types = []; state.docChecked = {}; state.attachments = []; state.consent = '';
+    $('#f-medical-aid').checked = false;
     state.minor = false; state.business = false; state.autoTransfer = false; state.liabilityDamage = '';
     state.signature = null; currentRecord = null;
     pad.clear();

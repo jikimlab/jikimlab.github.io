@@ -58,6 +58,8 @@ window.CLAIM_COORD_MAPS['db-fire'] = {
       { k: 'beneficiaryFullName', label: '[5쪽] 보험수익자(성명)', pageIndex: 4, x: 415, y: 699.8, w: 52, h: 18, fs: 9.4, weight: 600 }
     ],
     ticks: [
+      { when: 'medAid:yes', label: '의료급여 수급권자 — 대상', x: 487.1, y: 142.6 },
+      { when: 'medAid:no', label: '의료급여 수급권자 — 비대상', x: 523.2, y: 142.6 },
       { when: 'cause:질병', label: '사고유형 질병', x: 169, y: 344.1 },
       { when: 'cause:상해', label: '사고유형 상해', x: 128.5, y: 344.1 },
       { when: 'always', label: '접수종류 최초청구', x: 404.3, y: 344.1 },
@@ -128,6 +130,8 @@ window.CLAIM_COORD_MAPS['samsung-fire'] = {
       { k: 'beneficiaryFullName', label: '보험수익자(성명)', x: 434, y: 684.5, w: 44, h: 14, fs: 9.2, weight: 600 }
     ],
     ticks: [
+      { when: 'medAid:yes', label: '의료급여 수급권자 — 예', x: 493.3, y: 204.9 },
+      { when: 'medAid:no', label: '의료급여 수급권자 — 아니오', x: 529.2, y: 204.9 },
       { when: 'always', label: '안내방법 — 문자메시지', x: 198.2, y: 245.5 },
       { when: 'cause:질병', label: '사고유형 질병', x: 191.3, y: 312.5 },
       { when: 'cause:상해', label: '사고유형 상해', x: 154.2, y: 312.5 },
@@ -203,6 +207,8 @@ window.CLAIM_COORD_MAPS['hyundai-marine'] = {
       { k: 'contractorName', label: '[5쪽] 동의자 법정대리인 성명', when: 'minor', pageIndex: 4, x: 234, y: 534, w: 132, h: 24, fs: 11, weight: 600, align: 'center', bg: '#ffffff' }
     ],
     ticks: [
+      { when: 'medAid:yes', label: '의료급여 수급권자 — 예', x: 289.8, y: 253.2 },
+      { when: 'medAid:no', label: '의료급여 수급권자 — 아니오', x: 330.1, y: 253.2 },
       { when: 'notifyInsured', label: '보험금 처리안내 대상 — 피보험자', x: 136.0, y: 321.0 },
       { when: 'notifyContractor', label: '보험금 처리안내 대상 — 계약자(미성년자)', x: 212.4, y: 321.0 },
       { when: 'notifyOther', label: '보험금 처리안내 대상 — 기타', x: 278.8, y: 321.0 },
@@ -396,6 +402,9 @@ window.evalTickWhen = function (when, record, values) {
   if (when === 'notifyInsured' || when === 'sigInsured') return !minor && !diff;  /* 미성년자는 피보험자로 안내·서명하지 않는다 */
   if (when === 'notifyOther') return !minor && diff;
   if (when === 'sigBeneficiary') return true;
+  var insured = record.insured || {};
+  if (when === 'medAid:yes') return insured.medicalAid === true;   /* 의료급여 수급권자 해당 */
+  if (when === 'medAid:no') return insured.medicalAid === false;   /* 의료급여 수급권자 해당하지 않음이 명시된 경우만 */
   if (when.indexOf('cause:') === 0) return claim.cause === when.slice(6);
   if (when.indexOf('type:') === 0) return types.indexOf(when.slice(5)) >= 0;
   if (when.indexOf('typeAny:') === 0) {

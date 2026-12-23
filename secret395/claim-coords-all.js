@@ -211,6 +211,18 @@ window.CLAIM_COORD_MAPS["samsung-life"] = {
   ],
   "ticks": [
     {
+      "when": "medAid:yes",
+      "label": "의료급여 수급권자 — 예",
+      "x": 529.9,
+      "y": 116.9
+    },
+    {
+      "when": "medAid:no",
+      "label": "의료급여 수급권자 — 아니오",
+      "x": 529.9,
+      "y": 133.9
+    },
+    {
       "when": "cause:질병",
       "label": "청구사유 유형 질병",
       "x": 125.4,
@@ -786,6 +798,18 @@ window.CLAIM_COORD_MAPS["hanwha-life"] = {
   ],
   "ticks": [
     {
+      "when": "medAid:yes",
+      "label": "의료급여 수급권자 — 예",
+      "x": 129.8,
+      "y": 184.2
+    },
+    {
+      "when": "medAid:no",
+      "label": "의료급여 수급권자 — 아니오",
+      "x": 157.0,
+      "y": 184.2
+    },
+    {
       "when": "cause:질병",
       "label": "청구유형 질병",
       "x": 134,
@@ -1047,6 +1071,18 @@ window.CLAIM_COORD_MAPS["nh-life"] = {
     }
   ],
   "ticks": [
+    {
+      "when": "medAid:yes",
+      "label": "의료급여 수급권자 — 예",
+      "x": 536.2,
+      "y": 194.4
+    },
+    {
+      "when": "medAid:no",
+      "label": "의료급여 수급권자 — 아니오",
+      "x": 536.2,
+      "y": 209.1
+    },
     {
       "when": "cause:질병",
       "label": "사고유형 질병",
@@ -1375,6 +1411,18 @@ window.CLAIM_COORD_MAPS["tongyang-life"] = {
     }
   ],
   "ticks": [
+    {
+      "when": "medAid:yes",
+      "label": "의료급여 수급권자 — 예",
+      "x": 491.0,
+      "y": 520.9
+    },
+    {
+      "when": "medAid:no",
+      "label": "의료급여 수급권자 — 아니오",
+      "x": 521.8,
+      "y": 520.9
+    },
     {
       "when": "always",
       "label": "보험금 지급사유 안내 — 신청",
@@ -2161,6 +2209,18 @@ window.CLAIM_COORD_MAPS["db-life"] = {
   ],
   "ticks": [
     {
+      "when": "medAid:yes",
+      "label": "의료급여 수급권자 — 예",
+      "x": 228.7,
+      "y": 563.1
+    },
+    {
+      "when": "medAid:no",
+      "label": "의료급여 수급권자 — 아니오",
+      "x": 269.5,
+      "y": 563.1
+    },
+    {
       "when": "cause:질병",
       "label": "청구원인 질병",
       "x": 102.7,
@@ -2512,6 +2572,18 @@ window.CLAIM_COORD_MAPS["miraeasset-life"] = {
   ],
   "ticks": [
     {
+      "when": "medAid:yes",
+      "label": "의료급여 수급권자 — 해당",
+      "x": 437.5,
+      "y": 96.9
+    },
+    {
+      "when": "medAid:no",
+      "label": "의료급여 수급권자 — 비해당",
+      "x": 490.5,
+      "y": 96.9
+    },
+    {
       "when": "always",
       "label": "지급병명 문자발송 — 신청",
       "x": 271,
@@ -2770,6 +2842,18 @@ window.CLAIM_COORD_MAPS["kyobo-life"] = {
     }
   ],
   "ticks": [
+    {
+      "when": "medAid:yes",
+      "label": "의료급여 수급권자 — 예",
+      "x": 199.8,
+      "y": 114.4
+    },
+    {
+      "when": "medAid:no",
+      "label": "의료급여 수급권자 — 아니오",
+      "x": 238.7,
+      "y": 114.4
+    },
     {
       "when": "type:실손",
       "label": "청구내용 실손의료비",
@@ -3099,6 +3183,12 @@ window.CLAIM_COORD_MAPS["kb-life"] = {
   ],
   "ticks": [
     {
+      "when": "medAid:yes",
+      "label": "의료급여 수급권자 — 대상",
+      "x": 93.3,
+      "y": 258.9
+    },
+    {
       "when": "type:수술",
       "label": "청구사유 수술",
       "x": 94.8,
@@ -3406,6 +3496,18 @@ window.CLAIM_COORD_MAPS["kdb-life"] = {
     }
   ],
   "ticks": [
+    {
+      "when": "medAid:yes",
+      "label": "의료급여 수급권자 — 대상",
+      "x": 307.4,
+      "y": 128.6
+    },
+    {
+      "when": "medAid:no",
+      "label": "의료급여 수급권자 — 비대상",
+      "x": 343.0,
+      "y": 128.5
+    },
     {
       "when": "always",
       "label": "기초정보안내 — 서면+문자",
@@ -3879,6 +3981,18 @@ window.CLAIM_COORD_MAPS["im-life"] = {
   ],
   "ticks": [
     {
+      "when": "medAid:yes",
+      "label": "의료급여 수급권자 — Y",
+      "x": 257.7,
+      "y": 263.9
+    },
+    {
+      "when": "medAid:no",
+      "label": "의료급여 수급권자 — N",
+      "x": 278.9,
+      "y": 263.9
+    },
+    {
       "when": "cause:질병",
       "label": "발생원인 질병",
       "x": 100.4,
@@ -4196,6 +4310,18 @@ window.CLAIM_COORD_MAPS["heungkuk-life"] = {
   ],
   "ticks": [
     {
+      "when": "medAid:yes",
+      "label": "의료수급권자 — 해당",
+      "x": 477.7,
+      "y": 565.5
+    },
+    {
+      "when": "medAid:no",
+      "label": "의료수급권자 — 비해당",
+      "x": 744.3,
+      "y": 565.5
+    },
+    {
       "when": "beneficiarySame",
       "label": "피보험자와의 관계 — 본인",
       "x": 477,
@@ -4478,6 +4604,18 @@ window.CLAIM_COORD_MAPS["abl-life"] = {
     }
   ],
   "ticks": [
+    {
+      "when": "medAid:yes",
+      "label": "의료수급권자 — 예",
+      "x": 179.9,
+      "y": 134.3
+    },
+    {
+      "when": "medAid:no",
+      "label": "의료수급권자 — 아니오",
+      "x": 213.8,
+      "y": 134.3
+    },
     {
       "when": "always",
       "label": "사고분할보험금 — 일시금",
@@ -4912,6 +5050,18 @@ window.CLAIM_COORD_MAPS["lina-life"] = {
     }
   ],
   "ticks": [
+    {
+      "when": "medAid:yes",
+      "label": "의료수급권자 — 해당",
+      "x": 405.2,
+      "y": 601.8
+    },
+    {
+      "when": "medAid:no",
+      "label": "의료수급권자 — 비해당",
+      "x": 441.5,
+      "y": 601.8
+    },
     {
       "when": "cause:질병",
       "label": "유형 질병",
@@ -5459,6 +5609,12 @@ window.CLAIM_COORD_MAPS["shinhan-life"] = {
     }
   ],
   "ticks": [
+    {
+      "when": "medAid:yes",
+      "label": "의료급여 수급권자 — 대상",
+      "x": 106.0,
+      "y": 287.6
+    },
     {
       "when": "cause:질병",
       "label": "발생원인 질병",
@@ -6541,6 +6697,12 @@ window.CLAIM_COORD_MAPS["aia-life"] = {
   ],
   "ticks": [
     {
+      "when": "medAid:yes",
+      "label": "의료수급권자 — 예",
+      "x": 551.0,
+      "y": 331.0
+    },
+    {
       "when": "cause:질병",
       "label": "청구유형 질병",
       "x": 103,
@@ -6850,6 +7012,18 @@ window.CLAIM_COORD_MAPS["fubon-hyundai-life"] = {
     }
   ],
   "ticks": [
+    {
+      "when": "medAid:yes",
+      "label": "의료급여 수급권자 — 대상",
+      "x": 106.6,
+      "y": 501.6
+    },
+    {
+      "when": "medAid:no",
+      "label": "의료급여 수급권자 — 비대상",
+      "x": 147.8,
+      "y": 501.6
+    },
     {
       "when": "always",
       "label": "청구범위 — 전체보험금 청구",
@@ -7316,6 +7490,18 @@ window.CLAIM_COORD_MAPS["chubb-general"] = {
   ],
   "ticks": [
     {
+      "when": "medAid:yes",
+      "label": "의료수급권자 — 대상",
+      "x": 463.0,
+      "y": 177.8
+    },
+    {
+      "when": "medAid:no",
+      "label": "의료수급권자 — 비대상",
+      "x": 504.9,
+      "y": 177.8
+    },
+    {
       "when": "always",
       "label": "보상관련 안내 — 수익자",
       "x": 227.6,
@@ -7760,6 +7946,12 @@ window.CLAIM_COORD_MAPS["kb-fire"] = {
   ],
   "ticks": [
     {
+      "when": "medAid:yes",
+      "label": "의료급여 수급권자 — 대상",
+      "x": 526.5,
+      "y": 163.4
+    },
+    {
       "when": "notifyInsured",
       "label": "보상안내 받으실 분 — 피보험자",
       "x": 209.4,
@@ -8187,6 +8379,18 @@ window.CLAIM_COORD_MAPS["meritz-fire"] = {
   ],
   "ticks": [
     {
+      "when": "medAid:yes",
+      "label": "의료급여 수급권자 — 대상",
+      "x": 243.0,
+      "y": 160.0
+    },
+    {
+      "when": "medAid:no",
+      "label": "의료급여 수급권자 — 대상아님",
+      "x": 315.0,
+      "y": 160.0
+    },
+    {
       "when": "cause:질병",
       "label": "사고유형 질병",
       "x": 86,
@@ -8586,6 +8790,18 @@ window.CLAIM_COORD_MAPS["lotte-general"] = {
   ],
   "ticks": [
     {
+      "when": "medAid:yes",
+      "label": "의료비 수급권자 — 예",
+      "x": 479.0,
+      "y": 247.0
+    },
+    {
+      "when": "medAid:no",
+      "label": "의료비 수급권자 — 아니오",
+      "x": 508.7,
+      "y": 247.0
+    },
+    {
       "when": "cause:질병",
       "label": "사고 관련사항 질병",
       "x": 114,
@@ -8878,6 +9094,12 @@ window.CLAIM_COORD_MAPS["hanwha-general"] = {
     }
   ],
   "ticks": [
+    {
+      "when": "medAid:yes",
+      "label": "의료급여 수급권자 — 대상",
+      "x": 519.9,
+      "y": 172.8
+    },
     {
       "when": "always",
       "label": "보상관련 안내 — 알림톡(문자)",
@@ -9560,6 +9782,18 @@ window.CLAIM_COORD_MAPS["nh-fire"] = {
   ],
   "ticks": [
     {
+      "when": "medAid:yes",
+      "label": "의료급여 수급권자 — 대상",
+      "x": 162.6,
+      "y": 226.6
+    },
+    {
+      "when": "medAid:no",
+      "label": "의료급여 수급권자 — 대상아님",
+      "x": 216.3,
+      "y": 226.6
+    },
+    {
       "when": "cause:질병",
       "label": "사고유형 질병",
       "x": 123.9,
@@ -9888,6 +10122,18 @@ window.CLAIM_COORD_MAPS["aig-general"] = {
     }
   ],
   "ticks": [
+    {
+      "when": "medAid:yes",
+      "label": "의료급여 수급권자 — 예",
+      "x": 515.2,
+      "y": 142.8
+    },
+    {
+      "when": "medAid:no",
+      "label": "의료급여 수급권자 — 아니오",
+      "x": 541.2,
+      "y": 142.8
+    },
     {
       "when": "cause:질병",
       "label": "사고유형 질병",
