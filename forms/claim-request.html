@@ -356,6 +356,10 @@
           </div>
           <p class="field__hint">실손(의료비)은 통원·입원·수술 중 받은 치료와 함께 선택하시면 됩니다.</p>
         </div>
+        <div class="field" id="field-er">
+          <label class="inline-check"><input type="checkbox" id="f-er"> 응급실 방문 <small>(통원·입원과 별도로 체크)</small></label>
+          <p class="field__hint">응급실에 다녀오셨다면 통원·입원 청구와 상관없이 따로 체크해 주세요.</p>
+        </div>
         <div class="field">
           <label class="field__label" for="f-diagnosis" id="l-diagnosis">진단명 / 진료 사유 <small style="font-weight:600;color:var(--muted)">(선택)</small></label>
           <input class="input" id="f-diagnosis" type="text" placeholder="예: 급성 기관지염 (J20.9), 우측 손목 골절">
@@ -1198,7 +1202,7 @@
         business: bizOn ? { active: true, name: val('#f-biz-name'), regNo: val('#f-biz-no') } : { active: false, name: '', regNo: '' },
         beneficiary: state.beneficiaryDiff ? { different: true, name: val('#f-ben-name'), relation: val('#f-ben-rel'), phone: val('#f-ben-phone') } : { different: false, name: '', relation: '', phone: '' },
         account: { bank: autoAcct ? '' : val('#f-bank'), number: autoAcct ? '' : val('#f-acct'), holder: val('#f-holder'), autoTransfer: autoAcct },
-        claim: { cause: state.cause, types: isLia ? [] : state.types.slice(), additional: $('#f-additional').checked, diagnosis: val('#f-diagnosis'), hospital: val('#f-hospital'), onsetDate: val('#f-onset'), text: val('#f-text') },
+        claim: { cause: state.cause, types: isLia ? [] : state.types.slice(), additional: $('#f-additional').checked, er: $('#f-er').checked, diagnosis: val('#f-diagnosis'), hospital: val('#f-hospital'), onsetDate: val('#f-onset'), text: val('#f-text') },
         liability: isLia ? { active: true, insuranceType: val('#f-lia-type'), damageType: liaDamage, victimName: val('#f-lia-vname'), victimPhone: val('#f-lia-vphone'), place: val('#f-lia-place'), insuredAddress: val('#f-lia-addr'), policyNo: val('#f-lia-policy'), detail: val('#f-lia-detail'), victimConsentDoc: $('#f-lia-consent-doc').checked, compensated: $('#f-lia-paid').checked } : null,
         agent: hasAgent ? { name: agentName, phone: agentPhone, code: agentCode, agency: val('#f-agent-agency') || '프라임에셋', contractNo: agentContract, consent: agentConsent } : null,
         docs: currentRequired().docs.map(function (d) {
@@ -1307,7 +1311,7 @@
       business: bizOn ? { active: true, name: val('#f-biz-name'), regNo: val('#f-biz-no') } : { active: false, name: '', regNo: '' },
       beneficiary: state.beneficiaryDiff ? { different: true, name: val('#f-ben-name'), relation: val('#f-ben-rel'), phone: val('#f-ben-phone') } : { different: false, name: '', relation: '', phone: '' },
       account: { autoTransfer: autoAcct, bank: autoAcct ? '' : val('#f-bank'), number: autoAcct ? '' : val('#f-acct'), holder: val('#f-holder') },
-      claim: { cause: state.cause, types: isLia ? [] : state.types.slice(), additional: $('#f-additional').checked, diagnosis: val('#f-diagnosis'), hospital: val('#f-hospital'), onsetDate: val('#f-onset'), text: val('#f-text') },
+      claim: { cause: state.cause, types: isLia ? [] : state.types.slice(), additional: $('#f-additional').checked, er: $('#f-er').checked, diagnosis: val('#f-diagnosis'), hospital: val('#f-hospital'), onsetDate: val('#f-onset'), text: val('#f-text') },
       liability: isLia ? { active: true, insuranceType: val('#f-lia-type'), damageType: liaDamage, victimName: val('#f-lia-vname'), victimPhone: val('#f-lia-vphone'), place: val('#f-lia-place'), insuredAddress: val('#f-lia-addr'), policyNo: val('#f-lia-policy'), detail: val('#f-lia-detail'), victimConsentDoc: $('#f-lia-consent-doc').checked, compensated: $('#f-lia-paid').checked } : null,
       insurers: state.insurers.slice(),
       insurerNames: C.namesForInsurers(state.insurers),
@@ -1318,7 +1322,7 @@
   }
   function historyEntry() {
     return {
-      at: new Date().toISOString(), cause: state.cause || '', types: state.types.slice(), additional: $('#f-additional').checked,
+      at: new Date().toISOString(), cause: state.cause || '', types: state.types.slice(), additional: $('#f-additional').checked, er: $('#f-er').checked,
       diagnosis: val('#f-diagnosis'), hospital: val('#f-hospital'), onsetDate: val('#f-onset'),
       insurers: C.namesForInsurers(state.insurers), text: val('#f-text').slice(0, 200)
     };
@@ -1329,7 +1333,7 @@
     box.hidden = false;
     var html = '<div class="hist-head">지난 청구 이력 ' + state.history.length + '건 <small style="font-weight:600;color:var(--muted)">(저장 파일에 함께 보관)</small></div><ul class="hist-list">';
     state.history.slice().reverse().forEach(function (h) {
-      var meta = [h.cause || '-', (h.types && h.types.length) ? h.types.join('·') : '', h.additional ? '추가 청구' : ''].filter(function (x) { return !!x; }).join(' · ');
+      var meta = [h.cause || '-', (h.types && h.types.length) ? h.types.join('·') : '', h.er ? '응급실' : '', h.additional ? '추가 청구' : ''].filter(function (x) { return !!x; }).join(' · ');
       var parts = [h.hospital || '', h.diagnosis || ''].filter(function (x) { return !!x; }).join(' · ');
       html += '<li><b>' + C.esc(meta) + '</b>' + (parts ? ' — ' + C.esc(parts) : '') + '<span>' + C.esc(C.isoToKst(h.at, true)) + (h.insurers && h.insurers.length ? ' · ' + C.esc(h.insurers.join(', ')) : '') + '</span></li>';
     });
@@ -1420,6 +1424,7 @@
     state.types = Array.isArray(cl.types) ? cl.types.slice() : [];
     renderTypeChips();
     $('#f-additional').checked = !!cl.additional;
+    $('#f-er').checked = !!cl.er;
     setVal('#f-diagnosis', cl.diagnosis || ''); setVal('#f-hospital', cl.hospital || ''); setVal('#f-onset', cl.onsetDate || ''); setVal('#f-text', cl.text || '');
     var lia = c.liability || {};
     setVal('#f-lia-type', lia.insuranceType || ''); setVal('#f-lia-vname', lia.victimName || ''); setVal('#f-lia-vphone', lia.victimPhone || '');
