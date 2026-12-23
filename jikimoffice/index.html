@@ -783,6 +783,26 @@ html[data-theme="dark"] #view-meeting .k-owner{ background: rgba(197, 160, 89, .
 #view-meeting .text a{ text-decoration: underline; text-underline-offset: 2px; }
 #view-meeting .mn{ display: inline; padding: 1px 5px; border-radius: 6px; font-weight: 800; background: var(--cream); color: var(--deep); }
 
+/* 보내는 중 · 전송 실패 (낙관적 표시) */
+#view-meeting .pend-tag{ display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--cream); color: var(--muted); white-space: nowrap; }
+#view-meeting .pend-tag::before{ content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-right: 4px; animation: pulse 1.1s ease-in-out infinite; }
+#view-meeting .pend-tag.err{ background: #FDECEC; color: #B42318; }
+#view-meeting .pend-tag.err::before{ background: #E5484D; animation: none; }
+html[data-theme="dark"] #view-meeting .pend-tag{ background: rgba(255, 255, 255, .08); color: #C2CBC5; }
+html[data-theme="dark"] #view-meeting .pend-tag.err{ background: rgba(229, 72, 77, .2); color: #FCA5A5; }
+#view-meeting .msg.pending .bubble{ opacity: .82; }
+#view-meeting .msg.failed .bubble{ opacity: 1; box-shadow: 0 0 0 2px #F2A7A7, 0 3px 10px rgba(27, 67, 50, .14); }
+#view-meeting .post.pending, #view-meeting .post.pending .post-text{ opacity: .82; }
+#view-meeting .post.failed{ opacity: 1; box-shadow: 0 0 0 2px #F2A7A7, var(--shadow-sm); }
+#view-meeting .reply.pending .text{ opacity: .82; }
+#view-meeting .reply.failed{ border-radius: 9px; box-shadow: 0 0 0 2px #F2A7A7; padding: 4px; margin: -4px; }
+#view-meeting .pend-actions{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+#view-meeting .post-foot .pend-actions{ flex: 1 1 100%; margin-top: 2px; }
+#view-meeting .pend-btn{ min-height: 36px; padding: 0 11px; border: 1px solid var(--gold-line); border-radius: 999px; background: var(--paper); color: var(--gold-deep); font-size: 12px; font-weight: 800; white-space: nowrap; }
+#view-meeting .pend-btn:hover{ background: var(--gold-soft); }
+#view-meeting .pend-btn.ghost{ border-color: var(--line); color: var(--muted); background: transparent; }
+html[data-theme="dark"] #view-meeting .pend-btn{ background: rgba(197, 160, 89, .12); }
+
 #view-meeting .quote{
   display: flex; align-items: center; gap: 5px; width: 100%; max-width: 100%;
   margin: 0 0 6px; padding: 6px 9px; border: 0; border-radius: 9px;
@@ -1520,7 +1540,7 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
     unread: 0,
     atBottom: true,
     polling: false,
-    sending: false,
+    tempSeq: 8000000000000000,   // 낙관적 임시 메시지용 seq (서버 seq와 겹치지 않도록 큰 값부터)
     pollTimer: null,
     reactInFlight: {},
     connected: null,
@@ -1938,6 +1958,7 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
   }
 
   function actionsHtml(m) {
+    if (m && m.pending) return '';
     return '<span class="msg-actions">' +
       '<button type="button" class="act" data-act="reply" data-seq="' + m.seq + '" aria-label="답장" title="답장">' + ICON.reply + '</button>' +
       '<button type="button" class="act" data-act="copy" data-seq="' + m.seq + '" aria-label="복사" title="복사">' + ICON.copy + '</button>' +
@@ -1946,6 +1967,7 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
   }
 
   function reactionsHtml(m) {
+    if (m && m.pending) return '';
     var rx = (m.meta && m.meta.reactions) || {};
     var keys = [];
     EMOJIS.forEach(function (e) { if (Array.isArray(rx[e]) && rx[e].length) keys.push(e); });
@@ -1961,6 +1983,27 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
     return html;
   }
 
+  function pendingClass(m) {
+    if (!m || !m.pending) return '';
+    return ' pending' + (m.pendingState === 'failed' ? ' failed' : '');
+  }
+  function pendingTagHtml(m) {
+    if (!m || !m.pending) return '';
+    if (m.pendingState === 'failed') {
+      return '<span class="pend-tag err" title="' + esc(m.pendingError || '전송 실패') + '">전송 실패</span>';
+    }
+    return '<span class="pend-tag" aria-label="보내는 중">보내는 중…</span>';
+  }
+  function pendingActionsHtml(m) {
+    if (!m || !m.pending || m.pendingState !== 'failed') return '';
+    var cid = esc(m.client_id);
+    return '<div class="pend-actions">' +
+      '<button type="button" class="pend-btn" data-act="retry" data-client-id="' + cid + '">다시 보내기</button>' +
+      '<button type="button" class="pend-btn" data-act="restore" data-client-id="' + cid + '">입력창으로</button>' +
+      '<button type="button" class="pend-btn ghost" data-act="dismiss" data-client-id="' + cid + '">삭제</button>' +
+    '</div>';
+  }
+
   function chatMessageHtml(m) {
     var mem = memberOf(m);
     var isOwner = m.sender_id === 'owner';
@@ -1969,7 +2012,7 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
     if (!m.reply_to_seq && meta.status && STATUSES.indexOf(meta.status) >= 0) {
       statusHtml = '<span class="status" data-status="' + esc(meta.status) + '">' + esc(meta.status) + '</span>';
     }
-    return '<div class="msg ' + (isOwner ? 'owner' : 'ai') + '" data-seq="' + m.seq + '" style="--c:' + mem.color + ';--s:' + mem.soft + '">' +
+    return '<div class="msg ' + (isOwner ? 'owner' : 'ai') + pendingClass(m) + '" data-seq="' + m.seq + '"' + (m.pending ? ' data-pending="' + esc(m.client_id) + '"' : '') + ' style="--c:' + mem.color + ';--s:' + mem.soft + '">' +
       '<div class="avatar" aria-hidden="true">' + esc(mem.initial) + '</div>' +
       '<div class="msg-body">' +
         '<div class="meta">' +
@@ -1977,9 +2020,11 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
           '<span class="kind k-' + mem.kindClass + '">' + esc(mem.kind) + '</span>' +
           statusHtml +
           '<span class="time" title="' + esc(fullTime(m.ts)) + '">' + esc(shortTime(m.ts)) + '</span>' +
+          pendingTagHtml(m) +
           actionsHtml(m) +
         '</div>' +
         '<div class="bubble">' + quoteHtml(m) + '<div class="text">' + formatText(m.text) + '</div></div>' +
+        pendingActionsHtml(m) +
         reactionsHtml(m) +
       '</div>' +
     '</div>';
@@ -2008,19 +2053,23 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
     var meta = root.meta || {};
     var st = STATUSES.indexOf(meta.status) >= 0 ? meta.status : '메모';
     var collapsed = (state.collapsed[root.seq] === undefined) ? (kids.length > 3) : !!state.collapsed[root.seq];
+    var statusHtml = root.pending
+      ? (root.reply_to_seq ? '' : '<span class="status" data-status="' + esc(st) + '">' + esc(st) + '</span>')
+      : '<button type="button" class="status" data-status="' + esc(st) + '" data-act="status" data-seq="' + root.seq + '" aria-label="상태 변경: ' + esc(st) + '" title="눌러서 상태 바꾸기">' + esc(st) + '</button>';
     var out = [];
-    out.push('<article class="post" data-seq="' + root.seq + '" style="--c:' + mem.color + ';--s:' + mem.soft + '">');
+    out.push('<article class="post' + pendingClass(root) + '" data-seq="' + root.seq + '"' + (root.pending ? ' data-pending="' + esc(root.client_id) + '"' : '') + ' style="--c:' + mem.color + ';--s:' + mem.soft + '">');
     out.push('<div class="post-head">' +
       '<div class="avatar" aria-hidden="true">' + esc(mem.initial) + '</div>' +
       '<div class="meta">' +
         '<span class="name">' + esc(displayName(root)) + '</span>' +
         '<span class="kind k-' + mem.kindClass + '">' + esc(mem.kind) + '</span>' +
-        '<button type="button" class="status" data-status="' + esc(st) + '" data-act="status" data-seq="' + root.seq + '" aria-label="상태 변경: ' + esc(st) + '" title="눌러서 상태 바꾸기">' + esc(st) + '</button>' +
+        statusHtml +
         '<span class="time" title="' + esc(fullTime(root.ts)) + '">' + esc(fullTime(root.ts)) + '</span>' +
+        pendingTagHtml(root) +
         actionsHtml(root) +
       '</div></div>');
     out.push('<div class="post-text text">' + formatText(root.text) + '</div>');
-    out.push('<div class="post-foot">' + reactionsHtml(root));
+    out.push('<div class="post-foot">' + reactionsHtml(root) + pendingActionsHtml(root));
     if (kids.length) {
       out.push('<button type="button" class="thread-toggle" data-act="thread-toggle" data-seq="' + root.seq + '" aria-expanded="' + (collapsed ? 'false' : 'true') + '">' +
         ICON.comment + '<span>댓글 <span class="cnt">' + kids.length + '</span></span>' +
@@ -2031,17 +2080,19 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
       out.push('<div class="thread"' + (collapsed ? ' hidden' : '') + '>');
       kids.forEach(function (k) {
         var km = memberOf(k);
-        out.push('<div class="reply" data-seq="' + k.seq + '" style="--c:' + km.color + ';--s:' + km.soft + '">' +
+        out.push('<div class="reply' + pendingClass(k) + '" data-seq="' + k.seq + '"' + (k.pending ? ' data-pending="' + esc(k.client_id) + '"' : '') + ' style="--c:' + km.color + ';--s:' + km.soft + '">' +
           '<div class="avatar sm" aria-hidden="true">' + esc(km.initial) + '</div>' +
           '<div class="reply-body">' +
             '<div class="meta">' +
               '<span class="name">' + esc(displayName(k)) + '</span>' +
               '<span class="kind k-' + km.kindClass + '">' + esc(km.kind) + '</span>' +
               '<span class="time" title="' + esc(fullTime(k.ts)) + '">' + esc(shortTime(k.ts)) + '</span>' +
+              pendingTagHtml(k) +
               actionsHtml(k) +
             '</div>' +
             (k.reply_to_seq && k.reply_to_seq !== root.seq ? quoteHtml(k) : '') +
             '<div class="text">' + formatText(k.text) + '</div>' +
+            pendingActionsHtml(k) +
             reactionsHtml(k) +
           '</div></div>');
       });
@@ -2149,7 +2200,7 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
       els.input.placeholder = board ? '새 글을 남겨보세요…' : '메시지를 입력하세요…';
     }
     var sendBtn = els.sendBtn;
-    if (state.sending) sendBtn.setAttribute('disabled', 'disabled'); else sendBtn.removeAttribute('disabled');
+    sendBtn.removeAttribute('disabled');
     updateMentionActive();
     updateAutoBtn();
   }
@@ -2192,13 +2243,33 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
   /* ============================================================
      메시지 병합
      ============================================================ */
+  /* 낙관적 임시 메시지(pending) — 아직 서버 seq를 받지 못한 내 메시지 */
+  function findPendingIndex(clientId) {
+    if (!clientId) return -1;
+    for (var i = 0; i < state.messages.length; i++) {
+      var m = state.messages[i];
+      if (m.pending && m.client_id === clientId) return i;
+    }
+    return -1;
+  }
+  function removePending(clientId) {
+    var idx = findPendingIndex(clientId);
+    if (idx < 0) return null;
+    return state.messages.splice(idx, 1)[0];
+  }
+
   function applyIncoming(list, opts) {
     opts = opts || {};
-    var added = 0; var changed = false;
+    var added = 0; var changed = false; var ownPaired = false;
     var wasBottom = isAtBottom();
     (list || []).forEach(function (raw) {
       var m = normalizeMessage(raw);
       if (!m.seq) return;
+      /* 응답보다 폴링이 먼저 가져온 내 메시지: 같은 client_id의 임시 메시지를 서버 메시지로 교체 */
+      if (m.client_id && findPendingIndex(m.client_id) >= 0) {
+        removePending(m.client_id);
+        ownPaired = true;
+      }
       var prev = state.seqMap[m.seq];
       if (prev) {
         if (state.reactInFlight[m.seq]) return;
@@ -2215,9 +2286,9 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
       if (m.seq > state.latestSeq) state.latestSeq = m.seq;
     });
     if (added) state.messages.sort(function (a, b) { return a.seq - b.seq; });
-    if (!added && !changed) return;
+    if (!added && !changed && !ownPaired) return;
 
-    if (opts.own) { render({ bottom: true, keepBottom: false }); scrollToBottom(true); return; }
+    if (opts.own || ownPaired) { render({ bottom: true, keepBottom: false }); scrollToBottom(true); return; }
     var wantBottom = (state.cfg.view === 'chat') && (wasBottom || opts.bottom);
     render({ bottom: wantBottom, keepBottom: false });
     if (state.cfg.view === 'chat' && added > 0 && !wasBottom && !opts.bottom) {
@@ -2294,8 +2365,88 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
     updateComposer();
   }
 
+  /* 낙관적 표시: 응답을 기다리지 않고 임시 메시지를 만들어 목록에 먼저 띄운다 */
+  function makePendingMessage(text, replyTo, status) {
+    var meta = {};
+    if (!replyTo && status) meta.status = status;
+    return {
+      seq: state.tempSeq++,
+      ts: isoLocal(new Date()),
+      sender_id: 'owner', sender_name: '지아', sender_type: 'human',
+      text: text, mentions: parseMentionIds(text),
+      reply_to_seq: replyTo || null,
+      client_id: genId('c'),
+      meta: meta,
+      pending: true, pendingState: 'sending', pendingError: ''
+    };
+  }
+
+  function deliverPending(p) {
+    p.pendingState = 'sending'; p.pendingError = '';
+    var payload = {
+      action: 'send', token: state.cfg.token,
+      sender_id: 'owner', sender_name: '지아', sender_type: 'human',
+      text: p.text, reply_to_seq: p.reply_to_seq, client_id: p.client_id
+    };
+    if (p.meta && p.meta.status) payload.status = p.meta.status;
+    postJson(normalizeUrl(state.cfg.url), payload, 25000).then(function (res) {
+      if (res && res.ok) {
+        var msg = res.message;
+        if (msg && typeof msg === 'object') {
+          if (!msg.client_id) msg.client_id = p.client_id;
+          if (!msg.seq && res.seq) msg.seq = res.seq;
+          if (msg.seq) {
+            if (res.seq > state.latestSeq) state.latestSeq = res.seq;
+            applyIncoming([msg], { own: true });
+            updateMentionActive();
+            return;
+          }
+        }
+        if (res.seq) {
+          var syn = normalizeMessage({
+            seq: res.seq, ts: isoLocal(new Date()), sender_id: 'owner', sender_name: '지아', sender_type: 'human',
+            text: p.text, mentions: p.mentions, reply_to_seq: p.reply_to_seq, client_id: p.client_id, meta: p.meta
+          });
+          if (res.seq > state.latestSeq) state.latestSeq = res.seq;
+          applyIncoming([syn], { own: true });
+          return;
+        }
+      }
+      var idx = findPendingIndex(p.client_id);
+      if (idx < 0) return;   /* 폴링으로 이미 서버 메시지가 들어와 교체된 경우 */
+      var pm = state.messages[idx];
+      pm.pendingState = 'failed';
+      pm.pendingError = (res && res.message) || '';
+      render();
+      toast((res && res.message) || '보내지 못했어요. 다시 시도해 주세요.', 3200);
+    });
+  }
+
+  function handlePendingAction(act, clientId) {
+    var idx = findPendingIndex(clientId);
+    if (idx < 0) return;
+    var p = state.messages[idx];
+    if (act === 'retry') {
+      if (p.pendingState === 'sending') return;
+      p.pendingState = 'sending'; p.pendingError = '';
+      render();
+      deliverPending(p);
+    } else if (act === 'restore') {
+      var cur = els.input.value;
+      els.input.value = cur.trim() ? (cur.replace(/\s+$/, '') + '\n' + p.text) : p.text;
+      removePending(clientId);
+      if (p.reply_to_seq && state.seqMap[p.reply_to_seq]) state.replyTo = p.reply_to_seq;
+      autoGrow();
+      render();
+      els.input.focus();
+      toast('입력창으로 되돌렸어요', 1800);
+    } else if (act === 'dismiss') {
+      removePending(clientId);
+      render();
+    }
+  }
+
   function sendCurrent() {
-    if (state.sending) return;
     var raw = els.input.value;
     var text = raw.replace(/\s+$/, '').replace(/^\s+/, '');
     if (!text.trim()) { els.input.focus(); return; }
@@ -2309,32 +2460,18 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
     }
     if (state.mode !== 'live') return;
 
-    var clientId = genId('c');
-    var payload = {
-      action: 'send', token: state.cfg.token,
-      sender_id: 'owner', sender_name: '지아', sender_type: 'human',
-      text: text, reply_to_seq: replyTo, client_id: clientId
-    };
-    if (status) payload.status = status;
-    state.sending = true;
-    updateComposer();
-    postJson(normalizeUrl(state.cfg.url), payload, 25000).then(function (res) {
-      state.sending = false;
-      updateComposer();
-      if (res && res.ok && res.message) {
-        if (res.seq > state.latestSeq) state.latestSeq = res.seq;
-        if (els.input.value.trim() === text.trim()) {
-          els.input.value = '';
-          autoGrow();
-        }
-        if (state.replyTo === replyTo) clearReply();
-        closePopover();
-        applyIncoming([res.message], { own: true });
-        updateMentionActive();
-      } else {
-        toast((res && res.message) || '보내지 못했어요. 다시 시도해 주세요.', 3200);
-      }
-    });
+    var pending = makePendingMessage(text, replyTo, status);
+    state.messages.push(pending);
+    state.messages.sort(function (a, b) { return a.seq - b.seq; });
+    els.input.value = '';
+    autoGrow();
+    if (state.replyTo === replyTo) clearReply();
+    closePopover();
+    updateMentionActive();
+    render({ bottom: true, keepBottom: false });
+    if (state.cfg.view === 'chat') scrollToBottom(true);
+
+    deliverPending(pending);
   }
 
   function toggleReaction(seq, emoji) {
@@ -2425,15 +2562,16 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
 
   function transcriptMarkdown() {
     var lines = [];
+    var msgs = state.messages.filter(function (m) { return !m.pending; });
     lines.push('# 지킴연구소 회의실 대화록');
     lines.push('');
     lines.push('- 내보낸 시각: ' + fullTime(isoLocal(new Date())));
-    lines.push('- 메시지: ' + state.messages.length + '개 (최신 #' + state.latestSeq + ')');
+    lines.push('- 메시지: ' + msgs.length + '개 (최신 #' + state.latestSeq + ')');
     lines.push('- 모드: ' + (state.mode === 'demo' ? '미리보기' : '연결됨'));
     lines.push('');
     lines.push('---');
     lines.push('');
-    state.messages.forEach(function (m) {
+    msgs.forEach(function (m) {
       var mem = memberOf(m);
       var meta = m.meta || {};
       var head = '[' + fullTime(m.ts) + '] ' + displayName(m) + ' (' + mem.kind + ') #' + m.seq + (m.reply_to_seq ? ' ↩ #' + m.reply_to_seq : '');
@@ -2456,7 +2594,7 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
       exported_at: isoLocal(new Date()),
       mode: state.mode,
       latest_seq: state.latestSeq,
-      messages: state.messages
+      messages: state.messages.filter(function (m) { return !m.pending; })
     };
   }
 
@@ -2881,6 +3019,10 @@ html[data-theme="dark"] #view-meeting .auto-btn:hover{ color: var(--gold); }
       var t = ev.target.closest ? ev.target.closest('[data-act]') : null;
       if (!t) return;
       var act = t.getAttribute('data-act');
+      if (act === 'retry' || act === 'restore' || act === 'dismiss') {
+        handlePendingAction(act, t.getAttribute('data-client-id'));
+        return;
+      }
       var seq = parseInt(t.getAttribute('data-seq'), 10);
       if (act === 'reply') setReply(seq);
       else if (act === 'copy') { var m = state.seqMap[seq]; if (m) copyText(formatPlain(m), '메시지를 복사했어요'); }
