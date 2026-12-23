@@ -525,18 +525,17 @@
     });
   }
 
-  /* 검토 화면 → Code.gs (action: claims&pass=…) 조회. JSONP(script 태그) 사용:
-     Apps Script ContentService 의 callback 을 쓰면 CORS 오류·콘솔 에러 없이 읽을 수 있고,
-     아직 재배포 전인 엔드포인트(HTML 응답)에서는 조용히 onerror → {ok:false} 로 떨어진다.
+  /* 검토 화면 → Code.gs (action: claims&pass=…) 조회.
+     1) fetch(CORS) 우선 — Apps Script 가 Access-Control-Allow-Origin: * 를 돌려주면 PC 크롬에서도 바로 읽힌다.
+     2) fetch 가 CORS·네트워크 오류로 실패했을 때만 JSONP(script 태그) 로 폴백한다.
+     반환: { ok:true, claims:[…] } 또는 { ok:false, error:'unauthorized'|'network'|'timeout'|'bad-json'|'local'|'no-pass' }
      pass 는 잠금을 풀 때 입력한 비밀번호(메모리 값)만 넘긴다. 서버가 아직 다른 잠금 값을 쓰면 {ok:false, error:'unauthorized'} 가 온다. */
-  function fetchRemoteClaims(pass) {
+  function jsonpClaimsRequest(pass, timeoutMs) {
     return new Promise(function (resolve) {
-      if (isLocalFile() || !APPS_SCRIPT_URL) { resolve({ ok: false, error: 'local' }); return; }
-      if (!pass) { resolve({ ok: false, error: 'no-pass' }); return; }
       var cb = 'jikimClaims_' + Date.now().toString(36) + '_' + Math.floor(Math.random() * 1e6).toString(36);
       var script = document.createElement('script');
       var done = false;
-      var timer = setTimeout(function () { finish({ ok: false, error: 'timeout' }); }, 20000);
+      var timer = setTimeout(function () { finish({ ok: false, error: 'timeout' }); }, timeoutMs || 20000);
       function finish(obj) {
         if (done) return; done = true;
         clearTimeout(timer);
@@ -549,6 +548,56 @@
       var sep = APPS_SCRIPT_URL.indexOf('?') > -1 ? '&' : '?';
       script.src = APPS_SCRIPT_URL + sep + 'action=claims&pass=' + encodeURIComponent(pass) + '&callback=' + cb + '&t=' + Date.now();
       document.head.appendChild(script);
+    });
+  }
+
+  function fetchRemoteClaims(pass) {
+    if (isLocalFile() || !APPS_SCRIPT_URL) return Promise.resolve({ ok: false, error: 'local' });
+    if (!pass) return Promise.resolve({ ok: false, error: 'no-pass' });
+    var sep = APPS_SCRIPT_URL.indexOf('?') > -1 ? '&' : '?';
+    var url = APPS_SCRIPT_URL + sep + 'action=claims&pass=' + encodeURIComponent(pass) + '&t=' + Date.now();
+    var FETCH_TIMEOUT = 12000;
+
+    return new Promise(function (resolve) {
+      var settled = false;
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, FETCH_TIMEOUT);
+
+      function finish(obj) {
+        if (settled) return; settled = true;
+        clearTimeout(timer);
+        resolve(obj || { ok: false, error: 'empty' });
+      }
+      /* fetch 가 CORS·네트워크 오류로 막혔을 때만 기존 JSONP 로 폴백한다. */
+      function fallbackToJsonp() {
+        if (settled) return;
+        clearTimeout(timer);
+        jsonpClaimsRequest(pass, 20000).then(function (r) {
+          if (settled) return;
+          finish(r);
+        });
+      }
+
+      var opts = { method: 'GET', mode: 'cors', credentials: 'omit', redirect: 'follow', cache: 'no-store' };
+      if (ctrl) opts.signal = ctrl.signal;
+      try {
+        fetch(url, opts).then(function (res) {
+          if (settled) return;
+          if (!res || !res.ok) { fallbackToJsonp(); return; }
+          return res.text().then(function (txt) {
+            var j = null;
+            try { j = JSON.parse(txt); } catch (e) {}
+            if (j && typeof j === 'object') { finish(j); return; }
+            finish({ ok: false, error: 'bad-json' });
+          }, function () { fallbackToJsonp(); });
+        }).catch(function (err) {
+          if (settled) return;
+          if (err && (err.name === 'AbortError' || err.name === 'TimeoutError')) { finish({ ok: false, error: 'timeout' }); return; }
+          fallbackToJsonp();
+        });
+      } catch (e) {
+        fallbackToJsonp();
+      }
     });
   }
 

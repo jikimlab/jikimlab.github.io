@@ -727,11 +727,23 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
       placeholder: '이전 잠금 코드를 입력하세요',
       confirmText: '불러오기',
       cancelText: '건너뛰기',
-      note: 'Apps Script에서 잠금 코드를 새 값으로 바꾸고 다시 배포하면 이 창은 더 이상 뜨지 않습니다. 입력값은 저장하지 않습니다.',
+      note: '구글 시트(Code.gs)를 새 잠금 코드로 재배포하면 이 창은 더 이상 뜨지 않습니다. 입력값은 저장하지 않습니다.',
       verify: function (pw) {
         return C.fetchRemoteClaims(pw).then(function (r) {
           if (r && r.ok) { legacyRemotePass = pw; return { ok: true, value: r }; }
-          return { ok: false, error: '잠금 코드가 맞지 않거나 원격 목록을 불러오지 못했습니다.' };
+          var err = (r && r.error) || '';
+          if (err === 'unauthorized') {
+            return { ok: false, error: '입력하신 이전 잠금 코드가 서버와 맞지 않습니다. 다시 확인해 주세요.' };
+          }
+          if (err === 'network' || err === 'timeout') {
+            return { ok: false, error: "원격 서버에 연결하지 못했습니다(네트워크·브라우저 차단 가능). '건너뛰기'를 누르고 새로고침해 보세요." };
+          }
+          if (err === 'bad-json') {
+            return { ok: false, error: "원격 서버 응답을 읽지 못했습니다. '건너뛰기'를 누르고 새로고침해 보세요." };
+          }
+          return { ok: false, error: "원격 목록을 불러오지 못했습니다. '건너뛰기'를 누르고 새로고침해 보세요." };
+        }).catch(function () {
+          return { ok: false, error: "원격 서버에 연결하지 못했습니다(네트워크·브라우저 차단 가능). '건너뛰기'를 누르고 새로고침해 보세요." };
         });
       }
     }).then(function (res) {
