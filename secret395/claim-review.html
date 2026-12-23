@@ -627,6 +627,7 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     if (rec.insured && typeof rec.insured.medicalAid === 'undefined') {
       if (typeof item.medicalAid !== 'undefined') rec.insured.medicalAid = !!item.medicalAid;
       else if (typeof base.medicalAid !== 'undefined') rec.insured.medicalAid = !!base.medicalAid;
+      else if (base.insured && typeof base.insured.medicalAid !== 'undefined') rec.insured.medicalAid = !!base.insured.medicalAid;
     }
     if (!rec.beneficiary) rec.beneficiary = { different: false, name: '', relation: '', phone: '' };
     if (!rec.account) rec.account = parseAccountText_(item.accountText);
