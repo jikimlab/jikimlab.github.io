@@ -99,7 +99,6 @@
     <h1>보험금 청구 접수</h1>
     <p class="doc-head__lead">보험금 청구에 필요한 <b>내용과 서류 사진</b>을 미리 올려 주시면, 담당 설계사가 서류를 확인하고 <b>보험사 공식 청구서 양식</b>으로 접수를 도와드립니다.<br>사진은 휴대폰에서 바로 찍어 올리실 수 있습니다.</p>
     <p class="doc-head__note">* 표시는 필수 항목입니다 · 동의와 서명까지 마쳐야 접수됩니다</p>
-    <button type="button" class="sample-btn" id="btn-sample" hidden>✨ 샘플 채우기 <small style="font-weight:600;opacity:.75">(데모 테스트용)</small></button>
   </div>
 
   <!-- ============ 고객 내역 로컬 저장·불러오기 (재청구 재사용) ============ -->
@@ -1082,32 +1081,7 @@
       c2.drawImage(src, sx, sy, sw, sh, 0, 0, sw, sh);
       return out.toDataURL('image/png');
     }
-    /* 샘플 서명(데모 테스트용) — 가짜 필적으로 패드에 그린다 */
-    function drawSample(seed) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      hasInk = false; pts = [];
-      var s = 7 + (seed || 3) * 13;
-      function rnd() { s = (s * 9301 + 49297) % 233280; return s / 233280; }
-      ctx.strokeStyle = '#152420'; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      var strokeCount = 3;
-      for (var st = 0; st < strokeCount; st++) {
-        var x = w * (0.12 + st * 0.24 + rnd() * 0.04), y = h * (0.42 + rnd() * 0.16);
-        pts = []; pts.push({ x: x, y: y });
-        ctx.beginPath(); ctx.moveTo(x, y);
-        var steps = 14;
-        for (var i = 0; i < steps; i++) {
-          var nx = x + w * 0.035 + rnd() * w * 0.05;
-          var ny = h * (0.25 + rnd() * 0.5);
-          var kx = x + rnd() * w * 0.05, ky = h * (0.2 + rnd() * 0.6);
-          ctx.quadraticCurveTo(kx, ky, nx, ny);
-          x = nx; y = ny;
-        }
-        ctx.stroke();
-      }
-      ctx.beginPath(); ctx.moveTo(w * 0.12, h * 0.66); ctx.quadraticCurveTo(w * 0.5, h * 0.58 + rnd() * h * 0.08, w * 0.88, h * 0.66); ctx.stroke();
-      hasInk = true; setState();
-    }
-    return (api = { isEmpty: function () { return !hasInk; }, clear: function () { ctx.clearRect(0, 0, canvas.width, canvas.height); hasInk = false; pts = []; setState(); }, dataURL: dataURL, drawSample: drawSample });
+    return (api = { isEmpty: function () { return !hasInk; }, clear: function () { ctx.clearRect(0, 0, canvas.width, canvas.height); hasInk = false; pts = []; setState(); }, dataURL: dataURL });
   }
   var pad = new SignaturePad($('#sig-canvas'));
 
@@ -1316,53 +1290,6 @@
   $$('#done-modal [data-close]').forEach(function (el) { el.addEventListener('click', closeDone); });
   $('#done-again').addEventListener('click', function () { location.reload(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#done-modal').hidden) closeDone(); });
-
-  /* ================= 샘플 채우기 ================= */
-  function checkInsurer(id, on) {
-    var cb = $('#ins-list input[data-ins="' + id + '"]'); if (!cb) return;
-    if (cb.checked !== on) { cb.checked = on; cb.dispatchEvent(new Event('change')); }
-  }
-  function fillSample() {
-    // 확장 옵션 초기화
-    ['#f-minor', '#f-cont-diff', '#f-biz', '#f-auto-acct', '#f-additional', '#f-lia-consent-doc', '#f-lia-paid', '#f-agent-consent'].forEach(function (id) { var el = $(id); if (el && el.checked) { el.checked = false; el.dispatchEvent(new Event('change')); } });
-    ['#f-biz-name', '#f-biz-no', '#f-cont-name', '#f-cont-rel', '#f-cont-rrn1', '#f-cont-rrn2', '#f-lia-type', '#f-lia-vname', '#f-lia-vphone', '#f-lia-place', '#f-lia-addr', '#f-lia-policy', '#f-lia-detail'].forEach(function (id) { setVal(id, ''); });
-    $$('input[name="lia-damage"]').forEach(function (r) { r.checked = false; }); state.liabilityDamage = '';
-    // 1. 보험사
-    checkInsurer('db-fire', true);
-    checkInsurer('hyundai-marine', true);
-    // 2. 피보험자
-    setVal('#f-ins-name', '정수민'); setVal('#f-ins-rrn1', '910522'); setVal('#f-ins-rrn2', '2123456'); updateRrnHint(); setVal('#f-ins-phone', '010-3842-1176');
-    setVal('#f-address', '경북 구미시 산동읍 신당1로2길 10 109호');
-    var same = $('input[name="ben-same"][value="same"]'); if (!same.checked) { same.checked = true; same.dispatchEvent(new Event('change')); }
-    // 3. 계좌
-    setVal('#f-bank', '신한은행'); setVal('#f-acct', '110-482-771-220'); $('#f-holder-same').checked = true; syncHolder();
-    // 4. 청구 내용
-    var cause = $('input[name="cause"][value="질병"]'); if (!cause.checked) { cause.checked = true; cause.dispatchEvent(new Event('change')); }
-    state.types = ['통원', '실손']; renderTypeChips();
-    setVal('#f-diagnosis', '급성 기관지염 (J20.9)'); setVal('#f-onset', '2026-12-15'); setVal('#f-hospital', '구미연세내과의원 내과');
-    setVal('#f-text', '3일 전부터 기침·발열·인후통으로 내원하여 진찰 및 흉부 방사선, 혈액검사 후 처방 조제함.');
-    // 5. 서류 (샘플 이미지 3장 생성)
-    var samples = [
-      ['진료비_영수증.jpg', '영수증', 'receipt'],
-      ['진료비_세부내역서.jpg', '세부내역서', 'detail'],
-      ['처방전.jpg', '처방전', 'prescription']
-    ];
-    samples.forEach(function (s) {
-      var durl = C.generateDocImage(s[2], { name: '정수민', diagnosis: '급성 기관지염 (J20.9)', date: '2026-12-15' });
-      state.attachments.push({ id: 'att-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6), name: s[0], docType: s[1], kind: 'image', mime: 'image/jpeg', dataUrl: durl, bytes: C.dataURLBytes(durl), origBytes: 2415000, width: 900, height: 1240, addedAt: new Date().toISOString() });
-    });
-    // 6. 동의
-    var cons = $('input[name="consent"][value="동의합니다"]'); cons.checked = true; cons.dispatchEvent(new Event('change'));
-    // 7. 작성자 · 서명
-    setVal('#f-writer', '정수민'); setVal('#f-relation', '본인');
-    pad.drawSample(5); state.signature = pad.dataURL();
-    renderAttachments(); renderDocs(); updateProgress();
-    $$('[aria-invalid="true"]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
-    toast('샘플 데이터를 채웠습니다 — 그대로 [접수하기]를 눌러 보세요');
-  }
-  /* 샘플(데모) 버튼은 URL에 ?demo=1 이 있을 때만 노출 — 일반 고객 화면에서는 숨김 */
-  if (/[?&]demo=1(&|$)/.test(location.search)) $('#btn-sample').hidden = false;
-  $('#btn-sample').addEventListener('click', fillSample);
 
   /* ================= 고객 내역 로컬 저장 · 불러오기 (재청구 재사용) ================= */
   function currentCustomer() {

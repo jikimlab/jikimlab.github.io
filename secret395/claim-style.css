@@ -98,13 +98,6 @@ a { color: var(--green); }
 .doc-head__lead { margin: 12px auto 0; max-width: 38em; font-size: 14px; line-height: 1.75; color: var(--body); }
 .doc-head__lead b { color: var(--green); }
 .doc-head__note { margin-top: 8px; font-size: 12px; color: var(--muted); }
-.sample-btn {
-  margin-top: 14px; display: inline-flex; align-items: center; gap: 6px;
-  border: 1px dashed var(--bd-gold); background: #fff; color: var(--gold-ink);
-  font-size: 12px; font-weight: 700; border-radius: 999px; padding: 6px 13px;
-  transition: background .18s;
-}
-.sample-btn:hover { background: var(--gold-tint); }
 
 /* ---------- 카드 ---------- */
 .card {
