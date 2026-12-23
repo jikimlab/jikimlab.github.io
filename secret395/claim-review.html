@@ -452,9 +452,9 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
 </script>
 <script src="vendor/pdf-lib.min.js"></script>
 <script src="claim-common.js"></script>
-<script src="claim-forms.js"></script>
+<script src="claim-forms.js?v=20261223"></script>
 <script src="claim-forms-embed.js"></script>
-<script src="claim-coords-all.js"></script>
+<script src="claim-coords-all.js?v=20261223"></script>
 <script>
 (function () {
   'use strict';
@@ -1297,6 +1297,20 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
   }
 
   /* ================= 용량·쪽수 예상 ================= */
+  /* cfg.excludePages: 작성 예시(SAMPLE) 등 고객에게 보내지 않는 원본 0-기준 쪽 인덱스.
+     생성 PDF에서 그 쪽을 빼고, 남은 쪽 기준으로 번호를 다시 매긴다. */
+  function excludedPageMap(cfg, totalPages) {
+    var set = {}, ex = (cfg && cfg.excludePages) || [];
+    ex.forEach(function (pi) {
+      if (typeof pi === 'number' && pi >= 0 && (totalPages == null || pi < totalPages)) set[pi] = true;
+    });
+    return set;
+  }
+  function effectiveFormPageCount(cfg, formPages) {
+    var n = formPages || 0;
+    var set = excludedPageMap(cfg, n);
+    return Math.max(0, n - Object.keys(set).length);
+  }
   var estimateToken = 0;
   function updateEstimates(r) {
     var st = rs(r.id); var mode = st.pdfMode; var token = ++estimateToken;
@@ -1312,7 +1326,7 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
         var cfg = i.formId ? CFG[i.formId] : null;
         var form = i.form || {};
         var formBytes = (form.bytes || 0);
-        var formPages = (cfg && cfg.pages) || form.pages || 0;
+        var formPages = effectiveFormPageCount(cfg, (cfg && cfg.pages) || form.pages || 0);
         var bytes = formBytes + attBytes;
         var pages = formPages + attImages + attPdfs;
         perIns.push({ id: id, name: i.name, bytes: bytes, pages: pages, mapped: !!cfg });
@@ -1520,7 +1534,22 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
     return loadOfficialFormBytes(ins, cfg).then(function (formBytes) {
       return PDFDocument.load(formBytes, { ignoreEncryption: true, updateMetadata: false });
     }).then(function (pdfDoc) {
-      var formPages = pdfDoc.getPageCount();
+      var origPages = pdfDoc.getPageCount();
+      /* 작성 예시(SAMPLE) 등 cfg.excludePages 에 지정된 쪽은 덧그리기 전에 지운다.
+         · 원본 PDF 파일은 그대로 두고, 브라우저에서 만드는 합본에서만 뺀다.
+         · 쪽 번호가 밀리지 않게 뒤(큰 인덱스)부터 지운다.
+         · 남는 좌표(pageIndex)는 mapPage() 로 새 쪽 번호로 바꿔 그린다. 제외된 쪽이면 null → 건너뛴다. */
+      var exSet = excludedPageMap(cfg, origPages);
+      var exList = Object.keys(exSet).map(Number).sort(function (a, b) { return b - a; });
+      exList.forEach(function (idx) { pdfDoc.removePage(idx); });
+      var formPages = origPages - exList.length;
+      function mapPage(oldIdx) {
+        oldIdx = oldIdx || 0;
+        if (oldIdx < 0 || oldIdx >= origPages || exSet[oldIdx]) return null;
+        var shift = 0;
+        exList.forEach(function (idx) { if (idx < oldIdx) shift++; });
+        return oldIdx - shift;
+      }
       var filled = 0;
       var addedAtts = 0;
       var seq = Promise.resolve();
@@ -1536,15 +1565,18 @@ window.CLAIM_REQUEST_URL = '../forms/claim-request.html';
         sigBoxes.forEach(function (b) { if (b && b.pageIndex != null && claimPages.indexOf(b.pageIndex) < 0) claimPages.push(b.pageIndex); });
         claimPages.sort(function (a, b) { return a - b; });
         var pageCtx = {};
+        var mappedClaimPages = [];
         claimPages.forEach(function (pi) {
-          if (pi < 0 || pi >= formPages) return;
-          var pg = pdfDoc.getPage(pi);
+          var mp = mapPage(pi);
+          if (mp == null || mp >= formPages) return;   // 제외된 쪽(작성 예시)은 건너뛴다
+          var pg = pdfDoc.getPage(mp);
           var psz = pg.getSize();
           // cfg.pageW/pageH 는 쪽의 좌표 공간(pt). 실제 쪽 크기와 다르면(예: 스캔 페이지) 비율로 맞춘다.
           // 13 흥국생명처럼 2480×3463pt 인 비표준 쪽도 page.getSize() 기준으로 그대로 맞아떨어진다.
           pageCtx[pi] = { page: pg, pH: psz.height, sx: psz.width / (cfg.pageW || psz.width), sy: psz.height / (cfg.pageH || psz.height) };
+          mappedClaimPages.push(mp);
         });
-        log('<span class="loading-dot"></span> ' + ins.name + ' 공식 양식(' + cfg.fileLabel + ') ' + claimPages.map(function (p) { return (p + 1) + '쪽'; }).join('·') + '에 입력값을 기입하는 중…');
+        log('<span class="loading-dot"></span> ' + ins.name + ' 공식 양식(' + cfg.fileLabel + ') ' + mappedClaimPages.map(function (p) { return (p + 1) + '쪽'; }).join('·') + '에 입력값을 기입하는 중…' + (exList.length ? ' (작성 예시 ' + exList.length + '쪽은 제외)' : ''));
         var values = window.resolveFormValues(r, cfg.id);
         // 1) 글자 필드
         cfg.fields.forEach(function (f) {

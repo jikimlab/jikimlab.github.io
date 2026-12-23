@@ -4817,10 +4817,16 @@ window.CLAIM_COORD_MAPS["lina-life"] = {
   "pageW": 595,
   "pageH": 842,
   "pages": 11,
+  "excludePages": [
+    4,
+    5,
+    6,
+    7
+  ],
   "claimPages": [
     0
   ],
-  "sourceNote": "라이나생명 공식 보험금 청구서(11쪽). 1쪽 청구서에 자동 기입, 2~11쪽(개인(신용)정보 처리 동의서)은 원본 그대로. 작성일 연도는 4자리 연도칸(4칸)에 기입. 계좌 예금주 이름 칸이 없어 실소유주 \"그외\" 칸에 예금주를 기입.",
+  "sourceNote": "라이나생명 공식 보험금 청구서(11쪽). 1쪽 청구서에 자동 기입, 2~4쪽(개인(신용)정보 처리 동의서)·9~11쪽(FATCA·구비서류 안내)은 원본 그대로. 5~8쪽 작성 예시(SAMPLE)는 생성 PDF에서 제외. 작성일 연도는 4자리 연도칸(4칸)에 기입. 계좌 예금주 이름 칸이 없어 실소유주 \"그외\" 칸에 예금주를 기입.",
   "sourceUrl": "https://www.lina.co.kr/customer/required",
   "fields": [
     {
@@ -5271,132 +5277,6 @@ window.CLAIM_COORD_MAPS["lina-life"] = {
       "label": "[4쪽] 동의함 체크",
       "x": 507.4,
       "y": 506.5
-    },
-    {
-      "when": "consent",
-      "pageIndex": 5,
-      "label": "[6쪽] 동의함 체크",
-      "x": 347.1,
-      "y": 494.2
-    },
-    {
-      "when": "consent",
-      "pageIndex": 5,
-      "label": "[6쪽] 동의함 체크",
-      "x": 508.1,
-      "y": 494.2
-    },
-    {
-      "when": "consent",
-      "pageIndex": 5,
-      "label": "[6쪽] 동의함 체크",
-      "x": 346.1,
-      "y": 595.7
-    },
-    {
-      "when": "consent",
-      "pageIndex": 5,
-      "label": "[6쪽] 동의함 체크",
-      "x": 507.1,
-      "y": 595.7
-    },
-    {
-      "when": "consent",
-      "pageIndex": 5,
-      "label": "[6쪽] 동의함 체크",
-      "x": 346.7,
-      "y": 701.1
-    },
-    {
-      "when": "consent",
-      "pageIndex": 5,
-      "label": "[6쪽] 동의함 체크",
-      "x": 507.6,
-      "y": 701.1
-    },
-    {
-      "when": "consent",
-      "pageIndex": 6,
-      "label": "[7쪽] 동의함 체크",
-      "x": 347.3,
-      "y": 569.3
-    },
-    {
-      "when": "consent",
-      "pageIndex": 6,
-      "label": "[7쪽] 동의함 체크",
-      "x": 508.2,
-      "y": 569.3
-    },
-    {
-      "when": "consent",
-      "pageIndex": 6,
-      "label": "[7쪽] 동의함 체크",
-      "x": 346.3,
-      "y": 670.7
-    },
-    {
-      "when": "consent",
-      "pageIndex": 6,
-      "label": "[7쪽] 동의함 체크",
-      "x": 507.2,
-      "y": 670.7
-    },
-    {
-      "when": "consent",
-      "pageIndex": 6,
-      "label": "[7쪽] 동의함 체크 2",
-      "x": 346.9,
-      "y": 767.4
-    },
-    {
-      "when": "consent",
-      "pageIndex": 6,
-      "label": "[7쪽] 동의함 체크 2",
-      "x": 507.8,
-      "y": 767.4
-    },
-    {
-      "when": "consent",
-      "pageIndex": 7,
-      "label": "[8쪽] 동의함 체크",
-      "x": 347.7,
-      "y": 352.7
-    },
-    {
-      "when": "consent",
-      "pageIndex": 7,
-      "label": "[8쪽] 동의함 체크",
-      "x": 508.6,
-      "y": 352.7
-    },
-    {
-      "when": "consent",
-      "pageIndex": 7,
-      "label": "[8쪽] 동의함 체크",
-      "x": 346.7,
-      "y": 410.0
-    },
-    {
-      "when": "consent",
-      "pageIndex": 7,
-      "label": "[8쪽] 동의함 체크",
-      "x": 507.6,
-      "y": 410.0
-    },
-    {
-      "when": "consent",
-      "pageIndex": 7,
-      "label": "[8쪽] 동의함 체크",
-      "x": 346.5,
-      "y": 514.4
-    },
-    {
-      "when": "consent",
-      "pageIndex": 7,
-      "label": "[8쪽] 동의함 체크",
-      "x": 507.4,
-      "y": 514.4
     }
   ],
   "signature": {
@@ -8531,13 +8411,16 @@ window.CLAIM_COORD_MAPS["lotte-general"] = {
   "pageW": 595,
   "pageH": 842,
   "pages": 9,
+  "excludePages": [
+    6
+  ],
   "claimPages": [
     0
   ],
   "shortYears": [
     "dateY"
   ],
-  "sourceNote": "롯데손해보험 공식 보험금 청구서(9쪽) 스캔 이미지 PDF. 1쪽 청구서에 자동 기입(좌표는 이미지 눈금·색상 셀 경계로 측정), 2~9쪽은 원본 그대로. 작성일 연도는 \"20\"이 미리 인쇄되어 있어 끝 2자리(shortYears).",
+  "sourceNote": "롯데손해보험 공식 보험금 청구서(9쪽) 스캔 이미지 PDF. 1쪽 청구서에 자동 기입(좌표는 이미지 눈금·색상 셀 경계로 측정), 2~9쪽은 원본 그대로. 7쪽 작성 예시(김롯데)는 생성 PDF에서 제외. 작성일 연도는 \"20\"이 미리 인쇄되어 있어 끝 2자리(shortYears).",
   "sourceUrl": "https://www.lotteins.co.kr",
   "fields": [
     {
@@ -8871,10 +8754,13 @@ window.CLAIM_COORD_MAPS["hanwha-general"] = {
   "pageW": 595.28,
   "pageH": 841.89,
   "pages": 7,
+  "excludePages": [
+    3
+  ],
   "claimPages": [
     0
   ],
-  "sourceNote": "한화손해보험 공식 보험금청구서(장기/일반) 1쪽에 자동 기입, 2~7쪽(필수 동의서)은 원본 그대로. 청구담보에 통원 단독 칸이 없어 실손의료비(입,통원) 칸에 체크.",
+  "sourceNote": "한화손해보험 공식 보험금청구서(장기/일반) 1쪽에 자동 기입, 2~7쪽(필수 동의서)은 원본 그대로. 4쪽 작성 예시(김한화)는 생성 PDF에서 제외. 청구담보에 통원 단독 칸이 없어 실손의료비(입,통원) 칸에 체크.",
   "sourceUrl": "https://www.hwgeneralins.com/lounge/required-doc/list.do",
   "fields": [
     {

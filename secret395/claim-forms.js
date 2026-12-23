@@ -165,8 +165,10 @@ window.CLAIM_COORD_MAPS['hyundai-marine'] = {
     id: 'hyundai-marine', insurerId: 'hyundai-marine', name: '현대해상',
     fileLabel: '현대해상 보험금청구서(질병·상해) 8P 공식 양식 · 2026.04.27 발행',
     pageW: 595.44, pageH: 841.68, pages: 8,
+    /* 작성 예시(홍길동) 페이지 — 0-기준 5 = 6쪽. 생성 PDF에서만 빼고 원본 PDF는 그대로 둔다 */
+    excludePages: [5],
     previewFile: 'hyundai-marine-p1.jpg',
-    sourceNote: '현대해상 공식 홈페이지 배포 보험금청구서(질병·상해) 2026-04-27 개정본. 1쪽 청구서와 2~5쪽 개인(신용)정보 처리 상세 동의서(머리글·동의함 체크·동의일자·동의자 성명·서명)에 자동 기입, 나머지 쪽은 원본 그대로 유지.',
+    sourceNote: '현대해상 공식 홈페이지 배포 보험금청구서(질병·상해) 2026-04-27 개정본. 1쪽 청구서와 2~5쪽 개인(신용)정보 처리 상세 동의서(머리글·동의함 체크·동의일자·동의자 성명·서명)에 자동 기입, 나머지 쪽은 원본 그대로 유지. 6쪽 작성 예시(홍길동) 페이지는 생성 PDF에서 제외.',
     sourceUrl: 'https://www.hi.co.kr/serviceAction.do?menuId=100632',
     /* 좌표는 2026-04-27 8P 개정본(official-forms/23_현대해상_청구서.pdf) 기준 */
     claimPages: [0, 1, 2, 3, 4],
