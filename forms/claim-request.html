@@ -453,11 +453,12 @@
             <dt>수집 주체</dt><dd>프라임에셋 소속 설계사 김지아</dd>
             <dt>수집 항목</dt><dd><b>고유식별정보(주민등록번호)</b>, 성명, 생년월일, 연락처, 수익자 정보, 입금 계좌(은행·계좌번호·예금주), <b>건강·의료 정보(진단명·진료기록·진료비 내역 등 민감정보)</b>, 첨부하신 서류 이미지</dd>
             <dt>이용 목적</dt><dd>보험금 청구서 작성 및 대행 접수, 보험사 공식 청구서 작성, 보험사 제출·심사 대응, 진행 상황 안내</dd>
-            <dt>보유 기간</dt><dd>수집일로부터 12개월 (목적 달성 또는 동의 철회 시 즉시 파기)</dd>
+            <dt>보유 기간</dt><dd>수집일로부터 6개월 (상담·청구 완료 또는 동의 철회 시 즉시 파기)</dd>
           </dl>
           <p class="cons__d"><b>고유식별정보(주민등록번호) 수집·이용 동의</b> — 보험금 청구서 작성 및 대행 접수 목적으로 보험사 공식 청구서의 주민등록번호 칸 기입, 보험사 제출·심사 대응에 한해 주민등록번호를 수집·이용합니다.</p>
           <p class="cons__warn">※ 첨부하신 서류는 보험금 청구 목적으로만 사용하며, 목적 외에는 절대 사용하지 않습니다.</p>
           <p class="cons__note">동의를 거부하실 수 있으나, 거부하는 경우 보험금 청구 접수 대행이 제한될 수 있습니다. 동의하신 뒤에도 0507-1314-9541로 동의 철회를 요청하실 수 있습니다.</p>
+          <p class="cons__note">상담·청구 완료 후에는 처리 목적이 달성된 것으로 보아 지체 없이 파기하며, 추가 보관이 필요한 경우에는 별도 동의를 받습니다.</p>
         </div>
         <div class="field" id="cons-choice">
           <div class="seg" role="radiogroup" aria-label="개인정보 수집·이용 동의">
@@ -465,6 +466,19 @@
             <label class="seg__btn"><input type="radio" name="consent" value="동의하지 않습니다"><span>동의하지 않습니다</span></label>
           </div>
           <p class="choice-msg" id="msg-consent" hidden></p>
+        </div>
+        <div class="cons__box field" id="tp-cons-field" style="margin-top:16px">
+          <span class="cons__t">개인정보 제3자 제공 동의<i>필수</i></span>
+          <p class="cons__d">김지아는 보험금 청구 접수 대행을 위해 귀하의 개인정보를 아래와 같이 보험사(고객이 선택한 청구 대상 보험사)에 제공하고자 합니다. 보험사로 진료비 영수증·진단서 등 청구 서류가 전달됩니다.</p>
+          <dl class="cons__kv">
+            <dt>제공받는 자</dt><dd>고객이 선택한 청구 대상 보험사</dd>
+            <dt>제공 목적</dt><dd>보험금 청구 접수 대행</dd>
+            <dt>제공 항목</dt><dd>성명, 생년월일, 연락처, 청구 사유·진료 정보, <b>진료비 영수증·진단서 등 청구 서류(첨부 서류 포함)</b></dd>
+            <dt>제공받는 자의 보유·이용 기간</dt><dd>제공받는 자의 개인정보 처리방침에 따름(청구 처리 목적 달성 시까지)</dd>
+          </dl>
+          <label class="inline-check" for="f-thirdparty-consent"><input type="checkbox" id="f-thirdparty-consent"><span><b>개인정보 제3자 제공에 동의합니다</b> <small>(필수)</small></span></label>
+          <p class="cons__note">동의를 거부하실 수 있으나, 거부하는 경우 보험금 청구 접수 대행이 제한될 수 있습니다.</p>
+          <p class="choice-msg" id="msg-thirdparty" hidden></p>
         </div>
       </div>
     </section>
@@ -930,6 +944,10 @@
       updateProgress();
     });
   });
+  $('#f-thirdparty-consent').addEventListener('change', function () {
+    if (this.checked) { $('#tp-cons-field').classList.remove('is-invalid'); this.removeAttribute('aria-invalid'); $('#msg-thirdparty').hidden = true; }
+    updateProgress();
+  });
   function syncHolder() {
     var same = $('#f-holder-same').checked;
     var nameEl = (state.beneficiaryDiff ? $('#f-ben-name') : $('#f-ins-name'));
@@ -1168,6 +1186,7 @@
     }
     list.push({ ok: !!val('#f-onset'), el: '#f-onset' });
     list.push({ ok: state.consent === '동의합니다', el: null });
+    list.push({ ok: $('#f-thirdparty-consent').checked, el: '#f-thirdparty-consent' });
     list.push({ ok: !!val('#f-writer'), el: '#f-writer' });
     list.push({ ok: !!val('#f-relation'), el: '#f-relation' });
     list.push({ ok: !pad.isEmpty(), el: null });
@@ -1206,6 +1225,11 @@
         $('#cons-field').classList.add('is-invalid');
         var m = $('#msg-consent'); m.hidden = false; m.textContent = state.consent === '동의하지 않습니다' ? '동의하지 않으면 접수할 수 없습니다. 동의 없이 상담을 원하시면 0507-1314-9541로 연락 주세요.' : '개인정보 및 민감정보 수집·이용에 동의해 주셔야 접수할 수 있습니다.';
         if (!firstBad || !firstBad.el) { $('#cons-field').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      }
+      if (!$('#f-thirdparty-consent').checked) {
+        $('#tp-cons-field').classList.add('is-invalid');
+        var tm = $('#msg-thirdparty'); tm.hidden = false; tm.textContent = '개인정보 제3자 제공에 동의해 주셔야 접수할 수 있습니다. 동의 없이 상담을 원하시면 0507-1314-9541로 연락 주세요.';
+        if (!firstBad || !firstBad.el) { $('#tp-cons-field').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
       }
       if (pad.isEmpty()) { $('#sig-pad').classList.add('is-invalid'); if (!firstBad || !firstBad.el) $('#sig-pad').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
       toast('필수 항목을 확인해 주세요');
@@ -1246,6 +1270,7 @@
         }),
         attachments: state.attachments.map(function (a) { return { id: a.id, name: a.name, docType: a.docType || '', kind: a.kind, mime: a.mime, dataUrl: a.dataUrl, bytes: a.bytes, width: a.width, height: a.height }; }),
         consent: { agreed: state.consent === '동의합니다', at: nowIso },
+        thirdPartyConsent: { agreed: $('#f-thirdparty-consent').checked, at: nowIso, recipient: '고객이 선택한 청구 대상 보험사', purpose: '보험금 청구 접수 대행', retention: '제공받는 자의 개인정보 처리방침에 따름(청구 처리 목적 달성 시까지)' },
         signature: { dataUrl: pad.dataURL(), at: nowIso },
         writer: { name: val('#f-writer'), relation: val('#f-relation') }
       };
@@ -1351,7 +1376,8 @@
     $$('#claim-form [aria-invalid="true"]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
     $('#sig-canvas').closest('.sig__pad').classList.remove('is-invalid');
     $('#cons-field').classList.remove('is-invalid');
-    $('#msg-consent').hidden = true; $('#msg-insurer').hidden = true; $('#msg-upload').hidden = true;
+    $('#tp-cons-field').classList.remove('is-invalid');
+    $('#msg-consent').hidden = true; $('#msg-thirdparty').hidden = true; $('#msg-insurer').hidden = true; $('#msg-upload').hidden = true;
     insSearch.value = ''; closeInsPanel(false);
     applyCauseUI(); updateRrnHint();
     renderInsurers(); renderPicked(); renderInsFormNotice(); renderTypeChips(); renderDocs(); renderAttachments(); updateProgress();
