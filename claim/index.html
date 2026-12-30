@@ -593,13 +593,13 @@
 <div class="modal" id="done-modal" hidden role="dialog" aria-modal="true" aria-labelledby="done-title">
   <div class="modal__back" data-close></div>
   <div class="modal__win" style="max-width:520px">
-    <div class="modal__head"><span class="modal__title" id="done-title">접수 완료</span><button type="button" class="modal__x" data-close aria-label="닫기">✕</button></div>
+    <div class="modal__head"><span class="modal__title" id="done-title">청구 요청 전송</span><button type="button" class="modal__x" data-close aria-label="닫기">✕</button></div>
     <div class="modal__body">
       <div class="done">
         <div class="done__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-        <div class="done__title">보험금 청구 접수가 완료되었습니다</div>
+        <div class="done__title" id="done-heading">담당자에게 청구 요청을 전송하고 있습니다</div>
         <div class="done__no" id="done-no">CLM-00000000-0000</div>
-        <p class="done__lead" id="done-lead">담당 설계사가 내용을 확인한 뒤, 선택하신 보험사 공식 청구서 양식에 입력 내용을 기입해 접수를 진행합니다.</p>
+        <p class="done__lead" id="done-lead">담당 설계사가 확인한 뒤 보험사에 접수합니다. 보험사 접수는 아직 완료되지 않았습니다.</p>
         <div class="done__status" id="done-status" role="status" aria-live="polite"></div>
         <div class="done__actions">
           <button type="button" class="btn btn--primary btn--md" id="done-retry" hidden>다시 전송</button>
@@ -607,7 +607,7 @@
         </div>
       </div>
     </div>
-    <div class="modal__foot"><span>접수 내용은 담당 설계사에게 전송되고, 이 기기에도 안전하게 백업 저장됩니다</span></div>
+    <div class="modal__foot"><span>입력한 정보는 이 화면에서만 임시로 유지되며 전달이 확인되면 자동으로 지워집니다.</span></div>
   </div>
 </div>
 
@@ -1237,7 +1237,11 @@
     return ok;
   }
   $('#submit-btn').addEventListener('click', function () {
-    if (submitting) return;
+    if (submitting || remoteSending) return;
+    if (currentRecord) {
+      $('#done-modal').hidden = false; document.body.style.overflow = 'hidden';
+      return;
+    }
     if (!validateAndMark()) return;
     submitting = true;
     var btn = $('#submit-btn'); var old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '저장 중…';
@@ -1280,16 +1284,15 @@
         try {
           if (rrnEnc) record.insured.rrnEnc = rrnEnc;
           if (contEnc && record.contractor && record.contractor.different) record.contractor.rrnEnc = contEnc;
-          /* 1) 이 기기에 먼저 백업 저장 (서버 전송 성공·실패와 무관) */
-          C.addSubmission(record);
+          /* 전송 재시도에 필요한 원본은 현재 페이지 메모리에만 보관한다. */
           currentRecord = record;
-          // 완료 모달
           $('#done-no').textContent = record.id;
-          var names = record.insurerNames.join(' · ');
-          $('#done-lead').innerHTML = C.esc(record.insured.name) + ' 님의 청구 접수(' + C.esc(names) + ')를 저장했습니다.<br>담당 설계사가 내용을 확인한 뒤, 선택하신 보험사의 <b>공식 청구서 양식</b>으로 접수를 진행합니다.';
+          $('#done-title').textContent = '청구 요청 전송';
+          $('#done-heading').textContent = '담당자에게 청구 요청을 전송하고 있습니다';
+          $('#done-lead').textContent = '담당 설계사가 확인한 뒤 보험사에 접수합니다. 보험사 접수는 아직 완료되지 않았습니다.';
           $('#done-modal').hidden = false;
           document.body.style.overflow = 'hidden';
-          /* 2) 구글 시트·드라이브(Code.gs)로 전송 — 실패해도 화면은 깨지지 않음 */
+          /* 구글 시트·드라이브(Code.gs)로 전송하고 서버 확인 결과를 표시한다. */
           sendRemote(record);
         } catch (e2) {
           toast('저장에 실패했습니다: ' + (e2 && e2.message ? e2.message : '용량 초과'));
@@ -1317,52 +1320,75 @@
 
   /* ================= 원격 전송 (Code.gs) ================= */
   var currentRecord = null;
+  var remoteSending = false;
   function setDoneStatus(kind, html) {
     var el = $('#done-status');
     el.className = 'done__status' + (kind ? ' done__status--' + kind : '');
     el.innerHTML = html || '';
   }
-  function markLocalSent(id, sent) {
-    try {
-      var arr = C.loadSubmissions();
-      for (var i = 0; i < arr.length; i++) {
-        if (arr[i].id === id) { arr[i].sent = !!sent; arr[i].sentAt = sent ? new Date().toISOString() : null; }
-      }
-      C.saveSubmissions(arr);
-    } catch (e) {}
-  }
   function sendRemote(record) {
-    var retry = $('#done-retry'); if (retry) retry.hidden = true;
+    if (remoteSending || !record || currentRecord !== record) return Promise.resolve(null);
+    remoteSending = true;
+    var retry = $('#done-retry'), again = $('#done-again');
+    retry.hidden = true; again.disabled = true;
+    $('#done-title').textContent = '청구 요청 전송';
+    $('#done-heading').textContent = '담당자에게 청구 요청을 전송하고 있습니다';
     setDoneStatus('loading', '<span class="loading-dot"></span> 접수 내용을 담당 설계사에게 전송하는 중…');
-    return C.submitClaimRemote(record).then(function (res) {
+    return Promise.resolve().then(function () { return C.submitClaimRemote(record); }).then(function (res) {
       if (res && res.ok) {
-        markLocalSent(record.id, true);
-        setDoneStatus('ok', '✓ 접수 내용이 담당 설계사에게 전달되었습니다. 확인 후 연락드립니다.');
-      } else if (res && res.skipped) {
-        setDoneStatus('local', '이 브라우저에 접수 내용을 저장했습니다. (로컬 미리보기에서는 서버로 전송하지 않습니다.)');
+        /* 서버 성공 응답 이후에만 현재 페이지의 입력, 서명, 첨부를 지운다. */
+        currentRecord = null;
+        $('#done-title').textContent = '담당자 전달 완료';
+        $('#done-heading').textContent = '담당자에게 청구 요청이 전달되었습니다';
+        $('#done-lead').textContent = '담당 설계사가 확인한 뒤 보험사에 접수합니다. 보험사 접수는 아직 완료되지 않았습니다.';
+        setDoneStatus('ok', '✓ 담당 설계사에게 전달되었습니다. 확인 후 연락드립니다.');
+        resetFormInputs();
       } else {
-        markLocalSent(record.id, false);
-        setDoneStatus('warn', '접수 내용은 이 기기에 저장되었습니다. 다만 지금은 서버 전송이 확인되지 않았습니다.<br>접수번호를 저장해 두시고 잠시 후 <b>다시 전송</b>을 눌러 주세요. 계속 안 되면 <b>0507-1314-9541</b>로 접수번호를 알려 주세요.');
-        if (retry) retry.hidden = false;
+        showRemoteFailure();
       }
       return res;
+    }, function () {
+      showRemoteFailure();
+      return { ok: false, error: 'network' };
+    }).finally(function () {
+      remoteSending = false;
+      again.disabled = false;
     });
   }
-  var retryBtn = $('#done-retry');
-  if (retryBtn) retryBtn.addEventListener('click', function () { if (currentRecord) sendRemote(currentRecord); });
-  function closeDone() { $('#done-modal').hidden = true; document.body.style.overflow = ''; }
+  function showRemoteFailure() {
+    $('#done-title').textContent = '전송 미확인';
+    $('#done-heading').textContent = '담당자에게 전달되었는지 확인하지 못했습니다';
+    $('#done-lead').textContent = '입력하신 내용은 현재 열린 화면에서만 유지됩니다. 화면을 닫거나 새로고침하지 마세요.';
+    setDoneStatus('warn', '접수번호를 기록해 두시고 같은 화면에서 <b>다시 전송</b>을 눌러 주세요. 계속 안 되면 0507-1314-9541로 접수번호를 알려 주세요.');
+    $('#done-retry').hidden = false;
+  }
+  $('#done-retry').addEventListener('click', function () { if (currentRecord && !remoteSending) sendRemote(currentRecord); });
+  function closeDone() {
+    if (currentRecord || remoteSending) return;
+    $('#done-modal').hidden = true; document.body.style.overflow = '';
+  }
   $$('#done-modal [data-close]').forEach(function (el) { el.addEventListener('click', closeDone); });
-  $('#done-again').addEventListener('click', function () { location.reload(); });
+  $('#done-again').addEventListener('click', function () {
+    if (remoteSending) return;
+    if (currentRecord && !window.confirm('전송이 확인되지 않은 내용이 있습니다. 현재 입력 내용을 지우고 새로 작성하시겠습니까?')) return;
+    currentRecord = null;
+    location.reload();
+  });
+  window.addEventListener('beforeunload', function (e) {
+    if (!currentRecord && !remoteSending) return;
+    e.preventDefault(); e.returnValue = '';
+  });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#done-modal').hidden) closeDone(); });
 
-  function clearAllInputs() {
-    if (!window.confirm('입력한 내용과 첨부·서명을 모두 지웁니다. 계속할까요?')) return;
+  function resetFormInputs() {
     $$('input, textarea, select', $('#claim-form')).forEach(function (el) {
       if (el.type === 'checkbox' || el.type === 'radio') el.checked = false;
       else if (el.tagName === 'SELECT') el.selectedIndex = 0;
       else el.value = '';
     });
     $('#f-holder-same').checked = false;
+    $('input[name="ben-same"][value="same"]').checked = true;
+    $('#ben-fields').hidden = true;
     $('#f-relation').value = '본인';
     $('#f-agent-agency').value = '프라임에셋';
     $('#f-ins-rrn2').type = 'password'; $('#rrn-eye').textContent = '보기'; $('#rrn-eye').setAttribute('aria-pressed', 'false');
@@ -1381,6 +1407,11 @@
     insSearch.value = ''; closeInsPanel(false);
     applyCauseUI(); updateRrnHint();
     renderInsurers(); renderPicked(); renderInsFormNotice(); renderTypeChips(); renderDocs(); renderAttachments(); updateProgress();
+  }
+  function clearAllInputs() {
+    if (submitting || remoteSending || currentRecord) return;
+    if (!window.confirm('입력한 내용과 첨부·서명을 모두 지웁니다. 계속할까요?')) return;
+    resetFormInputs();
     toast('입력값을 모두 지웠습니다');
   }
   $('#btn-clear-all').addEventListener('click', clearAllInputs);
